@@ -1,6 +1,7 @@
 package com.hygeonix.AcreditaTech.util;
 
 import android.content.ContentResolver;
+import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Matrix;
@@ -12,6 +13,9 @@ import androidx.core.graphics.drawable.RoundedBitmapDrawable;
 import androidx.core.graphics.drawable.RoundedBitmapDrawableFactory;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
@@ -19,9 +23,10 @@ import java.io.InputStream;
  * Ayudas para la foto de perfil:
  *  - preparar(): toma la foto de la cámara o de la galería, la reduce y la
  *    convierte en JPG (bytes) para dársela a PerfilServicio.subirFoto.
+ *  - guardar(): escribe la foto en la memoria interna privada de la app
+ *    (files/fotos). Solo esta app puede leer esa carpeta; no hace falta permiso.
+ *  - leerArchivo(): lee una foto guardada.
  *  - mostrar(): pone esos bytes recortados en círculo dentro del avatar.
- *
- * La foto solo vive en memoria; no se guarda en el teléfono.
  */
 public final class FotoPerfil {
 
@@ -81,6 +86,46 @@ public final class FotoPerfil {
             lista.recycle();
             return salida.toByteArray();
         } catch (IOException | SecurityException | OutOfMemoryError e) {
+            return null;
+        }
+    }
+
+    /**
+     * Guarda la foto en la memoria interna privada de la app: files/fotos/nombreArchivo.
+     * Si ya había un archivo con ese nombre, lo reemplaza.
+     */
+    public static File guardar(Context contexto, String nombreArchivo, byte[] foto) throws IOException {
+        File carpeta = new File(contexto.getFilesDir(), "fotos");
+        if (!carpeta.exists() && !carpeta.mkdirs()) {
+            throw new IOException("No se pudo crear la carpeta de fotos");
+        }
+        File archivo = new File(carpeta, nombreArchivo);
+        escribir(archivo, foto);
+        return archivo;
+    }
+
+    /** Escribe los bytes en el archivo (lo crea o lo reemplaza). */
+    public static void escribir(File archivo, byte[] bytes) throws IOException {
+        try (FileOutputStream salida = new FileOutputStream(archivo)) {
+            salida.write(bytes);
+        }
+    }
+
+    /** Lee una foto guardada. Regresa null si no hay ruta o el archivo no existe. */
+    public static byte[] leerArchivo(String ruta) {
+        if (ruta == null || ruta.isEmpty()) return null;
+        File archivo = new File(ruta);
+        if (!archivo.isFile() || archivo.length() == 0 || archivo.length() > 5 * 1024 * 1024) return null;
+        byte[] bytes = new byte[(int) archivo.length()];
+        try (FileInputStream entrada = new FileInputStream(archivo)) {
+            int leidos = 0;
+            while (leidos < bytes.length) {
+                int n = entrada.read(bytes, leidos, bytes.length - leidos);
+                if (n < 0) return null;
+                leidos += n;
+            }
+            return bytes;
+        } catch (IOException e) {
             return null;
         }
     }

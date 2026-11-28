@@ -6,6 +6,7 @@ import android.widget.Button;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.hygeonix.AcreditaTech.R;
+import com.hygeonix.AcreditaTech.servicio.Reglas;
 
 public class GuidesActivity extends AppCompatActivity {
 
@@ -26,7 +27,7 @@ public class GuidesActivity extends AppCompatActivity {
         if (btnVerGuiaTecnico != null) {
             btnVerGuiaTecnico.setOnClickListener(v -> {
                 Intent intent = new Intent(GuidesActivity.this, DetalleGuiaActivity.class);
-                intent.putExtra("TIPO_GUIA", "TECNICO");
+                intent.putExtra(DetalleGuiaActivity.EXTRA_TIPO_GUIA, Reglas.TIPO_TECNICA);
                 startActivity(intent);
             });
         }
@@ -35,7 +36,7 @@ public class GuidesActivity extends AppCompatActivity {
         if (btnVerGuiaOcupacional != null) {
             btnVerGuiaOcupacional.setOnClickListener(v -> {
                 Intent intent = new Intent(GuidesActivity.this, DetalleGuiaActivity.class);
-                intent.putExtra("TIPO_GUIA", "OCUPACIONAL");
+                intent.putExtra(DetalleGuiaActivity.EXTRA_TIPO_GUIA, Reglas.TIPO_SALUD);
                 startActivity(intent);
             });
         }

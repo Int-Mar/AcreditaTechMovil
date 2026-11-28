@@ -11,6 +11,13 @@
          (en ese caso solo se usa la galería) -->
     <uses-feature android:name="android.hardware.camera" android:required="false" />
 
+    <!-- Android 11+: deja ver qué apps de cámara hay para el intent ACTION_IMAGE_CAPTURE -->
+    <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+    </queries>
+
     <application
         android:name=".AcreditaTechApp"
         android:allowBackup="true"
@@ -39,6 +46,7 @@
         <activity android:name=".controlador.TestResultActivity" android:exported="false" />
         <activity android:name=".controlador.GuidesActivity" android:exported="false" />
         <activity android:name=".controlador.DetalleGuiaActivity" android:exported="false" />
+        <activity android:name=".controlador.GuiaDetalleActivity" android:exported="false" />
         <activity android:name=".controlador.ConstanciaActivity" android:exported="false" />
         <activity android:name=".controlador.PerfilActivity" android:exported="false" />
 

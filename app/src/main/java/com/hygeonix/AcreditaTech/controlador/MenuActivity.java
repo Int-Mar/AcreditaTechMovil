@@ -26,6 +26,8 @@ public class MenuActivity extends AppCompatActivity {
     private TextView txtSalud;
     private ProgressBar progressAvance;
     private SessionManager sesion;
+    /** El último avance que se cargó; se manda completo a TestResultActivity. */
+    private AvanceResponse avance;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,9 +48,9 @@ public class MenuActivity extends AppCompatActivity {
         Button btnOcupacional = findViewById(R.id.btnVisualizarOcupacional);
 
         // Botón Test Técnico
-        btnTecnico.setOnClickListener(v -> abrirResultado("TECNICO"));
+        btnTecnico.setOnClickListener(v -> abrirResultado(TestResultActivity.TIPO_TECNICO));
         // Botón Test Ocupacional
-        btnOcupacional.setOnClickListener(v -> abrirResultado("OCUPACIONAL"));
+        btnOcupacional.setOnClickListener(v -> abrirResultado(TestResultActivity.TIPO_OCUPACIONAL));
     }
 
     @Override
@@ -66,9 +68,9 @@ public class MenuActivity extends AppCompatActivity {
         String oficio = sesion.getOficio();
         if (oficio.trim().isEmpty()) {
             Resultado<PerfilResponse> perfil = PerfilServicio.verPerfil(sesion.getToken());
-            if (perfil.esExito() && perfil.datos != null && perfil.datos.perfil != null
-                    && perfil.datos.perfil.nombre_oficio != null) {
-                oficio = perfil.datos.perfil.nombre_oficio;
+            if (perfil.esExito() && perfil.datos != null && perfil.datos.getPerfil() != null
+                    && perfil.datos.getPerfil().getNombreOficio() != null) {
+                oficio = perfil.datos.getPerfil().getNombreOficio();
                 sesion.guardarOficio(oficio);
             }
         }
@@ -76,9 +78,15 @@ public class MenuActivity extends AppCompatActivity {
         else txtTitulo.setText(oficio);
     }
 
-    private void abrirResultado(String tipo) {
+    /**
+     * Intent explícito a TestResultActivity con el avance COMPLETO (objeto
+     * Parcelable), así esa pantalla no tiene que volver a pedirlo.
+     */
+    private void abrirResultado(int tipo) {
+        if (avance == null) return; // todavía no carga
         Intent intent = new Intent(MenuActivity.this, TestResultActivity.class);
-        intent.putExtra("TIPO_TEST", tipo);
+        intent.putExtra(TestResultActivity.EXTRA_AVANCE, avance);
+        intent.putExtra(TestResultActivity.EXTRA_TIPO_TEST, tipo);
         startActivity(intent);
     }
 
@@ -89,25 +97,26 @@ public class MenuActivity extends AppCompatActivity {
             txtPorcentaje.setText(Pantalla.mensaje(this, resultado, R.string.error_interno));
             return;
         }
-        mostrarAvance(resultado.datos);
+        avance = resultado.datos;
+        mostrarAvance(avance);
     }
 
     private void mostrarAvance(AvanceResponse avance) {
-        txtPorcentaje.setText(getString(R.string.avance_porcentaje, avance.porcentaje));
-        progressAvance.setProgress(avance.porcentaje);
-        txtEstatus.setText(avance.estatus != null ? avance.estatus : "");
+        txtPorcentaje.setText(getString(R.string.avance_porcentaje, avance.getPorcentaje()));
+        progressAvance.setProgress(avance.getPorcentaje());
+        txtEstatus.setText(avance.getEstatus() != null ? avance.getEstatus() : "");
 
-        boolean tecnicaAprobada = avance.tecnica != null && avance.tecnica.aprobada;
-        boolean saludAprobada = avance.salud != null && avance.salud.aprobada;
+        boolean tecnicaAprobada = avance.getTecnica().isAprobada();
+        boolean saludAprobada = avance.getSalud().isAprobada();
         txtTecnica.setText(getString(R.string.avance_tecnica,
-                tecnicaAprobada ? getString(R.string.estado_aprobada) : estado(avance.tecnica)));
+                tecnicaAprobada ? getString(R.string.estado_aprobada) : estado(avance.getTecnica())));
         txtSalud.setText(getString(R.string.avance_salud,
-                saludAprobada ? getString(R.string.estado_apta) : estado(avance.salud)));
+                saludAprobada ? getString(R.string.estado_apta) : estado(avance.getSalud())));
     }
 
     /** El estado lo manda el servicio; si no viene, "Pendiente". */
     private String estado(AvanceResponse.Prueba prueba) {
-        return prueba != null && prueba.estado != null
-                ? prueba.estado : getString(R.string.estado_pendiente);
+        return prueba != null && prueba.getEstado() != null
+                ? prueba.getEstado() : getString(R.string.estado_pendiente);
     }
 }

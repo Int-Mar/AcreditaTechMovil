@@ -7,6 +7,7 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.hygeonix.AcreditaTech.database.AcreditaDbHelper;
 import com.hygeonix.AcreditaTech.util.BarrasSistema;
 import com.hygeonix.AcreditaTech.util.TemaManager;
 
@@ -16,6 +17,9 @@ public class AcreditaTechApp extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        // Prepara la base de datos SQLite (la crea con sus datos la primera vez)
+        AcreditaDbHelper.iniciar(this);
+
         // Aplica el tema claro/oscuro que el usuario eligió la última vez
         TemaManager.aplicarTemaGuardado(this);
 

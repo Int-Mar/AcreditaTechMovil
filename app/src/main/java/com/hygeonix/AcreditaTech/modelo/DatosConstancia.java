@@ -1,17 +1,26 @@
 package com.hygeonix.AcreditaTech.modelo;
 
-/**
- * Lo que hace falta para dibujar el PDF de la Pre-Constancia
- * (en el backend: obtenerDatosTrabajador + la constancia).
- */
+/** Lo que hace falta para dibujar el PDF de la Pre-Constancia. */
 public class DatosConstancia {
-    public final Usuario trabajador;
-    public final PreConstancia constancia;
-    public final int meses_vigencia;
 
-    public DatosConstancia(Usuario trabajador, PreConstancia constancia, int meses_vigencia) {
+    private Usuario trabajador;
+    private PreConstancia constancia;
+    private int mesesVigencia;
+
+    public DatosConstancia() { }
+
+    public DatosConstancia(Usuario trabajador, PreConstancia constancia, int mesesVigencia) {
         this.trabajador = trabajador;
         this.constancia = constancia;
-        this.meses_vigencia = meses_vigencia;
+        this.mesesVigencia = mesesVigencia;
     }
+
+    public Usuario getTrabajador() { return trabajador; }
+    public void setTrabajador(Usuario trabajador) { this.trabajador = trabajador; }
+
+    public PreConstancia getConstancia() { return constancia; }
+    public void setConstancia(PreConstancia constancia) { this.constancia = constancia; }
+
+    public int getMesesVigencia() { return mesesVigencia; }
+    public void setMesesVigencia(int mesesVigencia) { this.mesesVigencia = mesesVigencia; }
 }

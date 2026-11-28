@@ -68,6 +68,8 @@
     <string name="guia_numero">Guía %1$d de %2$d</string>
     <string name="guia_generica">Guía %1$d</string>
     <string name="guia_infografia">Infografía sugerida: %1$s</string>
+    <string name="guia_ver_completa">Toca para leer la guía completa ›</string>
+    <string name="guia_detalle_codigo">Guía %1$s · Tema %2$s</string>
     <string name="titulo_guia">Instalaciones eléctricas residenciales</string>
 
     <!-- Pre-Constancia -->
@@ -155,6 +157,7 @@
     <string name="foto_sin_camara">No hay una app de cámara en este teléfono.</string>
     <string name="foto_sin_galeria">No hay una app de galería en este teléfono.</string>
     <string name="foto_error_leer">No se pudo leer la imagen. Prueba con otra.</string>
+    <string name="foto_error_guardar">No se pudo guardar la foto en el teléfono. Intenta de nuevo.</string>
 
     <!-- Pre-Constancia en PDF (util/ConstanciaPdf) -->
     <string name="constancia_error_guardar">No se pudo guardar la Pre-Constancia. Intenta de nuevo.</string>

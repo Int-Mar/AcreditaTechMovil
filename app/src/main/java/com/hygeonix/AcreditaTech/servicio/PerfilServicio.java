@@ -1,76 +1,83 @@
 package com.hygeonix.AcreditaTech.servicio;
 
+import android.content.Context;
+
 import com.hygeonix.AcreditaTech.R;
+import com.hygeonix.AcreditaTech.database.UsuarioDao;
 import com.hygeonix.AcreditaTech.modelo.EditarPerfilRequest;
 import com.hygeonix.AcreditaTech.modelo.PerfilResponse;
 import com.hygeonix.AcreditaTech.modelo.Usuario;
+import com.hygeonix.AcreditaTech.util.FotoPerfil;
 import com.hygeonix.AcreditaTech.validacion.Validaciones;
+
+import java.io.File;
+import java.io.IOException;
 
 /**
  * Perfil del usuario: verlo, editar nombre y teléfono, y cambiar la foto.
- * Traducción de controladores/perfil_controlador.js.
+ * Los datos se leen y guardan en SQLite con UsuarioDao.
  */
 public final class PerfilServicio {
 
     private PerfilServicio() { }
 
     // ── Ver perfil ─────────────────────────────────────────────────────────
-    // (antes GET /api/perfil)
     public static Resultado<PerfilResponse> verPerfil(String token) {
         Integer idUsuario = AuthServicio.requiereSesion(token);
         if (idUsuario == null) return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
 
-        Usuario usuario = DatosPrueba.buscarUsuario(idUsuario);
+        Usuario usuario = new UsuarioDao().buscarPorId(idUsuario);
         if (usuario == null) {
             return Resultado.error(Resultado.NO_ENCONTRADO, R.string.srv_usuario_no_encontrado);
         }
-
-        PerfilResponse respuesta = new PerfilResponse();
-        respuesta.perfil = usuario.copiaSinContrasena();
-        return Resultado.ok(respuesta);
+        return Resultado.ok(new PerfilResponse(usuario.copiaSinContrasena()));
     }
 
     // ── Editar perfil ──────────────────────────────────────────────────────
-    // (antes PUT /api/perfil). Permite cambiar SOLO nombre y teléfono.
+    // Permite cambiar SOLO nombre y teléfono.
     public static synchronized Resultado<Void> editarPerfil(String token, EditarPerfilRequest datos) {
         Integer idUsuario = AuthServicio.requiereSesion(token);
         if (idUsuario == null) return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
 
         // Los dos campos deben llegar
-        if (datos == null || !Validaciones.esTexto(datos.nombre) || !Validaciones.esTexto(datos.telefono)) {
+        if (datos == null || !Validaciones.esTexto(datos.getNombre()) || !Validaciones.esTexto(datos.getTelefono())) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_faltan_datos);
         }
 
-        String nombre = datos.nombre.trim();
+        String nombre = datos.getNombre().trim();
+        String telefono = datos.getTelefono();
 
         // Nombre: solo letras y espacios, 5-25 caracteres
         if (!Validaciones.esNombre(nombre)) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_nombre_invalido);
         }
         // Teléfono: 10 dígitos empezando con 55
-        if (!Validaciones.esTelefono55(datos.telefono)) {
+        if (!Validaciones.esTelefono55(telefono)) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_telefono_invalido);
         }
 
-        Usuario usuario = DatosPrueba.buscarUsuario(idUsuario);
-        if (usuario == null) {
+        UsuarioDao usuarios = new UsuarioDao();
+        if (usuarios.buscarPorId(idUsuario) == null) {
             return Resultado.error(Resultado.NO_ENCONTRADO, R.string.srv_usuario_no_encontrado);
         }
 
         // El teléfono no lo debe tener otro usuario
-        if (DatosPrueba.buscarTelefonoDeOtro(datos.telefono, idUsuario) != null) {
+        if (usuarios.telefonoUsadoPorOtro(telefono, idUsuario)) {
             return Resultado.error(Resultado.CONFLICTO, R.string.srv_telefono_repetido);
         }
 
-        usuario.nombre = nombre;
-        usuario.telefono = datos.telefono;
+        if (!usuarios.actualizarPerfil(idUsuario, nombre, telefono)) {
+            return Resultado.error(Resultado.ERROR_INTERNO, R.string.error_interno);
+        }
         return Resultado.ok(null, R.string.srv_perfil_actualizado);
     }
 
     // ── Subir foto ─────────────────────────────────────────────────────────
-    // (antes POST /api/perfil/foto). En el backend la foto se subía a Supabase
-    // Storage; aquí se queda en memoria dentro del usuario.
-    public static synchronized Resultado<String> subirFoto(String token, byte[] foto, String tipo) {
+    // La foto se guarda como archivo en la memoria interna privada de la app
+    // (files/fotos/foto-<id>.jpg) y su ruta en la tabla de usuarios.
+    // Regresa la ruta del archivo guardado.
+    public static synchronized Resultado<String> subirFoto(Context contexto, String token,
+                                                           byte[] foto, String tipo) {
         Integer idUsuario = AuthServicio.requiereSesion(token);
         if (idUsuario == null) return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
 
@@ -90,15 +97,23 @@ public final class PerfilServicio {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_imagen_pesada);
         }
 
-        Usuario usuario = DatosPrueba.buscarUsuario(idUsuario);
-        if (usuario == null) {
+        UsuarioDao usuarios = new UsuarioDao();
+        if (usuarios.buscarPorId(idUsuario) == null) {
             return Resultado.error(Resultado.NO_ENCONTRADO, R.string.srv_usuario_no_encontrado);
         }
 
-        // Nombre único para la foto: "foto-5.jpg", "foto-5.png" (si había otra, se reemplaza)
+        // Un nombre por usuario: "foto-5.jpg" (si ya tenía otra, se reemplaza)
         String extension = "image/png".equals(tipo) ? "png" : "jpg";
-        usuario.foto_url = "foto-" + idUsuario + "." + extension;
-        usuario.foto = foto;
-        return Resultado.ok(usuario.foto_url, R.string.srv_foto_actualizada);
+        File archivo;
+        try {
+            archivo = FotoPerfil.guardar(contexto, "foto-" + idUsuario + "." + extension, foto);
+        } catch (IOException e) {
+            return Resultado.error(Resultado.ERROR_INTERNO, R.string.foto_error_guardar);
+        }
+
+        if (!usuarios.actualizarFoto(idUsuario, archivo.getAbsolutePath())) {
+            return Resultado.error(Resultado.ERROR_INTERNO, R.string.error_interno);
+        }
+        return Resultado.ok(archivo.getAbsolutePath(), R.string.srv_foto_actualizada);
     }
 }

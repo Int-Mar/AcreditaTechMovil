@@ -1,6 +1,9 @@
 package com.hygeonix.AcreditaTech.servicio;
 
 import com.hygeonix.AcreditaTech.R;
+import com.hygeonix.AcreditaTech.database.ConstanciaDao;
+import com.hygeonix.AcreditaTech.database.EvaluacionDao;
+import com.hygeonix.AcreditaTech.database.UsuarioDao;
 import com.hygeonix.AcreditaTech.modelo.ConstanciaResponse;
 import com.hygeonix.AcreditaTech.modelo.DatosConstancia;
 import com.hygeonix.AcreditaTech.modelo.Evaluacion;
@@ -13,58 +16,59 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Pre-Constancia: ver si la tiene, generarla y renovarla.
- * Traducción de controladores/constancia_controlador.js.
- * El PDF lo dibuja util/ConstanciaPdf con los datos que regresa {@link #descargarPdf}.
+ * Pre-Constancia: ver si la tiene, generarla y renovarla. Se guarda en SQLite
+ * con ConstanciaDao. El PDF lo dibuja util/ConstanciaPdf con los datos que
+ * regresa {@link #descargarPdf}.
  */
 public final class ConstanciaServicio {
 
     private ConstanciaServicio() { }
 
     // ── Ver mi constancia ──────────────────────────────────────────────────
-    // (antes GET /api/constancia)
     public static Resultado<ConstanciaResponse> verMiConstancia(String token) {
         Integer idUsuario = AuthServicio.requiereSesion(token);
         if (idUsuario == null) return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
 
         ConstanciaResponse respuesta = new ConstanciaResponse();
-        PreConstancia constancia = DatosPrueba.constanciaDe(idUsuario);
+        PreConstancia constancia = new ConstanciaDao().buscarDeUsuario(idUsuario);
         if (constancia != null) {
-            respuesta.tiene_constancia = true;
-            respuesta.puede_generar = false;
-            respuesta.codigo = constancia.codigo;
-            respuesta.emitida = constancia.fecha_emision;
-            respuesta.vigente_hasta = constancia.fecha_vencimiento;
-            respuesta.estado = estaVigente(constancia.fecha_vencimiento) ? "Vigente" : "Vencida";
+            respuesta.setTieneConstancia(true);
+            respuesta.setPuedeGenerar(false);
+            respuesta.setCodigo(constancia.getCodigo());
+            respuesta.setEmitida(constancia.getFechaEmision());
+            respuesta.setVigenteHasta(constancia.getFechaVencimiento());
+            respuesta.setEstado(estaVigente(constancia.getFechaVencimiento()) ? "Vigente" : "Vencida");
             return Resultado.ok(respuesta);
         }
 
-        respuesta.tiene_constancia = false;
-        respuesta.puede_generar = completoLasPruebas(DatosPrueba.evaluacionesDe(idUsuario));
+        respuesta.setTieneConstancia(false);
+        respuesta.setPuedeGenerar(completoLasPruebas(new EvaluacionDao().listarDeUsuario(idUsuario)));
         return Resultado.ok(respuesta);
     }
 
     // ── Descargar PDF ──────────────────────────────────────────────────────
-    // (antes GET /api/constancia/pdf). Si todavía no la tiene, la crea.
+    // Si todavía no la tiene, la crea y la guarda.
     public static synchronized Resultado<DatosConstancia> descargarPdf(String token) {
         Integer idUsuario = AuthServicio.requiereSesion(token);
         if (idUsuario == null) return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
 
-        Usuario trabajador = DatosPrueba.buscarUsuario(idUsuario);
+        UsuarioDao usuarios = new UsuarioDao();
+        Usuario trabajador = usuarios.buscarPorId(idUsuario);
         if (trabajador == null) {
             return Resultado.error(Resultado.NO_ENCONTRADO, R.string.srv_usuario_no_encontrado);
         }
 
-        List<Evaluacion> evaluaciones = DatosPrueba.evaluacionesDe(idUsuario);
+        List<Evaluacion> evaluaciones = new EvaluacionDao().listarDeUsuario(idUsuario);
         if (!completoLasPruebas(evaluaciones)) {
             return Resultado.error(Resultado.PROHIBIDO, R.string.srv_debes_aprobar);
         }
 
-        PreConstancia constancia = DatosPrueba.constanciaDe(idUsuario);
+        ConstanciaDao constancias = new ConstanciaDao();
+        PreConstancia constancia = constancias.buscarDeUsuario(idUsuario);
 
         // Si ya tenía una y venció, no se vuelve a descargar: hay que renovar
-        if (constancia != null && !estaVigente(constancia.fecha_vencimiento)) {
-            trabajador.estatus = Reglas.ESTATUS_VENCIDA;
+        if (constancia != null && !estaVigente(constancia.getFechaVencimiento())) {
+            usuarios.actualizarEstatus(idUsuario, Reglas.ESTATUS_VENCIDA);
             return Resultado.error(Resultado.PROHIBIDO, R.string.srv_constancia_vencida);
         }
 
@@ -74,16 +78,15 @@ public final class ConstanciaServicio {
             Calendar vence = (Calendar) hoy.clone();
             vence.add(Calendar.MONTH, Reglas.MESES_VIGENCIA);
 
-            constancia = new PreConstancia();
-            constancia.id_constancia = DatosPrueba.siguienteIdConstancia++;
-            constancia.id_evaluacion = tecnica.id_evaluacion;
-            constancia.id_usuario = idUsuario;
-            constancia.codigo = generarCodigo();
-            constancia.fecha_emision = fecha(hoy);
-            constancia.fecha_vencimiento = fecha(vence);
-            constancia.firma_digital = Cifrado.firmar(
-                    constancia.codigo + "|" + idUsuario + "|" + constancia.fecha_emision);
-            DatosPrueba.CONSTANCIAS.add(constancia);
+            String codigo = generarCodigo();
+            String emision = fecha(hoy);
+            constancia = new PreConstancia(tecnica.getIdEvaluacion(), idUsuario, codigo, emision,
+                    fecha(vence), Cifrado.firmar(codigo + "|" + idUsuario + "|" + emision));
+            long idNueva = constancias.insertar(constancia);
+            if (idNueva < 0) {
+                return Resultado.error(Resultado.ERROR_INTERNO, R.string.error_interno);
+            }
+            constancia.setIdConstancia((int) idNueva);
         }
 
         return Resultado.ok(new DatosConstancia(trabajador.copiaSinContrasena(),
@@ -91,31 +94,24 @@ public final class ConstanciaServicio {
     }
 
     // ── Renovar ────────────────────────────────────────────────────────────
-    // (antes POST /api/constancia/renovar). Borra la constancia vencida y
-    // reinicia las evaluaciones para que las vuelva a presentar.
+    // Borra la constancia vencida y reinicia las evaluaciones para que las
+    // vuelva a presentar.
     public static synchronized Resultado<Void> renovar(String token) {
         Integer idUsuario = AuthServicio.requiereSesion(token);
         if (idUsuario == null) return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
 
-        PreConstancia constancia = DatosPrueba.constanciaDe(idUsuario);
+        ConstanciaDao constancias = new ConstanciaDao();
+        PreConstancia constancia = constancias.buscarDeUsuario(idUsuario);
         if (constancia == null) {
             return Resultado.error(Resultado.NO_ENCONTRADO, R.string.srv_sin_constancia_renovar);
         }
-        if (estaVigente(constancia.fecha_vencimiento)) {
+        if (estaVigente(constancia.getFechaVencimiento())) {
             return Resultado.error(Resultado.CONFLICTO, R.string.srv_constancia_vigente);
         }
 
-        for (int i = DatosPrueba.CONSTANCIAS.size() - 1; i >= 0; i--) {
-            if (DatosPrueba.CONSTANCIAS.get(i).id_usuario == idUsuario) DatosPrueba.CONSTANCIAS.remove(i);
-        }
-        for (Evaluacion e : DatosPrueba.evaluacionesDe(idUsuario)) {
-            e.calificacion = 0;
-            e.estado_aprobacion = Reglas.PENDIENTE;
-            e.intentos_acumulados = 0;
-            e.temas_debiles.clear();
-        }
-        Usuario usuario = DatosPrueba.buscarUsuario(idUsuario);
-        if (usuario != null) usuario.estatus = Reglas.ESTATUS_EN_PROCESO;
+        constancias.borrarDeUsuario(idUsuario);
+        new EvaluacionDao().reiniciarDeUsuario(idUsuario, Reglas.PENDIENTE);
+        new UsuarioDao().actualizarEstatus(idUsuario, Reglas.ESTATUS_EN_PROCESO);
 
         return Resultado.ok(null, R.string.srv_renovada);
     }
@@ -127,8 +123,8 @@ public final class ConstanciaServicio {
         Evaluacion tecnica = AvanceServicio.buscarEvaluacion(evaluaciones, Reglas.TIPO_TECNICA);
         Evaluacion salud = AvanceServicio.buscarEvaluacion(evaluaciones, Reglas.TIPO_SALUD);
         return tecnica != null && salud != null
-                && Reglas.estaAprobada(tecnica.estado_aprobacion)
-                && Reglas.estaAprobada(salud.estado_aprobacion);
+                && Reglas.estaAprobada(tecnica.getEstadoAprobacion())
+                && Reglas.estaAprobada(salud.getEstadoAprobacion());
     }
 
     /** Vigente si vence hoy o después. Las fechas "aaaa-mm-dd" se pueden comparar como texto. */

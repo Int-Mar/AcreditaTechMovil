@@ -1,6 +1,8 @@
 package com.hygeonix.AcreditaTech.repository;
 
 import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
 
 import androidx.annotation.NonNull;
 
@@ -10,14 +12,15 @@ import com.hygeonix.AcreditaTech.servicio.GuiaServicio;
 import com.hygeonix.AcreditaTech.servicio.Resultado;
 import com.hygeonix.AcreditaTech.util.SessionManager;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
- * Trae las guías del oficio del trabajador desde GuiaServicio (antes GET /api/guias).
- * El servicio ya filtra por el oficio del usuario de la sesión.
+ * Trae las guías del oficio del trabajador desde GuiaServicio (que lee SQLite).
  *
- * No se guarda ninguna copia en el teléfono.
+ * La consulta corre en un hilo aparte para no trabar la pantalla, y la
+ * respuesta regresa al hilo principal para poder tocar las vistas.
  */
 public class GuiaRepository {
 
@@ -28,7 +31,11 @@ public class GuiaRepository {
         void alFallar(@NonNull Resultado<?> resultado);
     }
 
+    /** Un solo hilo para todas las consultas de guías. */
+    private static final ExecutorService HILO_FONDO = Executors.newSingleThreadExecutor();
+
     private final SessionManager sesion;
+    private final Handler hiloPrincipal = new Handler(Looper.getMainLooper());
 
     public GuiaRepository(Context contexto) {
         this.sesion = new SessionManager(contexto);
@@ -36,12 +43,16 @@ public class GuiaRepository {
 
     /** @param tipo 1 = técnica, 2 = salud ocupacional, null = todas. */
     public void obtenerGuias(Integer tipo, Respuesta respuesta) {
-        Resultado<GuiasResponse> resultado = GuiaServicio.verGuias(sesion.getToken(), tipo, false);
-        if (resultado.esExito() && resultado.datos != null) {
-            List<Guia> guias = resultado.datos.guias != null ? resultado.datos.guias : new ArrayList<>();
-            respuesta.alTerminar(guias);
-        } else {
-            respuesta.alFallar(resultado);
-        }
+        String token = sesion.getToken();
+        HILO_FONDO.execute(() -> {
+            Resultado<GuiasResponse> resultado = GuiaServicio.verGuias(token, tipo, false);
+            hiloPrincipal.post(() -> {
+                if (resultado.esExito() && resultado.datos != null) {
+                    respuesta.alTerminar(resultado.datos.getGuias());
+                } else {
+                    respuesta.alFallar(resultado);
+                }
+            });
+        });
     }
 }

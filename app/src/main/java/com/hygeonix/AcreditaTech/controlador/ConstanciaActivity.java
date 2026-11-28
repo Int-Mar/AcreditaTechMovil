@@ -93,18 +93,18 @@ public class ConstanciaActivity extends AppCompatActivity {
     }
 
     private void mostrarEstado(ConstanciaResponse c) {
-        if (c.tiene_constancia) {
-            boolean vigente = "Vigente".equals(c.estado);
+        if (c.isTieneConstancia()) {
+            boolean vigente = "Vigente".equals(c.getEstado());
             mostrarLineas(
                     getString(R.string.constancia_motivo),
-                    getString(R.string.constancia_codigo, c.codigo),
-                    getString(R.string.constancia_estado, c.estado),
-                    getString(R.string.constancia_emitida, fecha(c.emitida)),
-                    getString(R.string.constancia_vigente_hasta, fecha(c.vigente_hasta)),
+                    getString(R.string.constancia_codigo, c.getCodigo()),
+                    getString(R.string.constancia_estado, c.getEstado()),
+                    getString(R.string.constancia_emitida, fecha(c.getEmitida())),
+                    getString(R.string.constancia_vigente_hasta, fecha(c.getVigenteHasta())),
                     getString(R.string.constancia_aviso));
             btnDescargar.setEnabled(vigente);
             btnDescargar.setText(vigente ? R.string.btn_descargar_constancia : R.string.constancia_vencida);
-        } else if (c.puede_generar) {
+        } else if (c.isPuedeGenerar()) {
             mostrarLineas(
                     getString(R.string.constancia_aprobaste),
                     getString(R.string.constancia_puedes_generar));
@@ -133,7 +133,7 @@ public class ConstanciaActivity extends AppCompatActivity {
         btnDescargar.setText(R.string.constancia_descargando);
         hilo.execute(() -> {
             try {
-                String nombre = "pre-constancia-" + datos.constancia.codigo + ".pdf";
+                String nombre = "pre-constancia-" + datos.getConstancia().getCodigo() + ".pdf";
                 Uri archivo = guardarEnDescargas(datos, nombre);
                 principal.post(() -> terminarDescarga(archivo, getString(R.string.constancia_guardada)));
             } catch (IOException e) {

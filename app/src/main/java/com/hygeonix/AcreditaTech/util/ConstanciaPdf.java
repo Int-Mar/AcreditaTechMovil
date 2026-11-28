@@ -77,7 +77,7 @@ public final class ConstanciaPdf {
 
         texto(lienzo, pincel, "AcreditaTech", 38, 160, 23, Color.WHITE, true);
         texto(lienzo, pincel, contexto.getString(R.string.pdf_subtitulo), 38, 185, 10, Color.WHITE, false);
-        texto(lienzo, pincel, contexto.getString(R.string.pdf_vigencia, datos.meses_vigencia),
+        texto(lienzo, pincel, contexto.getString(R.string.pdf_vigencia, datos.getMesesVigencia()),
                 38, ALTO - 50, 9, Color.WHITE, false);
 
         // Lado derecho: título y nombre
@@ -85,23 +85,23 @@ public final class ConstanciaPdf {
         int anchoUtil = ANCHO - x - 50;
         texto(lienzo, pincel, contexto.getString(R.string.pdf_titulo).toUpperCase(), x, 90, 11, GRIS, true);
         texto(lienzo, pincel, contexto.getString(R.string.pdf_otorga), x, 140, 12, GRIS, false);
-        texto(lienzo, pincel, datos.trabajador.nombre, x, 185, tamanoQueCabe(pincel, datos.trabajador.nombre, anchoUtil, 30), AZUL, true);
-        if (datos.trabajador.curp != null) {
-            texto(lienzo, pincel, "CURP  " + datos.trabajador.curp, x, 215, 11, GRIS, false);
+        texto(lienzo, pincel, datos.getTrabajador().getNombre(), x, 185, tamanoQueCabe(pincel, datos.getTrabajador().getNombre(), anchoUtil, 30), AZUL, true);
+        if (datos.getTrabajador().getCurp() != null) {
+            texto(lienzo, pincel, "CURP  " + datos.getTrabajador().getCurp(), x, 215, 11, GRIS, false);
         }
 
         // Tarjetas con los datos
         int anchoTarjeta = (anchoUtil - 20) / 2;
-        tarjeta(lienzo, pincel, contexto.getString(R.string.pdf_oficio), datos.trabajador.nombre_oficio, x, 250, anchoTarjeta);
-        tarjeta(lienzo, pincel, contexto.getString(R.string.pdf_alcaldia), datos.trabajador.nombre_alcaldia,
+        tarjeta(lienzo, pincel, contexto.getString(R.string.pdf_oficio), datos.getTrabajador().getNombreOficio(), x, 250, anchoTarjeta);
+        tarjeta(lienzo, pincel, contexto.getString(R.string.pdf_alcaldia), datos.getTrabajador().getNombreAlcaldia(),
                 x + anchoTarjeta + 20, 250, anchoTarjeta);
-        tarjeta(lienzo, pincel, contexto.getString(R.string.pdf_folio), datos.constancia.codigo, x, 330, anchoTarjeta);
+        tarjeta(lienzo, pincel, contexto.getString(R.string.pdf_folio), datos.getConstancia().getCodigo(), x, 330, anchoTarjeta);
         tarjeta(lienzo, pincel, contexto.getString(R.string.pdf_vigente),
-                fecha(datos.constancia.fecha_emision) + " – " + fecha(datos.constancia.fecha_vencimiento),
+                fecha(datos.getConstancia().getFechaEmision()) + " – " + fecha(datos.getConstancia().getFechaVencimiento()),
                 x + anchoTarjeta + 20, 330, anchoTarjeta);
 
         // Firma digital (para verificar que la constancia no fue alterada)
-        String firma = datos.constancia.firma_digital != null ? datos.constancia.firma_digital : "";
+        String firma = datos.getConstancia().getFirmaDigital() != null ? datos.getConstancia().getFirmaDigital() : "";
         texto(lienzo, pincel, contexto.getString(R.string.pdf_firma), x, 450, 8, GRIS, true);
         texto(lienzo, pincel, firma, x, 465, 7, GRIS, false);
         texto(lienzo, pincel, contexto.getString(R.string.constancia_aviso), x, 520, 9, GRIS, false);

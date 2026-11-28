@@ -21,6 +21,7 @@ public class Resultado<T> {
     public static final int NO_ENCONTRADO = 404;
     public static final int CONFLICTO = 409;
     public static final int DEMASIADOS_INTENTOS = 429;
+    public static final int ERROR_INTERNO = 500;
 
     /** 200, 400, 401... igual que los códigos del servidor. */
     public final int codigo;

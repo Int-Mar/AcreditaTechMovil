@@ -1,6 +1,9 @@
 package com.hygeonix.AcreditaTech.servicio;
 
 import com.hygeonix.AcreditaTech.R;
+import com.hygeonix.AcreditaTech.database.EvaluacionDao;
+import com.hygeonix.AcreditaTech.database.GuiaDao;
+import com.hygeonix.AcreditaTech.database.UsuarioDao;
 import com.hygeonix.AcreditaTech.modelo.Evaluacion;
 import com.hygeonix.AcreditaTech.modelo.Guia;
 import com.hygeonix.AcreditaTech.modelo.GuiasResponse;
@@ -11,17 +14,12 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Guías de estudio del oficio del usuario.
- * Traducción de controladores/guias_controlador.js y modelos/guias_modelo.js.
- */
+/** Guías de estudio del oficio del usuario (se leen de SQLite con GuiaDao). */
 public final class GuiaServicio {
 
     private GuiaServicio() { }
 
     /**
-     * (antes GET /api/guias?tipo=1|2&refuerzo=1)
-     *
      * @param tipo     1 = técnica, 2 = salud, null = todas.
      * @param refuerzo true = solo guías de los temas donde le fue mal en su último intento.
      */
@@ -33,42 +31,26 @@ public final class GuiaServicio {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_tipo_guia);
         }
 
-        Usuario usuario = DatosPrueba.buscarUsuario(idUsuario);
+        Usuario usuario = new UsuarioDao().buscarPorId(idUsuario);
         if (usuario == null) {
             return Resultado.error(Resultado.NO_ENCONTRADO, R.string.srv_usuario_no_encontrado);
         }
 
-        GuiasResponse respuesta = new GuiasResponse();
-        respuesta.guias = refuerzo
-                ? listarGuiasDeRefuerzo(idUsuario, usuario.id_oficio, tipo)
-                : listarGuias(usuario.id_oficio, tipo);
-        return Resultado.ok(respuesta);
+        List<Guia> guias = new GuiaDao().listarPorOficio(usuario.getIdOficio(), tipo);
+        if (refuerzo) guias = soloTemasDebiles(guias, idUsuario);
+        return Resultado.ok(new GuiasResponse(guias));
     }
 
-    /** Guías del oficio, ordenadas por tipo y por id (ORDER BY id_tipo_evaluacion, id_tutorial). */
-    private static List<Guia> listarGuias(int idOficio, Integer tipo) {
-        List<Guia> lista = new ArrayList<>();
-        for (int t = Reglas.TIPO_TECNICA; t <= Reglas.TIPO_SALUD; t++) {
-            for (Guia g : DatosPrueba.GUIAS) {
-                if (g.id_oficio == idOficio && g.id_tipo_evaluacion == t
-                        && (tipo == null || g.id_tipo_evaluacion == tipo)) {
-                    lista.add(g);
-                }
-            }
-        }
-        return lista;
-    }
-
-    /** Solo las guías cuyo tema salió débil (la mitad de los puntos o menos) en su último intento. */
-    private static List<Guia> listarGuiasDeRefuerzo(int idUsuario, int idOficio, Integer tipo) {
+    /** Deja solo las guías cuyo tema salió débil en su último intento. */
+    private static List<Guia> soloTemasDebiles(List<Guia> guias, int idUsuario) {
         Set<String> temasDebiles = new HashSet<>();
-        for (Evaluacion e : DatosPrueba.evaluacionesDe(idUsuario)) {
-            if (!Reglas.PENDIENTE.equals(e.estado_aprobacion)) temasDebiles.addAll(e.temas_debiles);
+        for (Evaluacion e : new EvaluacionDao().listarDeUsuario(idUsuario)) {
+            if (!Reglas.PENDIENTE.equals(e.getEstadoAprobacion())) temasDebiles.addAll(e.getTemasDebiles());
         }
-        List<Guia> lista = new ArrayList<>();
-        for (Guia g : listarGuias(idOficio, tipo)) {
-            if (temasDebiles.contains(g.codigo_tema)) lista.add(g);
+        List<Guia> refuerzo = new ArrayList<>();
+        for (Guia g : guias) {
+            if (temasDebiles.contains(g.getCodigoTema())) refuerzo.add(g);
         }
-        return lista;
+        return refuerzo;
     }
 }

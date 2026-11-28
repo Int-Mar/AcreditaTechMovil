@@ -79,14 +79,14 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         LoginResponse cuerpo = resultado.datos;
-        if (cuerpo.id_tipo_usuario == Reglas.ROL_ADMINISTRADOR) {
+        if (cuerpo.getIdTipoUsuario() == Reglas.ROL_ADMINISTRADOR) {
             // El panel de administración solo está en la web
-            AuthServicio.cerrarSesion(cuerpo.token);
+            AuthServicio.cerrarSesion(cuerpo.getToken());
             Toast.makeText(this, R.string.error_solo_trabajador, Toast.LENGTH_LONG).show();
             return;
         }
 
-        sesion.guardarToken(cuerpo.token);
+        sesion.guardarToken(cuerpo.getToken());
         guardarNombreYOficio();
         startActivity(new Intent(this, MenuActivity.class));
         finish(); // para que Atrás no regrese al login
@@ -95,9 +95,9 @@ public class LoginActivity extends AppCompatActivity {
     /** Guarda el nombre y el oficio del perfil para los encabezados. */
     private void guardarNombreYOficio() {
         Resultado<PerfilResponse> perfil = PerfilServicio.verPerfil(sesion.getToken());
-        if (perfil.esExito() && perfil.datos != null && perfil.datos.perfil != null) {
-            sesion.guardarNombre(perfil.datos.perfil.nombre);
-            sesion.guardarOficio(perfil.datos.perfil.nombre_oficio);
+        if (perfil.esExito() && perfil.datos != null && perfil.datos.getPerfil() != null) {
+            sesion.guardarNombre(perfil.datos.getPerfil().getNombre());
+            sesion.guardarOficio(perfil.datos.getPerfil().getNombreOficio());
         }
     }
 }

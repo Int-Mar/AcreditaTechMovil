@@ -1,6 +1,8 @@
 package com.hygeonix.AcreditaTech.servicio;
 
 import com.hygeonix.AcreditaTech.R;
+import com.hygeonix.AcreditaTech.database.CatalogoDao;
+import com.hygeonix.AcreditaTech.database.UsuarioDao;
 import com.hygeonix.AcreditaTech.modelo.Catalogo;
 import com.hygeonix.AcreditaTech.modelo.LoginRequest;
 import com.hygeonix.AcreditaTech.modelo.LoginResponse;
@@ -18,6 +20,8 @@ import java.util.Map;
 /**
  * Acceso: iniciar sesión, registro, catálogos y revisar la sesión.
  * Traducción de controladores/acceso_controlador.js y seguridad/sesion.js.
+ *
+ * Los usuarios se buscan en SQLite (database/UsuarioDao).
  *
  * En el backend la sesión era un token JWT firmado. Aquí es un texto al azar que
  * se guarda en memoria junto con el id del usuario y la hora en que vence (8 horas).
@@ -60,38 +64,36 @@ public final class AuthServicio {
     // (antes POST /api/acceso/iniciar-sesion)
     public static synchronized Resultado<LoginResponse> iniciarSesion(LoginRequest datos) {
         // 1. Validar que llegaron los dos campos
-        if (datos == null || !Validaciones.esTexto(datos.correo) || !Validaciones.esTexto(datos.contrasena)
-                || datos.correo.trim().isEmpty() || datos.contrasena.isEmpty()) {
+        if (datos == null || !Validaciones.esTexto(datos.getCorreo()) || !Validaciones.esTexto(datos.getContrasena())
+                || datos.getCorreo().trim().isEmpty() || datos.getContrasena().isEmpty()) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_faltan_datos);
         }
 
         // 2. Normalizar el correo y poner un tope de longitud
-        String correo = datos.correo.trim().toLowerCase(Locale.ROOT);
+        String correo = datos.getCorreo().trim().toLowerCase(Locale.ROOT);
 
         // 3. Límite de intentos por correo (ya normalizado, así "Juan@" y "juan@" cuentan igual)
         if (!LIMITE_LOGIN.permitir(correo)) {
             return Resultado.error(Resultado.DEMASIADOS_INTENTOS, R.string.srv_demasiados_intentos);
         }
 
-        if (correo.length() > Validaciones.CORREO_MAX || datos.contrasena.length() > 72) {
+        if (correo.length() > Validaciones.CORREO_MAX || datos.getContrasena().length() > 72) {
             return Resultado.error(Resultado.SIN_SESION, R.string.srv_login_incorrecto);
         }
 
         // 4. Buscar el usuario. Si no existe, responder igual que si la contraseña
         //    fuera mala (nunca decimos cuál de los dos falló, por seguridad)
-        Usuario usuario = DatosPrueba.buscarPorCorreo(correo);
-        if (usuario == null || !Cifrado.comparar(datos.contrasena, usuario.contrasena)) {
+        Usuario usuario = new UsuarioDao().buscarPorCorreo(correo);
+        if (usuario == null || !Cifrado.comparar(datos.getContrasena(), usuario.getContrasena())) {
             return Resultado.error(Resultado.SIN_SESION, R.string.srv_login_incorrecto);
         }
 
         // 5. Crear la sesión (dura 8 horas)
         String token = Cifrado.azarHex(32);
-        SESIONES.put(token, new Sesion(usuario.id_usuario, usuario.id_tipo_usuario,
+        SESIONES.put(token, new Sesion(usuario.getIdUsuario(), usuario.getIdTipoUsuario(),
                 System.currentTimeMillis() + Reglas.DURACION_SESION_MS));
 
-        LoginResponse respuesta = new LoginResponse();
-        respuesta.token = token;
-        respuesta.id_tipo_usuario = usuario.id_tipo_usuario;
+        LoginResponse respuesta = new LoginResponse(token, usuario.getIdTipoUsuario());
         return Resultado.ok(respuesta, R.string.srv_sesion_iniciada);
     }
 
@@ -127,41 +129,43 @@ public final class AuthServicio {
     // ── Catálogos ──────────────────────────────────────────────────────────
     // (antes GET /api/acceso/catalogos)
     public static Resultado<Catalogos> obtenerCatalogos() {
-        return Resultado.ok(new Catalogos(DatosPrueba.ALCALDIAS, DatosPrueba.OFICIOS));
+        CatalogoDao catalogos = new CatalogoDao();
+        return Resultado.ok(new Catalogos(catalogos.listarAlcaldias(), catalogos.listarOficios()));
     }
 
     // ── Registro ───────────────────────────────────────────────────────────
     // (antes POST /api/acceso/registro). El registro se hace en la web.
     public static synchronized Resultado<Integer> registrar(RegistroRequest datos) {
         // 1. Los campos de texto deben llegar
-        if (datos == null || !Validaciones.esTexto(datos.nombre) || !Validaciones.esTexto(datos.correo)
-                || !Validaciones.esTexto(datos.contrasena) || !Validaciones.esTexto(datos.telefono)
-                || !Validaciones.esTexto(datos.curp)) {
+        if (datos == null || !Validaciones.esTexto(datos.getNombre()) || !Validaciones.esTexto(datos.getCorreo())
+                || !Validaciones.esTexto(datos.getContrasena()) || !Validaciones.esTexto(datos.getTelefono())
+                || !Validaciones.esTexto(datos.getCurp())) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_faltan_datos);
         }
-        if (!Validaciones.esIdValido(datos.id_alcaldia) || !Validaciones.esIdValido(datos.id_oficio)) {
+        if (!Validaciones.esIdValido(datos.getIdAlcaldia()) || !Validaciones.esIdValido(datos.getIdOficio())) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_faltan_datos);
         }
-        if (!datos.acepta_terminos) {
+        if (!datos.isAceptaTerminos()) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_acepta_terminos);
         }
 
         // 2. Limpiar y normalizar ANTES de validar y de buscar duplicados
-        String nombre = datos.nombre.trim();
-        String correo = datos.correo.trim().toLowerCase(Locale.ROOT);
-        String curp = datos.curp.trim().toUpperCase(Locale.ROOT);
+        String nombre = datos.getNombre().trim();
+        String correo = datos.getCorreo().trim().toLowerCase(Locale.ROOT);
+        String telefono = datos.getTelefono();
+        String curp = datos.getCurp().trim().toUpperCase(Locale.ROOT);
 
         // 3. Validar el formato (las reglas viven en validacion/Validaciones)
         if (!Validaciones.esNombre(nombre)) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_nombre_invalido);
         }
-        if (!Validaciones.esTelefono55(datos.telefono)) {
+        if (!Validaciones.esTelefono55(telefono)) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_telefono_invalido);
         }
         if (!Validaciones.esCorreoValido(correo)) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_correo_invalido);
         }
-        if (!Validaciones.esContrasena(datos.contrasena)) {
+        if (!Validaciones.esContrasena(datos.getContrasena())) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_contrasena_invalida);
         }
         if (!Validaciones.esCurp(curp)) {
@@ -169,40 +173,32 @@ public final class AuthServicio {
         }
 
         // 4. La alcaldía y el oficio deben existir
-        String alcaldia = DatosPrueba.nombreDe(DatosPrueba.ALCALDIAS, datos.id_alcaldia);
-        String oficio = DatosPrueba.nombreDe(DatosPrueba.OFICIOS, datos.id_oficio);
-        if (alcaldia == null || oficio == null) {
+        CatalogoDao catalogos = new CatalogoDao();
+        if (!catalogos.existeAlcaldia(datos.getIdAlcaldia()) || !catalogos.existeOficio(datos.getIdOficio())) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_alcaldia_oficio);
         }
 
         // 5. Revisar duplicados
-        if (DatosPrueba.buscarPorCorreo(correo) != null) {
+        UsuarioDao usuarios = new UsuarioDao();
+        if (usuarios.buscarPorCorreo(correo) != null) {
             return Resultado.error(Resultado.CONFLICTO, R.string.srv_correo_repetido);
         }
-        if (DatosPrueba.buscarPorTelefono(datos.telefono) != null) {
+        if (usuarios.buscarPorTelefono(telefono) != null) {
             return Resultado.error(Resultado.CONFLICTO, R.string.srv_telefono_repetido);
         }
-        if (DatosPrueba.buscarPorCurp(curp) != null) {
+        if (usuarios.buscarPorCurp(curp) != null) {
             return Resultado.error(Resultado.CONFLICTO, R.string.srv_curp_repetida);
         }
 
-        // 6. Cifrar la contraseña y guardar (en memoria)
-        Usuario nuevo = new Usuario();
-        nuevo.id_usuario = DatosPrueba.siguienteIdUsuario++;
-        nuevo.id_tipo_usuario = Reglas.ROL_TRABAJADOR;
-        nuevo.nombre = nombre;
-        nuevo.correo = correo;
-        nuevo.contrasena = Cifrado.cifrar(datos.contrasena);
-        nuevo.telefono = datos.telefono;
-        nuevo.curp = curp;
-        nuevo.id_alcaldia = datos.id_alcaldia;
-        nuevo.nombre_alcaldia = alcaldia;
-        nuevo.id_oficio = datos.id_oficio;
-        nuevo.nombre_oficio = oficio;
-        nuevo.estatus = Reglas.ESTATUS_EN_PROCESO;
-        nuevo.fecha_registro = new SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(new Date());
-        DatosPrueba.USUARIOS.add(nuevo);
+        // 6. Cifrar la contraseña y guardar en SQLite
+        String hoy = new SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(new Date());
+        Usuario nuevo = new Usuario(Reglas.ROL_TRABAJADOR, nombre, correo, Cifrado.cifrar(datos.getContrasena()),
+                telefono, curp, datos.getIdAlcaldia(), datos.getIdOficio(), Reglas.ESTATUS_EN_PROCESO, hoy);
+        long idNuevo = usuarios.insertar(nuevo);
+        if (idNuevo < 0) {
+            return Resultado.error(Resultado.ERROR_INTERNO, R.string.error_interno);
+        }
 
-        return Resultado.creado(nuevo.id_usuario, R.string.srv_registro_exitoso);
+        return Resultado.creado((int) idNuevo, R.string.srv_registro_exitoso);
     }
 }
