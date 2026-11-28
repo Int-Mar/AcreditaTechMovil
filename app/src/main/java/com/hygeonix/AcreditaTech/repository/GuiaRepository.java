@@ -6,58 +6,42 @@ import androidx.annotation.NonNull;
 
 import com.hygeonix.AcreditaTech.modelo.Guia;
 import com.hygeonix.AcreditaTech.modelo.GuiasResponse;
-import com.hygeonix.AcreditaTech.network.ApiClient;
+import com.hygeonix.AcreditaTech.servicio.GuiaServicio;
+import com.hygeonix.AcreditaTech.servicio.Resultado;
+import com.hygeonix.AcreditaTech.util.SessionManager;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
-
 /**
- * Trae las guías del oficio del trabajador desde el servidor (GET /api/guias).
- * El servidor ya filtra por el oficio del usuario de la sesión.
+ * Trae las guías del oficio del trabajador desde GuiaServicio (antes GET /api/guias).
+ * El servicio ya filtra por el oficio del usuario de la sesión.
  *
- * No se guarda ninguna copia en el teléfono: sin conexión no hay guías.
+ * No se guarda ninguna copia en el teléfono.
  */
 public class GuiaRepository {
 
-    public interface Resultado {
+    public interface Respuesta {
         void alTerminar(@NonNull List<Guia> guias);
 
-        /** El servidor respondió con un error (400, 401, 404, 500...). */
-        void alFallar(@NonNull Response<?> respuesta);
-
-        /** No hubo conexión o el servidor no respondió. */
-        void sinConexion();
+        /** El servicio respondió con un error (400, 401, 404...). */
+        void alFallar(@NonNull Resultado<?> resultado);
     }
 
-    private final Context contexto;
+    private final SessionManager sesion;
 
     public GuiaRepository(Context contexto) {
-        this.contexto = contexto.getApplicationContext();
+        this.sesion = new SessionManager(contexto);
     }
 
     /** @param tipo 1 = técnica, 2 = salud ocupacional, null = todas. */
-    public void obtenerGuias(Integer tipo, Resultado resultado) {
-        ApiClient.api(contexto).guias(tipo).enqueue(new Callback<GuiasResponse>() {
-            @Override
-            public void onResponse(@NonNull Call<GuiasResponse> call,
-                                   @NonNull Response<GuiasResponse> respuesta) {
-                if (respuesta.isSuccessful() && respuesta.body() != null) {
-                    List<Guia> guias = respuesta.body().guias != null
-                            ? respuesta.body().guias : new ArrayList<>();
-                    resultado.alTerminar(guias);
-                } else {
-                    resultado.alFallar(respuesta);
-                }
-            }
-
-            @Override
-            public void onFailure(@NonNull Call<GuiasResponse> call, @NonNull Throwable t) {
-                resultado.sinConexion();
-            }
-        });
+    public void obtenerGuias(Integer tipo, Respuesta respuesta) {
+        Resultado<GuiasResponse> resultado = GuiaServicio.verGuias(sesion.getToken(), tipo, false);
+        if (resultado.esExito() && resultado.datos != null) {
+            List<Guia> guias = resultado.datos.guias != null ? resultado.datos.guias : new ArrayList<>();
+            respuesta.alTerminar(guias);
+        } else {
+            respuesta.alFallar(resultado);
+        }
     }
 }

@@ -12,21 +12,18 @@ import com.hygeonix.AcreditaTech.R;
 import com.hygeonix.AcreditaTech.adaptador.GuiaAdapter;
 import com.hygeonix.AcreditaTech.modelo.Guia;
 import com.hygeonix.AcreditaTech.repository.GuiaRepository;
-import com.hygeonix.AcreditaTech.util.Red;
+import com.hygeonix.AcreditaTech.servicio.Reglas;
+import com.hygeonix.AcreditaTech.servicio.Resultado;
+import com.hygeonix.AcreditaTech.util.Pantalla;
 
 import java.util.List;
 
-import retrofit2.Response;
-
 /**
  * Muestra las guías de un tipo (técnica u ocupacional) del oficio del trabajador,
- * una tarjeta por guía en un RecyclerView. El servidor ya filtra por oficio;
+ * una tarjeta por guía en un RecyclerView. GuiaServicio ya filtra por oficio;
  * la app solo muestra lo que llega.
  */
 public class DetalleGuiaActivity extends AppCompatActivity {
-
-    private static final int TIPO_TECNICA = 1;
-    private static final int TIPO_SALUD = 2;
 
     private TextView txtEstado;
     private RecyclerView recyclerGuias;
@@ -41,7 +38,7 @@ public class DetalleGuiaActivity extends AppCompatActivity {
         NavActivity.setupNav(this);
 
         boolean ocupacional = "OCUPACIONAL".equals(getIntent().getStringExtra("TIPO_GUIA"));
-        int tipo = ocupacional ? TIPO_SALUD : TIPO_TECNICA;
+        int tipo = ocupacional ? Reglas.TIPO_SALUD : Reglas.TIPO_TECNICA;
 
         TextView txtSubtipo = findViewById(R.id.txtGuideSubtype);
         txtSubtipo.setText(ocupacional ? R.string.guia_ocupacional : R.string.guia_tecnica);
@@ -53,9 +50,7 @@ public class DetalleGuiaActivity extends AppCompatActivity {
         recyclerGuias = findViewById(R.id.recyclerGuias);
         recyclerGuias.setAdapter(adaptador);
 
-        mostrarMensaje(getString(R.string.cargando));
-
-        new GuiaRepository(this).obtenerGuias(tipo, new GuiaRepository.Resultado() {
+        new GuiaRepository(this).obtenerGuias(tipo, new GuiaRepository.Respuesta() {
             @Override
             public void alTerminar(@NonNull List<Guia> guias) {
                 if (guias.isEmpty()) {
@@ -68,14 +63,9 @@ public class DetalleGuiaActivity extends AppCompatActivity {
             }
 
             @Override
-            public void alFallar(@NonNull Response<?> respuesta) {
-                if (Red.sesionExpirada(DetalleGuiaActivity.this, respuesta)) return;
-                mostrarMensaje(Red.mensajeDeError(respuesta, getString(R.string.error_sin_conexion)));
-            }
-
-            @Override
-            public void sinConexion() {
-                mostrarMensaje(getString(R.string.guias_sin_conexion));
+            public void alFallar(@NonNull Resultado<?> resultado) {
+                if (Pantalla.sesionExpirada(DetalleGuiaActivity.this, resultado)) return;
+                mostrarMensaje(Pantalla.mensaje(DetalleGuiaActivity.this, resultado, R.string.error_interno));
             }
         });
     }

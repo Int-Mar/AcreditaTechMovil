@@ -1,113 +1,115 @@
 package com.hygeonix.AcreditaTech.util;
 
-import android.app.Activity;
+import android.content.ContentResolver;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.os.Handler;
-import android.os.Looper;
+import android.graphics.Matrix;
+import android.media.ExifInterface;
+import android.net.Uri;
 import android.widget.ImageView;
 
 import androidx.core.graphics.drawable.RoundedBitmapDrawable;
 import androidx.core.graphics.drawable.RoundedBitmapDrawableFactory;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
-
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.Response;
-import okhttp3.ResponseBody;
+import java.io.InputStream;
 
 /**
- * Descarga la foto de perfil (foto_url que manda GET /api/perfil; el backend la
- * guarda en el bucket "fotos-perfil" de Supabase Storage) y la pone recortada en
- * círculo dentro del avatar.
+ * Ayudas para la foto de perfil:
+ *  - preparar(): toma la foto de la cámara o de la galería, la reduce y la
+ *    convierte en JPG (bytes) para dársela a PerfilServicio.subirFoto.
+ *  - mostrar(): pone esos bytes recortados en círculo dentro del avatar.
  *
- * Usa su propio cliente, sin AuthInterceptor, para no mandar el token de la
- * sesión a un servidor que no es el nuestro. No guarda la foto en el teléfono.
+ * La foto solo vive en memoria; no se guarda en el teléfono.
  */
 public final class FotoPerfil {
 
-    private static final long MAX_BYTES = 5L * 1024 * 1024; // el backend acepta hasta 2 MB
-    private static final ExecutorService HILO = Executors.newSingleThreadExecutor();
-    private static final Handler PRINCIPAL = new Handler(Looper.getMainLooper());
-    private static OkHttpClient cliente;
-
-    public interface AlTerminar {
-        void listo(boolean exito);
-    }
+    /** Lado máximo de la foto en píxeles: suficiente para el avatar y pesa muy poco. */
+    private static final int LADO_MAXIMO = 512;
+    private static final int CALIDAD_JPG = 85;
 
     private FotoPerfil() { }
 
-    private static synchronized OkHttpClient cliente() {
-        if (cliente == null) {
-            cliente = new OkHttpClient.Builder()
-                    .connectTimeout(20, TimeUnit.SECONDS)
-                    .readTimeout(20, TimeUnit.SECONDS)
-                    .build();
-        }
-        return cliente;
-    }
-
-    /** Si no hay URL o falla la descarga, el avatar se queda con la imagen por defecto. */
-    public static void cargar(Activity activity, String url, ImageView avatar, AlTerminar alTerminar) {
-        if (url == null || url.trim().isEmpty()) {
-            alTerminar.listo(false);
-            return;
-        }
-        int lado = Math.max(avatar.getLayoutParams().width, 1);
-
-        HILO.execute(() -> {
-            Bitmap foto = null;
-            Request peticion = new Request.Builder().url(url.trim()).build();
-            try (Response respuesta = cliente().newCall(peticion).execute()) {
-                ResponseBody cuerpo = respuesta.body();
-                if (respuesta.isSuccessful() && cuerpo != null
-                        && (cuerpo.contentLength() < 0 || cuerpo.contentLength() <= MAX_BYTES)) {
-                    foto = decodificar(cuerpo.bytes(), lado);
-                }
-            } catch (IOException | IllegalArgumentException ignorado) {
-                // Sin conexión, URL inválida o la imagen ya no existe
+    /**
+     * Lee la imagen de la Uri (cámara o galería), la endereza según la orientación
+     * con que se tomó, la recorta cuadrada desde el centro, la reduce a 512 px y la
+     * comprime en JPG. Regresa null si no se pudo leer.
+     *
+     * Hace trabajo pesado: llamarla fuera del hilo principal.
+     */
+    public static byte[] preparar(ContentResolver resolver, Uri uri) {
+        try {
+            // 1. Medir sin cargar la imagen completa en memoria
+            BitmapFactory.Options medidas = new BitmapFactory.Options();
+            medidas.inJustDecodeBounds = true;
+            try (InputStream entrada = resolver.openInputStream(uri)) {
+                if (entrada == null) return null;
+                BitmapFactory.decodeStream(entrada, null, medidas);
             }
+            if (medidas.outWidth <= 0 || medidas.outHeight <= 0) return null;
 
-            Bitmap resultado = foto;
-            PRINCIPAL.post(() -> {
-                if (activity.isFinishing() || activity.isDestroyed()) return;
-                if (resultado == null) {
-                    alTerminar.listo(false);
-                    return;
-                }
-                RoundedBitmapDrawable circulo =
-                        RoundedBitmapDrawableFactory.create(activity.getResources(), resultado);
-                circulo.setCircular(true);
-                avatar.setImageDrawable(circulo);
-                alTerminar.listo(true);
-            });
-        });
+            // 2. Cargarla ya reducida (inSampleSize = 2, 4, 8...)
+            int escala = 1;
+            while (Math.min(medidas.outWidth, medidas.outHeight) / (escala * 2) >= LADO_MAXIMO) escala *= 2;
+            BitmapFactory.Options opciones = new BitmapFactory.Options();
+            opciones.inSampleSize = escala;
+            Bitmap original;
+            try (InputStream entrada = resolver.openInputStream(uri)) {
+                if (entrada == null) return null;
+                original = BitmapFactory.decodeStream(entrada, null, opciones);
+            }
+            if (original == null) return null;
+
+            // 3. Enderezar (muchas cámaras guardan la foto "acostada" con un dato EXIF)
+            int grados = gradosDeRotacion(resolver, uri);
+
+            // 4. Recortar cuadrada desde el centro, rotar y reducir en un solo paso
+            int lado = Math.min(original.getWidth(), original.getHeight());
+            int x = (original.getWidth() - lado) / 2;
+            int y = (original.getHeight() - lado) / 2;
+            float factor = Math.min(1f, (float) LADO_MAXIMO / lado);
+            Matrix matriz = new Matrix();
+            matriz.postScale(factor, factor);
+            matriz.postRotate(grados);
+            Bitmap lista = Bitmap.createBitmap(original, x, y, lado, lado, matriz, true);
+            if (lista != original) original.recycle();
+
+            // 5. Comprimir en JPG
+            ByteArrayOutputStream salida = new ByteArrayOutputStream();
+            lista.compress(Bitmap.CompressFormat.JPEG, CALIDAD_JPG, salida);
+            lista.recycle();
+            return salida.toByteArray();
+        } catch (IOException | SecurityException | OutOfMemoryError e) {
+            return null;
+        }
     }
 
-    /** Reduce la imagen al tamaño del avatar y la recorta cuadrada desde el centro. */
-    private static Bitmap decodificar(byte[] datos, int lado) {
-        BitmapFactory.Options medidas = new BitmapFactory.Options();
-        medidas.inJustDecodeBounds = true;
-        BitmapFactory.decodeByteArray(datos, 0, datos.length, medidas);
-        if (medidas.outWidth <= 0 || medidas.outHeight <= 0) return null;
+    /** Pone la foto (bytes JPG o PNG) recortada en círculo. Regresa false si no se pudo. */
+    public static boolean mostrar(ImageView avatar, byte[] foto) {
+        if (foto == null || foto.length == 0) return false;
+        Bitmap bitmap = BitmapFactory.decodeByteArray(foto, 0, foto.length);
+        if (bitmap == null) return false;
+        RoundedBitmapDrawable circulo =
+                RoundedBitmapDrawableFactory.create(avatar.getResources(), bitmap);
+        circulo.setCircular(true);
+        avatar.setImageDrawable(circulo);
+        return true;
+    }
 
-        int escala = 1;
-        while (Math.min(medidas.outWidth, medidas.outHeight) / (escala * 2) >= lado) escala *= 2;
-
-        BitmapFactory.Options opciones = new BitmapFactory.Options();
-        opciones.inSampleSize = escala;
-        Bitmap original = BitmapFactory.decodeByteArray(datos, 0, datos.length, opciones);
-        if (original == null) return null;
-
-        int min = Math.min(original.getWidth(), original.getHeight());
-        int x = (original.getWidth() - min) / 2;
-        int y = (original.getHeight() - min) / 2;
-        Bitmap cuadrada = Bitmap.createBitmap(original, x, y, min, min);
-        if (cuadrada != original) original.recycle();
-        return cuadrada;
+    private static int gradosDeRotacion(ContentResolver resolver, Uri uri) {
+        try (InputStream entrada = resolver.openInputStream(uri)) {
+            if (entrada == null) return 0;
+            int orientacion = new ExifInterface(entrada).getAttributeInt(
+                    ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
+            switch (orientacion) {
+                case ExifInterface.ORIENTATION_ROTATE_90: return 90;
+                case ExifInterface.ORIENTATION_ROTATE_180: return 180;
+                case ExifInterface.ORIENTATION_ROTATE_270: return 270;
+                default: return 0;
+            }
+        } catch (IOException e) {
+            return 0;
+        }
     }
 }

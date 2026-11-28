@@ -1,4 +1,4 @@
-package com.hygeonix.AcreditaTech.util;
+package com.hygeonix.AcreditaTech.validacion;
 
 import android.text.Editable;
 import android.text.TextWatcher;

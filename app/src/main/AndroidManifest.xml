@@ -2,9 +2,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- La app habla con el servidor de Render (https) -->
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- La app ya no usa internet: los servicios (paquete servicio) corren dentro de la app.
+         Cámara: para tomar la foto de perfil (PerfilActivity, intent ACTION_IMAGE_CAPTURE).
+         Se pide al usuario la primera vez que toca "Tomar foto". -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- La cámara es opcional: la app se puede instalar en teléfonos sin cámara
+         (en ese caso solo se usa la galería) -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
 
     <application
         android:name=".AcreditaTechApp"
@@ -36,6 +41,21 @@
         <activity android:name=".controlador.DetalleGuiaActivity" android:exported="false" />
         <activity android:name=".controlador.ConstanciaActivity" android:exported="false" />
         <activity android:name=".controlador.PerfilActivity" android:exported="false" />
+
+        <!-- FileProvider: comparte archivos de la app con otras apps de forma segura
+             (content:// en vez de file://). Se usa para:
+             - el archivo temporal donde la cámara guarda la foto de perfil
+             - abrir la Pre-Constancia en Android 7 a 9
+             Las carpetas permitidas están en res/xml/rutas_archivos.xml -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/rutas_archivos" />
+        </provider>
 
     </application>
 

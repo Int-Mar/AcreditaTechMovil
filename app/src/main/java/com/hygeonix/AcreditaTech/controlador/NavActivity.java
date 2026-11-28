@@ -10,7 +10,7 @@ import android.widget.PopupWindow;
 import androidx.appcompat.widget.SwitchCompat;
 
 import com.hygeonix.AcreditaTech.R;
-import com.hygeonix.AcreditaTech.util.Red;
+import com.hygeonix.AcreditaTech.util.Pantalla;
 import com.hygeonix.AcreditaTech.util.TemaManager;
 
 public class NavActivity {
@@ -18,7 +18,7 @@ public class NavActivity {
     public static void setupNav(Activity activity) {
 
         // Nombre del trabajador en el encabezado de la pantalla (si lo tiene)
-        Red.mostrarNombre(activity);
+        Pantalla.mostrarNombre(activity);
 
         // Botón Menú (navMenu) -> Abre el mini menú flotante de ancho completo
         View navMenu = activity.findViewById(R.id.navMenu);
@@ -53,8 +53,8 @@ public class NavActivity {
                 View layoutLogout = popupView.findViewById(R.id.layoutLogout);
                 layoutLogout.setOnClickListener(view -> {
                     popupWindow.dismiss();
-                    // Borra el token y regresa al login sin dejar pantallas atrás
-                    Red.irAlLogin(activity);
+                    // Cierra la sesión y regresa al login sin dejar pantallas atrás
+                    Pantalla.irAlLogin(activity);
                 });
 
                 // Para mostrar el mini menú flotando arriba de la barra de navegación

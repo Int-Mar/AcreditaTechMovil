@@ -1,6 +1,6 @@
 package com.hygeonix.AcreditaTech.modelo;
 
-/** Respuesta de GET /api/constancia. */
+/** Lo que regresa ConstanciaServicio.verMiConstancia (antes GET /api/constancia). */
 public class ConstanciaResponse {
     public boolean tiene_constancia;
     /** true si aprobó las dos pruebas y aún no la ha generado. */

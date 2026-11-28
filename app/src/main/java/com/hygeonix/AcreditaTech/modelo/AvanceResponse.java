@@ -1,13 +1,13 @@
 package com.hygeonix.AcreditaTech.modelo;
 
-/** Respuesta de GET /api/avance (Backend/controladores/avance_controlador.js). */
+/** Lo que regresa AvanceServicio.verAvance (antes GET /api/avance). */
 public class AvanceResponse {
     /** 0, 50 o 100: cada prueba aprobada suma 50. */
     public int porcentaje;
     /** "En Diagnóstico", "Preparación Completada" o "Vencida". */
     public String estatus;
     public Prueba tecnica;
-    /** En salud el servidor no manda la calificación, solo el estado. */
+    /** En salud el servicio no manda la calificación, solo el estado. */
     public Prueba salud;
 
     public static class Prueba {

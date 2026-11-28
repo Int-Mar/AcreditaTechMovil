@@ -1,7 +1,7 @@
 package com.hygeonix.AcreditaTech.modelo;
 
 /**
- * Cuerpo de PUT /api/perfil. El backend nuevo solo acepta nombre y teléfono
+ * Datos para PerfilServicio.editarPerfil (antes PUT /api/perfil). Solo nombre y teléfono
  * (la alcaldía y el oficio no se editan).
  */
 public class EditarPerfilRequest {

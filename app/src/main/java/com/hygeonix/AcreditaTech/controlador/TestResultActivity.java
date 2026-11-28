@@ -4,21 +4,18 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.hygeonix.AcreditaTech.R;
 import com.hygeonix.AcreditaTech.modelo.AvanceResponse;
-import com.hygeonix.AcreditaTech.network.ApiClient;
-import com.hygeonix.AcreditaTech.util.Red;
-
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
+import com.hygeonix.AcreditaTech.servicio.AvanceServicio;
+import com.hygeonix.AcreditaTech.servicio.Resultado;
+import com.hygeonix.AcreditaTech.util.Pantalla;
+import com.hygeonix.AcreditaTech.util.SessionManager;
 
 /**
  * Resultados de los tests (solo lectura). Los tests se hacen en la web;
- * aquí solo se muestra lo que responde GET /api/avance.
+ * aquí solo se muestra lo que regresa AvanceServicio.verAvance.
  */
 public class TestResultActivity extends AppCompatActivity {
 
@@ -67,25 +64,14 @@ public class TestResultActivity extends AppCompatActivity {
     }
 
     private void cargar() {
-        ApiClient.api(this).avance().enqueue(new Callback<AvanceResponse>() {
-            @Override
-            public void onResponse(@NonNull Call<AvanceResponse> call,
-                                   @NonNull Response<AvanceResponse> respuesta) {
-                if (Red.sesionExpirada(TestResultActivity.this, respuesta)) return;
-                AvanceResponse avance = respuesta.body();
-                if (!respuesta.isSuccessful() || avance == null) {
-                    txtDetalle.setText(Red.mensajeDeError(respuesta,
-                            getString(R.string.error_sin_conexion)));
-                    return;
-                }
-                mostrar(avance);
-            }
-
-            @Override
-            public void onFailure(@NonNull Call<AvanceResponse> call, @NonNull Throwable t) {
-                txtDetalle.setText(R.string.error_sin_conexion);
-            }
-        });
+        Resultado<AvanceResponse> resultado =
+                AvanceServicio.verAvance(new SessionManager(this).getToken());
+        if (Pantalla.sesionExpirada(this, resultado)) return;
+        if (!resultado.esExito() || resultado.datos == null) {
+            txtDetalle.setText(Pantalla.mensaje(this, resultado, R.string.error_interno));
+            return;
+        }
+        mostrar(resultado.datos);
     }
 
     private void mostrar(AvanceResponse avance) {
@@ -147,7 +133,7 @@ public class TestResultActivity extends AppCompatActivity {
         return p.estado == null || "Pendiente".equals(p.estado);
     }
 
-    /** El estado lo manda el servidor; si no viene, "Pendiente" en el idioma del teléfono. */
+    /** El estado lo manda el servicio; si no viene, "Pendiente" en el idioma del teléfono. */
     private String textoEstado(AvanceResponse.Prueba p) {
         return p.estado != null ? p.estado : getString(R.string.estado_pendiente);
     }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carpetas que FileProvider puede compartir con otras apps (ver AndroidManifest.xml) -->
+<paths>
+    <!-- cache/fotos: archivo temporal donde la cámara guarda la foto de perfil.
+         La app lo borra en cuanto lee la foto (la foto solo vive en memoria). -->
+    <cache-path name="fotos" path="fotos/" />
+
+    <!-- Descargas propias de la app: Pre-Constancia en Android 7 a 9 -->
+    <external-files-path name="descargas" path="Download/" />
+</paths>

@@ -48,9 +48,9 @@
         Azcapotzalco and Miguel Hidalgo.</string>
     <string name="terms_aceptar">Accept and continue</string>
 
-    <!-- Conexión con el servidor -->
-    <string name="cargando">Connecting to the server…</string>
-    <string name="error_sin_conexion">Could not connect. Please wait a moment and try again.</string>
+    <!-- Carga y errores generales -->
+    <string name="cargando">Loading…</string>
+    <string name="error_interno">Something went wrong. Please try again.</string>
     <string name="error_login">Incorrect email or password. Please check your details.</string>
     <string name="error_campos_vacios">Enter your email and password.</string>
     <string name="error_solo_trabajador">The admin panel is only available on the website.</string>
@@ -64,7 +64,6 @@
     <string name="guias_de_tu_oficio">Guides for your trade</string>
     <string name="guias_tecnicas_titulo">Technical guides for your trade</string>
     <string name="guias_salud_titulo">Occupational health guides</string>
-    <string name="guias_sin_conexion">You need an internet connection to see your guides.</string>
     <string name="guias_vacias">There are no guides for your trade yet.</string>
     <string name="guia_numero">Guide %1$d of %2$d</string>
     <string name="guia_generica">Guide %1$d</string>
@@ -87,9 +86,8 @@
     <string name="constancia_aprobaste">You passed both assessments.</string>
     <string name="constancia_puedes_generar">You can now generate and download your Pre-Certificate.</string>
     <string name="constancia_bloqueada">Complete your assessments on the website to unlock this</string>
-    <string name="constancia_descargando">Downloading…</string>
+    <string name="constancia_descargando">Generating…</string>
     <string name="constancia_guardada">Pre-Certificate saved to Downloads</string>
-    <string name="constancia_sin_conexion">You need a connection to download your Pre-Certificate.</string>
 
     <!-- Resultados de los tests -->
     <string name="result_titulo_tecnico">Technical Test Score</string>
@@ -146,8 +144,60 @@
     <string name="val_correo_usuario" formatted="false">Only letters, numbers and . _ % + - are allowed before the @</string>
     <string name="val_correo_sin_dominio">The domain after the @ is missing (example: gmail.com)</string>
     <string name="val_correo_dominio">The email domain is not valid</string>
-    <string name="val_correo_gmail">Use your Gmail account (@gmail.com)</string>
+    <string name="val_correo_gmail">Use an @gmail.com, @outlook.com or @hotmail.com email</string>
     <string name="val_contrasena_vacia">Enter your password</string>
     <string name="val_contrasena_corta">Password must be at least 8 characters</string>
     <string name="val_contrasena_larga">Password cannot be longer than 20 characters</string>
+
+    <!-- Foto de perfil (cámara / galería) -->
+    <string name="perfil_cambiar_foto_desc">Change profile photo</string>
+    <string name="foto_tomar">Take photo</string>
+    <string name="foto_galeria">Gallery</string>
+    <string name="foto_permiso_negado">Camera permission is needed to take a photo.</string>
+    <string name="foto_sin_camara">No camera app found on this phone.</string>
+    <string name="foto_sin_galeria">No gallery app found on this phone.</string>
+    <string name="foto_error_leer">Could not read the image. Try another one.</string>
+
+    <!-- Pre-Constancia en PDF (util/ConstanciaPdf) -->
+    <string name="constancia_error_guardar">Could not save the Pre-Certificate. Please try again.</string>
+    <string name="pdf_titulo">Pre-Certificate of Trade Preparation</string>
+    <string name="pdf_subtitulo">Accreditation for trade workers</string>
+    <string name="pdf_otorga">Awarded to</string>
+    <string name="pdf_oficio">Trade</string>
+    <string name="pdf_alcaldia">Borough</string>
+    <string name="pdf_folio">Folio</string>
+    <string name="pdf_vigente">Valid</string>
+    <string name="pdf_firma">Digital signature</string>
+    <string name="pdf_vigencia">Valid for %1$d months from the issue date.</string>
+
+    <!-- Mensajes de los servicios (paquete servicio, antes los mandaba el servidor) -->
+    <string name="srv_faltan_datos">Required information is missing</string>
+    <string name="srv_login_incorrecto">Incorrect email or password</string>
+    <string name="srv_demasiados_intentos">Too many attempts. Please try again in a few minutes</string>
+    <string name="srv_sesion_iniciada">Signed in</string>
+    <string name="srv_inicia_sesion">Log in to continue</string>
+    <string name="srv_usuario_no_encontrado">User not found</string>
+    <string name="srv_nombre_invalido">Invalid name: letters only, between 5 and 25 characters</string>
+    <string name="srv_telefono_invalido">Invalid phone: 10 digits starting with 55</string>
+    <string name="srv_correo_invalido">Invalid email: must be @gmail.com, @outlook.com or @hotmail.com, up to 50 characters</string>
+    <string name="srv_contrasena_invalida">Invalid password: 8 to 20 characters with uppercase, lowercase, number and symbol</string>
+    <string name="srv_curp_invalida">Invalid CURP: check that it has the right format (18 characters)</string>
+    <string name="srv_acepta_terminos">You must accept the terms</string>
+    <string name="srv_alcaldia_oficio">Invalid borough or trade</string>
+    <string name="srv_correo_repetido">This email is already registered</string>
+    <string name="srv_telefono_repetido">This phone number is already registered</string>
+    <string name="srv_curp_repetida">This CURP is already registered</string>
+    <string name="srv_registro_exitoso">Registration successful!</string>
+    <string name="srv_perfil_actualizado">Profile updated successfully</string>
+    <string name="srv_sin_imagen">No image was received</string>
+    <string name="srv_solo_jpg_png">Only JPG or PNG images are allowed</string>
+    <string name="srv_imagen_invalida">The file is not a valid image</string>
+    <string name="srv_imagen_pesada">The image must not be larger than 2 MB</string>
+    <string name="srv_foto_actualizada">Photo updated successfully</string>
+    <string name="srv_tipo_guia">Type must be 1 (technical) or 2 (health)</string>
+    <string name="srv_debes_aprobar">You must pass both assessments to get your Pre-Certificate</string>
+    <string name="srv_constancia_vencida">Your Pre-Certificate has expired</string>
+    <string name="srv_sin_constancia_renovar">You do not have a Pre-Certificate to renew</string>
+    <string name="srv_constancia_vigente">Your Pre-Certificate is still valid</string>
+    <string name="srv_renovada">Your assessments were reset. Take them again to renew your Pre-Certificate</string>
 </resources>
