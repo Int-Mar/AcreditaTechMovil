@@ -109,7 +109,6 @@ public final class ContratoBD {
         public static final String CALIFICACION = "calificacion";
         public static final String ESTADO = "estado_aprobacion";
         public static final String INTENTOS = "intentos_acumulados";
-        /** Temas débiles separados por coma, por ejemplo "E-T2,E-T4". */
         public static final String TEMAS_DEBILES = "temas_debiles";
 
         static final String CREAR = "CREATE TABLE " + TABLA + " ("

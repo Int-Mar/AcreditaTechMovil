@@ -13,7 +13,6 @@ import java.util.List;
 /** Todo el SQL de la tabla de guías (ctutorial). */
 public class GuiaDao {
 
-    /** Columnas que se leen (nunca SELECT *). */
     private static final String[] COLUMNAS = {
             TablaGuias.ID, TablaGuias.ID_OFICIO, TablaGuias.ID_TIPO, TablaGuias.CODIGO, TablaGuias.CODIGO_TEMA,
             TablaGuias.TEMA, TablaGuias.TITULO, TablaGuias.CONTENIDO, TablaGuias.INFOGRAFIA

@@ -4,12 +4,10 @@ package com.hygeonix.AcreditaTech.modelo;
 public class ConstanciaResponse {
 
     private boolean tieneConstancia;
-    /** true si aprobó las dos pruebas y aún no la ha generado. */
     private boolean puedeGenerar;
     private String codigo;
     private String emitida;
     private String vigenteHasta;
-    /** "Vigente" o "Vencida". */
     private String estado;
 
     public ConstanciaResponse() { }

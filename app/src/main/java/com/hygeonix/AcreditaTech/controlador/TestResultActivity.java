@@ -23,9 +23,7 @@ import com.hygeonix.AcreditaTech.util.SessionManager;
  */
 public class TestResultActivity extends AppCompatActivity {
 
-    /** Extra con el avance (AvanceResponse, Parcelable). */
     public static final String EXTRA_AVANCE = "com.hygeonix.AcreditaTech.EXTRA_AVANCE";
-    /** Extra con qué test mostrar: TIPO_TECNICO, TIPO_OCUPACIONAL o TIPO_GENERAL. */
     public static final String EXTRA_TIPO_TEST = "com.hygeonix.AcreditaTech.EXTRA_TIPO_TEST";
 
     public static final int TIPO_GENERAL = 0;
@@ -109,7 +107,6 @@ public class TestResultActivity extends AppCompatActivity {
                 break;
             }
             case TIPO_OCUPACIONAL:
-                // En salud el trabajador no ve el número, solo el estado
                 txtPorcentaje.setText(salud.isAprobada() ? getString(R.string.estado_apta) : textoEstado(salud));
                 txtDetalle.setText(getString(R.string.result_intentos, salud.getIntentos()));
                 retroalimentacion(salud.isAprobada(), pendiente(salud),

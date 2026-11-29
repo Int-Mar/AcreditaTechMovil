@@ -15,7 +15,6 @@ final class GuiasIniciales {
 
     static Guia[] todas() {
         return new Guia[] {
-            // E-G1 · tema E-T1
             new Guia(0, 1, 1, "E-G1", "E-T1",
                 "Desenergizar y verificar antes de trabajar",
                 "Antes de tocar: corta la corriente, avisa y comprueba que no hay tensión",
@@ -28,7 +27,6 @@ final class GuiasIniciales {
                 + "• Que la luz no prenda no prueba que el cable esté sin corriente. En edificios y vecindades los circuitos suelen estar mal identificados.\n"
                 + "• Al cambiar un tablero, bajar el general no apaga los cables que llegan del medidor. Esa parte sigue con corriente y le corresponde a CFE.",
                 "Cuatro viñetas numeradas con un tablero, un aviso, un detector y una persona trabajando, con el cable de entrada del medidor resaltado en rojo."),
-            // E-G2 · tema E-T2
             new Guia(0, 1, 1, "E-G2", "E-T2",
                 "Protecciones y tablero",
                 "El interruptor protege al cable: por qué se dispara y cómo no empeorarlo",
@@ -39,7 +37,6 @@ final class GuiasIniciales {
                 + "• Si el interruptor se baja apenas lo subes, es probable que haya un corto. No insistas: revisa el circuito.\n"
                 + "• Si el tablero es muy viejo, recomienda reemplazarlo.",
                 "Tabla con tres cables de distinto grosor y su interruptor correspondiente, con una cruz roja sobre “interruptor grande, cable delgado”."),
-            // E-G3 · tema E-T3
             new Guia(0, 1, 1, "E-G3", "E-T3",
                 "Puesta a tierra y zonas húmedas",
                 "Tierra física y baños: cómo instalar un contacto que no te electrocute",
@@ -49,7 +46,6 @@ final class GuiasIniciales {
                 + "• Si la instalación no tiene tierra, lo correcto es tender un conductor desde el tablero. El ICFT solo es una protección parcial.\n"
                 + "• Una regadera eléctrica necesita circuito exclusivo, tierra y protección por falla a tierra. Nunca la conectes con extensión.",
                 "Baño con un contacto ICFT junto al lavabo y una línea verde de tierra hacia el tablero; una cruz roja sobre “tierra conectada al neutro”."),
-            // E-G4 · tema E-T4
             new Guia(0, 1, 1, "E-G4", "E-T4",
                 "Conductores y conexiones",
                 "Empalmes y cables viejos: conexiones que no se calientan ni se queman",
@@ -58,7 +54,6 @@ final class GuiasIniciales {
                 + "• Escoge el calibre del cable según lo que va a alimentar.\n"
                 + "• Señales de alerta: olor a quemado, cinta derretida, contactos calientes u oscuros, y focos que parpadean.",
                 "Tres cajas en fila: empalme con cinta dentro del muro (cruz roja), conector sin caja (amarillo) y conector dentro de caja con tapa (palomita verde)."),
-            // E-G5 · tema E-T5
             new Guia(0, 1, 1, "E-G5", "E-T5",
                 "Cargas y ampliaciones",
                 "Cálculo rápido de cargas: ¿aguanta tu tablero el aparato nuevo?",
@@ -69,7 +64,6 @@ final class GuiasIniciales {
                 + "• Aparatos como minisplit, calentador o regadera eléctrica trabajan horas seguidas: dales circuito exclusivo y no los cargues al límite.\n"
                 + "• Si la suma rebasa el interruptor general o el cable de entrada, no instales: recomienda ampliar la capacidad del servicio con CFE.",
                 "Barra que se llena al sumar refrigerador, lavadora, horno y calentador, con un tablero de 30 A que se desborda."),
-            // E-G6 · tema E-S1
             new Guia(0, 1, 2, "E-G6", "E-S1",
                 "EPP eléctrico",
                 "Tu equipo eléctrico: qué usar, cómo revisarlo y cuándo cambiarlo",
@@ -79,7 +73,6 @@ final class GuiasIniciales {
                 + "• Si algo está dañado, ya no aísla: reemplázalo.\n"
                 + "• Guarda los guantes limpios y sin doblar ni aplastar.",
                 "Silueta de trabajador con las cuatro piezas señaladas y una lista de “revisa antes de usar”."),
-            // E-G7 · tema E-S2
             new Guia(0, 1, 2, "E-G7", "E-S2",
                 "Choque y arco eléctrico",
                 "Choque y arco eléctrico: cómo pararte y qué evitar",
@@ -89,7 +82,6 @@ final class GuiasIniciales {
                 + "• Quítate anillos, cadenas y relojes metálicos, y evita ropa de fibras sintéticas que se derriten con el calor.\n"
                 + "• Si alguien recibe un choque, corta la corriente antes de tocarlo y llama al 911.",
                 "Trabajador de lado frente al tablero con la cara volteada, y un recuadro con el 911 y “corta la corriente primero”."),
-            // E-G8 · tema E-S3
             new Guia(0, 1, 2, "E-G8", "E-S3",
                 "Escaleras y trabajo en altura",
                 "Escaleras y altura: trabajar seguro sin caerte",
@@ -99,7 +91,6 @@ final class GuiasIniciales {
                 + "• En azoteas, no trabajes cerca del borde sin protección. Para trabajos en altura usa arnés con un punto de anclaje firme.\n"
                 + "• No trabajes en altura con lluvia o viento fuerte.",
                 "Escalera inclinada con la regla 1:4 dibujada, trabajador con arnés anclado y un borde de azotea marcado en rojo."),
-            // E-G9 · tema E-S4
             new Guia(0, 1, 2, "E-G9", "E-S4",
                 "Postura y carga física",
                 "Cuida tu espalda, hombros y cuello",
@@ -108,7 +99,6 @@ final class GuiasIniciales {
                 + "• No esperes a que el dolor sea fuerte para parar.\n"
                 + "• La NOM-036-1-STPS-2018 aplica al manejo manual de cargas desde 3 kg.",
                 "Dos siluetas, una cargando mal con la espalda doblada (cruz roja) y otra con las rodillas dobladas y la carga pegada al cuerpo (palomita verde)."),
-            // E-G10 · tema E-S5
             new Guia(0, 1, 2, "E-G10", "E-S5",
                 "Polvo, herramientas y calor",
                 "Polvo, ruido y calor en obra: protege tus ojos, pulmones, oídos y cuerpo",
@@ -117,7 +107,6 @@ final class GuiasIniciales {
                 + "• En días de calor, toma agua antes de tener sed, descansa a la sombra y usa gorra.\n"
                 + "• Señales de golpe de calor: mareo, piel muy caliente, confusión o desmayo. Llama al 911 y lleva a la persona a la sombra.",
                 "Cuatro íconos (lentes, mascarilla, tapones u orejeras, botella de agua) con una alerta roja de golpe de calor."),
-            // P-G1 · tema P-T1
             new Guia(0, 2, 1, "P-G1", "P-T1",
                 "Cerrar el agua y detectar fugas",
                 "Cerrar bien el agua y encontrar fugas sin romper de más",
@@ -129,7 +118,6 @@ final class GuiasIniciales {
                 + "• Revisa el WC con unas gotas de colorante en el tanque: si el color pasa a la taza sin jalar, hay fuga interna.\n"
                 + "• Si la fuga está en la calle o en la banqueta, se reporta a SACMEX (en 2024 pedía hacerlo por LOCATEL, 55 5658-1111).",
                 "Casa con tinaco y las dos llaves marcadas en rojo, y un medidor con la manecilla girando."),
-            // P-G2 · tema P-T2
             new Guia(0, 2, 1, "P-G2", "P-T2",
                 "Tinaco, cisterna y flotador",
                 "Tinaco y cisterna: flotador, rebosadero y limpieza segura",
@@ -140,7 +128,6 @@ final class GuiasIniciales {
                 + "• No mezcles cloro con otros productos, como ácido muriático.\n"
                 + "• Si el tinaco o la cisterna están rotos, sucios o sin tapa, avísalo al cliente.",
                 "Corte de tinaco con flotador y rebosadero señalados, y una cisterna con un ayudante afuera sosteniendo una cuerda."),
-            // P-G3 · tema P-T3
             new Guia(0, 2, 1, "P-G3", "P-T3",
                 "Tuberías y uniones",
                 "Uniones y pruebas: que la tubería no gotee después",
@@ -151,7 +138,6 @@ final class GuiasIniciales {
                 + "• Revisa cada unión con la tubería bajo presión.\n"
                 + "• Resana el muro solo después de que pase la prueba.",
                 "Cuatro viñetas del pegado (corte, rebaba, secado, pegamento) y un manómetro con la aguja estable."),
-            // P-G4 · tema P-T4
             new Guia(0, 2, 1, "P-G4", "P-T4",
                 "Drenaje y ventilación",
                 "Drenaje: olores, sifones y agua que regresa",
@@ -162,7 +148,6 @@ final class GuiasIniciales {
                 + "• Cuando el agua del drenaje regresa en lluvias, revisa si el atasco es de la casa o de la red.\n"
                 + "• Si es de la casa, destapa con sonda y considera una válvula antirretorno. Si es de la red, repórtalo a SACMEX.",
                 "Corte de un sifón con agua y otro seco, y una casa con una válvula antirretorno en la descarga."),
-            // P-G5 · tema P-T5
             new Guia(0, 2, 1, "P-G5", "P-T5",
                 "Calentadores y gas",
                 "Calentadores y gas: instalación segura y qué hacer con una fuga",
@@ -173,7 +158,6 @@ final class GuiasIniciales {
                 + "• Si no la encuentras, llama al 911 y a la empresa de gas.\n"
                 + "• El gas L.P. es más pesado que el aire y se acumula en la parte baja del lugar.",
                 "Baño cerrado con una cruz roja y un calentador en un patio con una palomita; una botella de agua jabonosa con burbujas en una unión."),
-            // P-G6 · tema P-S1
             new Guia(0, 2, 2, "P-G6", "P-S1",
                 "EPP de plomería",
                 "Tu equipo de plomería: qué usar y cuándo",
@@ -182,7 +166,6 @@ final class GuiasIniciales {
                 + "• El calzado antiderrapante evita resbalones en pisos mojados.\n"
                 + "• Revisa tu equipo antes de cada trabajo y cámbialo si está roto.",
                 "Silueta del trabajador con cuatro piezas señaladas y un recuadro “usa lentes al cortar o romper”."),
-            // P-G7 · tema P-S2
             new Guia(0, 2, 2, "P-G7", "P-S2",
                 "Químicos, pegamentos y vapores",
                 "Pegamentos, cloro y vapores: cómo no intoxicarte",
@@ -191,7 +174,6 @@ final class GuiasIniciales {
                 + "• Usa un producto a la vez y enjuaga bien entre uno y otro.\n"
                 + "• Si sientes mareo, tos o ardor en ojos o garganta, sal a un lugar con aire fresco.",
                 "Bote tapado junto a una ventana abierta, y un símbolo de “no mezclar” sobre dos botellas de químicos."),
-            // P-G8 · tema P-S3
             new Guia(0, 2, 2, "P-G8", "P-S3",
                 "Cisternas, registros y azoteas",
                 "Cisternas, registros y azoteas: entrar y subir con seguridad",
@@ -200,7 +182,6 @@ final class GuiasIniciales {
                 + "• En azoteas: no trabajes cerca del borde sin protección. Usa arnés con un punto de anclaje firme y una escalera sobre piso firme.\n"
                 + "• No trabajes en altura con lluvia o viento fuerte.",
                 "Dos escenas: un registro con un ayudante afuera, y una azotea con un trabajador con arnés anclado lejos del borde."),
-            // P-G9 · tema P-S4
             new Guia(0, 2, 2, "P-G9", "P-S4",
                 "Postura y carga física",
                 "Cuida tus rodillas, espalda y hombros",
@@ -209,7 +190,6 @@ final class GuiasIniciales {
                 + "• No esperes a que el dolor sea fuerte para parar.\n"
                 + "• La NOM-036-1-STPS-2018 aplica al manejo manual de cargas desde 3 kg.",
                 "Dos siluetas: una con la espalda doblada (cruz roja) y otra con las rodillas dobladas y la carga pegada al cuerpo (palomita verde)."),
-            // P-G10 · tema P-S5
             new Guia(0, 2, 2, "P-G10", "P-S5",
                 "Soplete, aguas negras e higiene",
                 "Soplete, aguas negras e higiene",
@@ -218,7 +198,6 @@ final class GuiasIniciales {
                 + "• Con aguas negras o drenajes: usa guantes impermeables, cubre tus heridas y lávate manos y antebrazos con agua y jabón antes de comer o tocarte la cara.\n"
                 + "• Si te cortas con algo del drenaje, lava la herida de inmediato y busca atención médica.",
                 "Soplete con un extintor al lado y materiales inflamables apartados, y un lavado de manos con jabón."),
-            // C-G1 · tema C-T1
             new Guia(0, 3, 1, "C-G1", "C-T1",
                 "Corte y maquinaria segura",
                 "Sierra y maquinaria: guardas, empujadores y desconectar antes de ajustar",
@@ -228,7 +207,6 @@ final class GuiasIniciales {
                 + "• Antes de cambiar el disco o ajustar la máquina: apágala, desconéctala de la corriente y espera a que todo se detenga por completo.\n"
                 + "• Revisa que el disco esté afilado y la pieza bien sujeta antes de cortar.",
                 "Sierra de mesa con la guarda, la cuchilla divisora y un empujador señalados, y un cable desconectado con un recuadro “desconecta antes de tocar”."),
-            // C-G2 · tema C-T2
             new Guia(0, 3, 1, "C-G2", "C-T2",
                 "Medición, trazo y ensamble",
                 "Medir bien, trazar y ensamblar para que el mueble dure",
@@ -239,7 +217,6 @@ final class GuiasIniciales {
                 + "• Usa tarugos con adhesivo para madera o tornillos de ensamble, y haz un barreno guía antes de atornillar.\n"
                 + "• El pegamento solo no soporta carga.",
                 "Pared con tres alturas de medición marcadas y una tabla con un tarugo y un tornillo bien colocados."),
-            // C-G3 · tema C-T3
             new Guia(0, 3, 1, "C-G3", "C-T3",
                 "Materiales y fijación",
                 "Materiales y fijación: humedad, tablaroca y muros",
@@ -249,7 +226,6 @@ final class GuiasIniciales {
                 + "• Muros de concreto o tabique: usa taquetes y tornillos adecuados a ese material.\n"
                 + "• Calcula el peso del mueble y de lo que va a cargar antes de elegir la fijación.",
                 "Corte de un muro de tablaroca con los postes marcados y un tornillo bien fijado; un gabinete bajo la tarja con zoclo."),
-            // C-G4 · tema C-T4
             new Guia(0, 3, 1, "C-G4", "C-T4",
                 "Acabados y productos químicos",
                 "Acabados y químicos: barniz, thinner y trapos con riesgo de incendio",
@@ -259,7 +235,6 @@ final class GuiasIniciales {
                 + "• Extiéndelos a secar al aire libre, lejos del calor, o sumérgelos en agua dentro de un recipiente metálico con tapa.\n"
                 + "• Guarda los solventes tapados, lejos de calor y chispas.",
                 "Trapos arrugados en bolsa con una cruz roja, trapos extendidos al aire y un bote metálico con agua y tapa."),
-            // C-G5 · tema C-T5
             new Guia(0, 3, 1, "C-G5", "C-T5",
                 "Instalación en sitio",
                 "Instalar en sitio: puertas, clósets y trabajo en casas ocupadas",
@@ -269,7 +244,6 @@ final class GuiasIniciales {
                 + "• Cubre los muebles, usa mascarilla y limpia con aspiradora, sin barrer en seco.\n"
                 + "• Si hay niños o personas mayores, avisa cuándo habrá ruido y polvo.",
                 "Puerta con nivel sobre el marco y bisagras señaladas, y un patio con una mesa de corte y una aspiradora."),
-            // C-G6 · tema C-S1
             new Guia(0, 3, 2, "C-G6", "C-S1",
                 "EPP de carpintería",
                 "Tu equipo de carpintería: qué usar siempre",
@@ -278,7 +252,6 @@ final class GuiasIniciales {
                 + "• Revisa tu equipo antes de cada trabajo y cámbialo si está roto o sucio.\n"
                 + "• Un equipo bueno que no usas no te protege.",
                 "Silueta del trabajador con cuatro piezas señaladas y un recuadro “lentes siempre que haya corte o lijado”."),
-            // C-G7 · tema C-S2
             new Guia(0, 3, 2, "C-G7", "C-S2",
                 "Ruido y polvo de madera",
                 "Ruido y polvo de madera: cuida tus oídos y tus pulmones",
@@ -288,7 +261,6 @@ final class GuiasIniciales {
                 + "• Limpia con aspiradora o trapo húmedo; no soples ni barras en seco, porque levantas el polvo.\n"
                 + "• Usa mascarilla contra polvo al lijar, cortar o limpiar.",
                 "Orejeras junto a una sierra, y una aspiradora con una cruz roja sobre un soplete de aire."),
-            // C-G8 · tema C-S3
             new Guia(0, 3, 2, "C-G8", "C-S3",
                 "Máquinas y herramientas",
                 "Máquinas y herramientas: ropa, sujeción y filo",
@@ -298,7 +270,6 @@ final class GuiasIniciales {
                 + "• Sujeta la pieza con prensas o topes antes de cortar.\n"
                 + "• Si algo falla, apaga y desconecta antes de intentar sacar la pieza.",
                 "Silueta con ropa suelta (cruz roja) y con ropa ajustada (palomita), y una pieza sujeta con prensa."),
-            // C-G9 · tema C-S4
             new Guia(0, 3, 2, "C-G9", "C-S4",
                 "Postura y carga física",
                 "Cuida tu espalda y tu cuello en el taller",
@@ -308,7 +279,6 @@ final class GuiasIniciales {
                 + "• No esperes a que el dolor sea fuerte para parar.\n"
                 + "• La NOM-036-1-STPS-2018 aplica al manejo manual de cargas desde 3 kg.",
                 "Mesa a la altura de la cadera con un trabajador derecho, y dos personas cargando una hoja entre dos."),
-            // C-G10 · tema C-S5
             new Guia(0, 3, 2, "C-G10", "C-S5",
                 "Solventes, incendio y fatiga",
                 "Solventes, incendios y cansancio",
@@ -318,7 +288,6 @@ final class GuiasIniciales {
                 + "• Cansancio: con máquinas, un descuido puede costar un dedo. Haz pausas y no uses sierras cuando estés agotado.\n"
                 + "• Deja los cortes difíciles para cuando estés descansado.",
                 "Taller con ventana abierta, un extintor junto a la puerta y un reloj que marca una pausa cada cierto tiempo."),
-            // A-G1 · tema A-T1
             new Guia(0, 4, 1, "A-G1", "A-T1",
                 "Trazo, nivel y plomo",
                 "Trazo, nivel y plomo: que el muro salga derecho desde la primera hilada",
@@ -328,7 +297,6 @@ final class GuiasIniciales {
                 + "• Para el plomo revisa con plomada o nivel cada pocas hiladas, y corrige de inmediato mientras la mezcla está fresca.\n"
                 + "• No escondas un defecto con aplanado grueso: agrega peso y se puede desprender.",
                 "Cuarto con hilos y estacas, el triángulo 3-4-5 marcado y un muro con una plomada."),
-            // A-G2 · tema A-T2
             new Guia(0, 4, 1, "A-G2", "A-T2",
                 "Muros, castillos y dalas",
                 "Muros, castillos y dalas: lo que sostiene la casa en un sismo",
@@ -338,7 +306,6 @@ final class GuiasIniciales {
                 + "• En la CDMX, con sismos, un muro sin castillos ni dalas puede desplomarse.\n"
                 + "• Las separaciones, el armado y el anclaje los define el proyecto y las normas; no los cambies para ahorrar.",
                 "Muro con tabiques traslapados, castillos y dala de cerramiento señalados, y otro muro sin ellos agrietado."),
-            // A-G3 · tema A-T3
             new Guia(0, 4, 1, "A-G3", "A-T3",
                 "Mezclas, concreto y curado",
                 "Mezclas, concreto y curado",
@@ -348,7 +315,6 @@ final class GuiasIniciales {
                 + "• Curado: después de colar, mantén el concreto húmedo con riego frecuente o costales mojados, protegido del sol directo y de la lluvia.\n"
                 + "• Si se seca muy rápido, se agrieta y queda más débil. La duración del curado la marca el proyecto.",
                 "Tres botes de mezcla (muy líquida, plástica, seca), y una losa con costales mojados y una manguera."),
-            // A-G4 · tema A-T4
             new Guia(0, 4, 1, "A-G4", "A-T4",
                 "Ranuras e impermeabilización",
                 "Ranuras para instalaciones e impermeabilización de azoteas",
@@ -359,7 +325,6 @@ final class GuiasIniciales {
                 + "• Trabaja en un día sin lluvia y respeta los tiempos de secado que marque el fabricante.\n"
                 + "• Nunca apliques sobre polvo, humedad o charcos.",
                 "Muro con una ranura vertical bien hecha y otra horizontal con cruz roja, y una azotea con pendiente y bajada pluvial señaladas."),
-            // A-G5 · tema A-T5
             new Guia(0, 4, 1, "A-G5", "A-T5",
                 "Estructura existente y sismo",
                 "Muros de carga, grietas y sismo",
@@ -370,7 +335,6 @@ final class GuiasIniciales {
                 + "• No la tapes: pega un testigo de yeso para ver si sigue creciendo y recomienda que un especialista la revise.\n"
                 + "• Avisa al cliente por escrito de lo que viste.",
                 "Planta con muro de carga y divisorio sombreados distinto, y un muro con grieta en X y un testigo de yeso."),
-            // A-G6 · tema A-S1
             new Guia(0, 4, 2, "A-G6", "A-S1",
                 "EPP de obra",
                 "Tu equipo de obra: casco, botas, lentes y guantes",
@@ -380,7 +344,6 @@ final class GuiasIniciales {
                 + "• Revisa tu equipo antes de cada jornada y cámbialo si está roto o vencido.\n"
                 + "• Un casco golpeado fuerte debe cambiarse aunque se vea bien.",
                 "Silueta del trabajador con cuatro piezas señaladas y un recuadro “casco siempre con trabajo arriba”."),
-            // A-G7 · tema A-S2
             new Guia(0, 4, 2, "A-G7", "A-S2",
                 "Cemento, polvo y piel",
                 "Cemento, polvo y piel: protege tu piel y tus pulmones",
@@ -390,7 +353,6 @@ final class GuiasIniciales {
                 + "• Al cortar, picar o lijar, usa mascarilla contra polvo y lentes.\n"
                 + "• Humedece un poco la superficie antes de cortar para levantar menos polvo, y no barras en seco.",
                 "Manos con guantes impermeables junto a una revolvedora, y una mascarilla y lentes junto a una cortadora de disco."),
-            // A-G8 · tema A-S3
             new Guia(0, 4, 2, "A-G8", "A-S3",
                 "Andamios, escaleras y altura",
                 "Andamios, escaleras y altura sin caerte",
@@ -400,7 +362,6 @@ final class GuiasIniciales {
                 + "• En azoteas o a más de 1.80 m de altura: arnés con un punto de anclaje firme. No trabajes cerca del borde sin protección.\n"
                 + "• No trabajes en altura con lluvia o viento fuerte.",
                 "Andamio con barandales y plataforma completa, y un trabajador con arnés anclado lejos del borde."),
-            // A-G9 · tema A-S4
             new Guia(0, 4, 2, "A-G9", "A-S4",
                 "Postura y carga física",
                 "Cuida tu espalda y tus rodillas en la obra",
@@ -410,7 +371,6 @@ final class GuiasIniciales {
                 + "• No esperes a que el dolor sea fuerte para parar.\n"
                 + "• La NOM-036-1-STPS-2018 aplica al manejo manual de cargas desde 3 kg.",
                 "Dos trabajadores cargando un bulto entre dos, y un carretillero con la espalda recta."),
-            // A-G10 · tema A-S5
             new Guia(0, 4, 2, "A-G10", "A-S5",
                 "Herramienta eléctrica y calor",
                 "Herramienta eléctrica y calor en obra",

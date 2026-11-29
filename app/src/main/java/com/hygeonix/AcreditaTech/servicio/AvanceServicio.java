@@ -28,10 +28,8 @@ public final class AvanceServicio {
         AvanceResponse.Prueba tecnica = resumirPrueba(buscarEvaluacion(evaluaciones, Reglas.TIPO_TECNICA));
         AvanceResponse.Prueba salud = resumirPrueba(buscarEvaluacion(evaluaciones, Reglas.TIPO_SALUD));
 
-        // Cada prueba aprobada suma 50
         int porcentaje = (tecnica.isAprobada() ? 50 : 0) + (salud.isAprobada() ? 50 : 0);
 
-        // Si no está vencida, el estatus depende del porcentaje
         String estatus = usuario.getEstatus();
         if (!Reglas.ESTATUS_VENCIDA.equals(estatus)) {
             String nuevo = porcentaje == 100 ? Reglas.ESTATUS_COMPLETADO : Reglas.ESTATUS_EN_PROCESO;
@@ -39,7 +37,6 @@ public final class AvanceServicio {
             estatus = nuevo;
         }
 
-        // En salud el trabajador no ve la calificación, solo el estado
         salud.setCalificacion(null);
 
         AvanceResponse respuesta = new AvanceResponse();

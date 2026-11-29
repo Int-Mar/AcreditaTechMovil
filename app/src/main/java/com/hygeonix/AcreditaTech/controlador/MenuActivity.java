@@ -26,7 +26,6 @@ public class MenuActivity extends AppCompatActivity {
     private TextView txtSalud;
     private ProgressBar progressAvance;
     private SessionManager sesion;
-    /** El último avance que se cargó; se manda completo a TestResultActivity. */
     private AvanceResponse avance;
 
     @Override
@@ -47,9 +46,7 @@ public class MenuActivity extends AppCompatActivity {
         Button btnTecnico = findViewById(R.id.btnVisualizarTecnico);
         Button btnOcupacional = findViewById(R.id.btnVisualizarOcupacional);
 
-        // Botón Test Técnico
         btnTecnico.setOnClickListener(v -> abrirResultado(TestResultActivity.TIPO_TECNICO));
-        // Botón Test Ocupacional
         btnOcupacional.setOnClickListener(v -> abrirResultado(TestResultActivity.TIPO_OCUPACIONAL));
     }
 
@@ -83,7 +80,7 @@ public class MenuActivity extends AppCompatActivity {
      * Parcelable), así esa pantalla no tiene que volver a pedirlo.
      */
     private void abrirResultado(int tipo) {
-        if (avance == null) return; // todavía no carga
+        if (avance == null) return;
         Intent intent = new Intent(MenuActivity.this, TestResultActivity.class);
         intent.putExtra(TestResultActivity.EXTRA_AVANCE, avance);
         intent.putExtra(TestResultActivity.EXTRA_TIPO_TEST, tipo);

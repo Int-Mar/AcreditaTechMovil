@@ -17,18 +17,13 @@ public class AcreditaTechApp extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-        // Prepara la base de datos SQLite (la crea con sus datos la primera vez)
         AcreditaDbHelper.iniciar(this);
 
-        // Aplica el tema claro/oscuro que el usuario eligió la última vez
         TemaManager.aplicarTemaGuardado(this);
 
-        // En cada pantalla, deja libre el espacio de la barra de estado y la de navegación
-        // (en Android 15+ el sistema dibuja la app de borde a borde)
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
             @Override
             public void onActivityStarted(@NonNull Activity activity) {
-                // Aquí el layout de la pantalla ya está puesto (setContentView en onCreate)
                 BarrasSistema.aplicar(activity);
             }
 

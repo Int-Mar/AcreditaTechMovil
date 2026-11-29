@@ -18,17 +18,12 @@ import java.util.Objects;
 public class Guia implements Parcelable {
 
     private int idGuia;
-    /** Oficio al que pertenece (1 Electricidad, 2 Plomería, 3 Carpintería, 4 Albañilería). */
     private int idOficio;
-    /** 1 = técnica, 2 = salud ocupacional. */
     private int idTipoEvaluacion;
-    /** Código de la guía, por ejemplo "E-G1". */
     private String codigo;
-    /** Tema al que refuerza, por ejemplo "E-T1" (liga con los temas débiles del test). */
     private String codigoTema;
     private String tema;
     private String titulo;
-    /** Texto de la guía. */
     private String contenido;
     private String infografia;
 
@@ -46,8 +41,6 @@ public class Guia implements Parcelable {
         this.contenido = contenido;
         this.infografia = infografia;
     }
-
-    // ── Getters y setters ──────────────────────────────────────────────────
 
     public int getIdGuia() { return idGuia; }
     public void setIdGuia(int idGuia) { this.idGuia = idGuia; }
@@ -75,8 +68,6 @@ public class Guia implements Parcelable {
 
     public String getInfografia() { return infografia; }
     public void setInfografia(String infografia) { this.infografia = infografia; }
-
-    // ── Parcelable ─────────────────────────────────────────────────────────
 
     /** Lee la guía del paquete, en el MISMO orden en que se escribió. */
     protected Guia(Parcel paquete) {
@@ -120,8 +111,6 @@ public class Guia implements Parcelable {
             return new Guia[cantidad];
         }
     };
-
-    // ── Comparación (la usa DiffUtil en GuiaAdapter) ───────────────────────
 
     @Override
     public boolean equals(Object otro) {

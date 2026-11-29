@@ -48,7 +48,6 @@
         Azcapotzalco y Miguel Hidalgo.</string>
     <string name="terms_aceptar">Aceptar y continuar</string>
 
-    <!-- Carga y errores generales -->
     <string name="cargando">Cargando…</string>
     <string name="error_interno">Algo salió mal. Intenta de nuevo.</string>
     <string name="error_login">Correo electrónico o contraseña incorrectos. Verifica tus datos.</string>
@@ -149,7 +148,6 @@
     <string name="val_contrasena_corta">La contraseña debe tener al menos 8 caracteres</string>
     <string name="val_contrasena_larga">La contraseña no puede pasar de 20 caracteres</string>
 
-    <!-- Foto de perfil (cámara / galería) -->
     <string name="perfil_cambiar_foto_desc">Cambiar foto de perfil</string>
     <string name="foto_tomar">Tomar foto</string>
     <string name="foto_galeria">Galería</string>
@@ -159,7 +157,6 @@
     <string name="foto_error_leer">No se pudo leer la imagen. Prueba con otra.</string>
     <string name="foto_error_guardar">No se pudo guardar la foto en el teléfono. Intenta de nuevo.</string>
 
-    <!-- Pre-Constancia en PDF (util/ConstanciaPdf) -->
     <string name="constancia_error_guardar">No se pudo guardar la Pre-Constancia. Intenta de nuevo.</string>
     <string name="pdf_titulo">Pre-Constancia de Preparación en Oficio</string>
     <string name="pdf_subtitulo">Acreditación para trabajadores de oficio</string>
@@ -171,7 +168,6 @@
     <string name="pdf_firma">Firma digital</string>
     <string name="pdf_vigencia">Vigente por %1$d meses a partir de la fecha de emisión.</string>
 
-    <!-- Mensajes de los servicios (paquete servicio, antes los mandaba el servidor) -->
     <string name="srv_faltan_datos">Faltan datos obligatorios</string>
     <string name="srv_login_incorrecto">Correo o contraseña incorrectos</string>
     <string name="srv_demasiados_intentos">Demasiados intentos. Intenta de nuevo en unos minutos</string>

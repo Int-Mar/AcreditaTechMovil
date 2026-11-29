@@ -12,10 +12,6 @@ import com.hygeonix.AcreditaTech.modelo.Usuario;
 /** Todo el SQL de la tabla de usuarios (musuario). */
 public class UsuarioDao {
 
-    /**
-     * SELECT con el nombre de la alcaldía y del oficio (JOIN con los catálogos).
-     * Se le agrega el WHERE en cada búsqueda; los valores siempre van con "?".
-     */
     private static final String SELECT_USUARIO = "SELECT u." + TablaUsuarios.ID
             + ", u." + TablaUsuarios.ID_TIPO_USUARIO
             + ", u." + TablaUsuarios.NOMBRE
@@ -100,8 +96,6 @@ public class UsuarioDao {
         valores.put(TablaUsuarios.ESTATUS, estatus);
         return actualizar(idUsuario, valores);
     }
-
-    // ── Ayudas ─────────────────────────────────────────────────────────────
 
     private boolean actualizar(int idUsuario, ContentValues valores) {
         int filas = baseDatos.getWritableDatabase().update(TablaUsuarios.TABLA, valores,

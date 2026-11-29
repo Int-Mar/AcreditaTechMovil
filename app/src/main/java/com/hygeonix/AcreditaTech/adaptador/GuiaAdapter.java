@@ -34,7 +34,6 @@ public class GuiaAdapter extends ListAdapter<Guia, GuiaViewHolder> {
         this.alTocarGuia = alTocarGuia;
     }
 
-    /** Cómo sabe DiffUtil si dos guías son la misma y si cambió su contenido. */
     private static final DiffUtil.ItemCallback<Guia> COMPARADOR = new DiffUtil.ItemCallback<Guia>() {
         @Override
         public boolean areItemsTheSame(@NonNull Guia vieja, @NonNull Guia nueva) {

@@ -31,7 +31,6 @@ public class GuiaRepository {
         void alFallar(@NonNull Resultado<?> resultado);
     }
 
-    /** Un solo hilo para todas las consultas de guías. */
     private static final ExecutorService HILO_FONDO = Executors.newSingleThreadExecutor();
 
     private final SessionManager sesion;

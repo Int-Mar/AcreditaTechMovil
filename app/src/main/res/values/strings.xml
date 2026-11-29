@@ -48,7 +48,6 @@
         Azcapotzalco and Miguel Hidalgo.</string>
     <string name="terms_aceptar">Accept and continue</string>
 
-    <!-- Carga y errores generales -->
     <string name="cargando">Loading…</string>
     <string name="error_interno">Something went wrong. Please try again.</string>
     <string name="error_login">Incorrect email or password. Please check your details.</string>
@@ -151,7 +150,6 @@
     <string name="val_contrasena_corta">Password must be at least 8 characters</string>
     <string name="val_contrasena_larga">Password cannot be longer than 20 characters</string>
 
-    <!-- Foto de perfil (cámara / galería) -->
     <string name="perfil_cambiar_foto_desc">Change profile photo</string>
     <string name="foto_tomar">Take photo</string>
     <string name="foto_galeria">Gallery</string>
@@ -161,7 +159,6 @@
     <string name="foto_error_leer">Could not read the image. Try another one.</string>
     <string name="foto_error_guardar">Could not save the photo on the phone. Try again.</string>
 
-    <!-- Pre-Constancia en PDF (util/ConstanciaPdf) -->
     <string name="constancia_error_guardar">Could not save the Pre-Certificate. Please try again.</string>
     <string name="pdf_titulo">Pre-Certificate of Trade Preparation</string>
     <string name="pdf_subtitulo">Accreditation for trade workers</string>
@@ -173,7 +170,6 @@
     <string name="pdf_firma">Digital signature</string>
     <string name="pdf_vigencia">Valid for %1$d months from the issue date.</string>
 
-    <!-- Mensajes de los servicios (paquete servicio, antes los mandaba el servidor) -->
     <string name="srv_faltan_datos">Required information is missing</string>
     <string name="srv_login_incorrecto">Incorrect email or password</string>
     <string name="srv_demasiados_intentos">Too many attempts. Please try again in a few minutes</string>

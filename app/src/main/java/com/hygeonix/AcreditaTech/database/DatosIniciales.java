@@ -20,19 +20,16 @@ import com.hygeonix.AcreditaTech.servicio.Reglas;
  */
 final class DatosIniciales {
 
-    // Oficios (mismos ids que coficio en la base original)
     private static final int ELECTRICIDAD = 1;
     private static final int PLOMERIA = 2;
     private static final int CARPINTERIA = 3;
 
-    // Alcaldías
     private static final int AZCAPOTZALCO = 1;
     private static final int MIGUEL_HIDALGO = 2;
 
     private DatosIniciales() { }
 
     static void cargar(SQLiteDatabase bd) {
-        // Todo en una transacción: o se guarda todo o nada
         bd.beginTransaction();
         try {
             cargarCatalogos(bd);
@@ -98,17 +95,14 @@ final class DatosIniciales {
                 "Admin#2026", "5500000000", "AAAA000101HDFBCD01", AZCAPOTZALCO, ELECTRICIDAD,
                 Reglas.ESTATUS_EN_PROCESO, "2025-08-01");
 
-        // Evaluaciones (los tests se presentan en la web)
         insertarEvaluacion(bd, juan, Reglas.TIPO_TECNICA, 78, Reglas.APROBADO, 1, null);
         insertarEvaluacion(bd, juan, Reglas.TIPO_SALUD, 85, Reglas.APTO, 1, null);
 
-        // María reprobó la técnica (tema débil E-T2) y todavía no presenta salud
         insertarEvaluacion(bd, maria, Reglas.TIPO_TECNICA, 40, "No Aprobado", 2, "E-T2");
 
         long tecnicaCarlos = insertarEvaluacion(bd, carlos, Reglas.TIPO_TECNICA, 70, Reglas.APROBADO, 1, null);
         insertarEvaluacion(bd, carlos, Reglas.TIPO_SALUD, 90, Reglas.APTO, 1, null);
 
-        // Pre-Constancia de Carlos, ya vencida
         String codigo = "ACR-5F3A9C21";
         String emision = "2025-10-01";
         ContentValues constancia = new ContentValues();

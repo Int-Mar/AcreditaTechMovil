@@ -12,38 +12,22 @@ import java.util.regex.Pattern;
  */
 public final class Validaciones {
 
-    /** Nombre: solo letras (con acentos, ñ y ü) y espacios, de 5 a 25 caracteres. */
     static final Pattern REGLA_NOMBRE = Pattern.compile("^[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]{5,25}$");
 
-    /**
-     * Correo: solo @gmail.com, @outlook.com o @hotmail.com, máximo 50 caracteres.
-     * Antes del @ solo se aceptan letras, números y los símbolos . _ % + -
-     */
     static final Pattern REGLA_CORREO = Pattern.compile(
             "^[A-Za-z0-9._%+\\-]+@(gmail|outlook|hotmail)\\.com$", Pattern.CASE_INSENSITIVE);
     public static final int CORREO_MAX = 50;
 
-    /** Teléfono: 10 dígitos que empiezan con 55. */
     static final Pattern REGLA_TELEFONO = Pattern.compile("^55\\d{8}$");
 
-    /**
-     * Contraseña: de 8 a 20 caracteres ASCII visibles (sin espacios), con al menos
-     * una minúscula, una mayúscula, un número y un símbolo.
-     */
     static final Pattern REGLA_CONTRASENA = Pattern.compile(
             "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9])[\\x21-\\x7E]{8,20}$");
 
-    /**
-     * CURP: 4 letras, fecha (AAMMDD), sexo (H/M/X), 2 letras de estado,
-     * 3 consonantes internas, 1 homoclave (letra o número) y 1 dígito verificador.
-     */
     static final Pattern REGLA_CURP = Pattern.compile(
             "^[A-Z]{4}\\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])[HMX][A-Z]{2}[B-DF-HJ-NP-TV-Z]{3}[A-Z0-9]\\d$");
 
-    /** Las fotos de perfil pesan máximo 2 MB (2 * 1024 * 1024 bytes). */
     public static final int FOTO_MAX_BYTES = 2 * 1024 * 1024;
 
-    /** Primeros bytes ("firma") de un archivo PNG. */
     private static final int[] FIRMA_PNG = {0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a};
 
     private Validaciones() { }

@@ -52,27 +52,20 @@ public final class AuthServicio {
         }
     }
 
-    /** token → sesión. Vive en memoria: al cerrar la app se pierden todas. */
     private static final Map<String, Sesion> SESIONES = new HashMap<>();
 
-    /** Login: máximo 10 intentos cada 15 minutos POR CORREO. */
     private static final LimiteIntentos LIMITE_LOGIN = new LimiteIntentos(15 * 60 * 1000, 10);
 
     private AuthServicio() { }
 
-    // ── Login ──────────────────────────────────────────────────────────────
-    // (antes POST /api/acceso/iniciar-sesion)
     public static synchronized Resultado<LoginResponse> iniciarSesion(LoginRequest datos) {
-        // 1. Validar que llegaron los dos campos
         if (datos == null || !Validaciones.esTexto(datos.getCorreo()) || !Validaciones.esTexto(datos.getContrasena())
                 || datos.getCorreo().trim().isEmpty() || datos.getContrasena().isEmpty()) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_faltan_datos);
         }
 
-        // 2. Normalizar el correo y poner un tope de longitud
         String correo = datos.getCorreo().trim().toLowerCase(Locale.ROOT);
 
-        // 3. Límite de intentos por correo (ya normalizado, así "Juan@" y "juan@" cuentan igual)
         if (!LIMITE_LOGIN.permitir(correo)) {
             return Resultado.error(Resultado.DEMASIADOS_INTENTOS, R.string.srv_demasiados_intentos);
         }
@@ -81,14 +74,11 @@ public final class AuthServicio {
             return Resultado.error(Resultado.SIN_SESION, R.string.srv_login_incorrecto);
         }
 
-        // 4. Buscar el usuario. Si no existe, responder igual que si la contraseña
-        //    fuera mala (nunca decimos cuál de los dos falló, por seguridad)
         Usuario usuario = new UsuarioDao().buscarPorCorreo(correo);
         if (usuario == null || !Cifrado.comparar(datos.getContrasena(), usuario.getContrasena())) {
             return Resultado.error(Resultado.SIN_SESION, R.string.srv_login_incorrecto);
         }
 
-        // 5. Crear la sesión (dura 8 horas)
         String token = Cifrado.azarHex(32);
         SESIONES.put(token, new Sesion(usuario.getIdUsuario(), usuario.getIdTipoUsuario(),
                 System.currentTimeMillis() + Reglas.DURACION_SESION_MS));
@@ -96,9 +86,6 @@ public final class AuthServicio {
         LoginResponse respuesta = new LoginResponse(token, usuario.getIdTipoUsuario());
         return Resultado.ok(respuesta, R.string.srv_sesion_iniciada);
     }
-
-    // ── Sesión ─────────────────────────────────────────────────────────────
-    // (antes el middleware requiereSesion)
 
     /** Regresa el id del usuario de la sesión, o null si no hay sesión o ya venció. */
     public static synchronized Integer requiereSesion(String token) {
@@ -126,17 +113,12 @@ public final class AuthServicio {
         if (token != null) SESIONES.remove(token);
     }
 
-    // ── Catálogos ──────────────────────────────────────────────────────────
-    // (antes GET /api/acceso/catalogos)
     public static Resultado<Catalogos> obtenerCatalogos() {
         CatalogoDao catalogos = new CatalogoDao();
         return Resultado.ok(new Catalogos(catalogos.listarAlcaldias(), catalogos.listarOficios()));
     }
 
-    // ── Registro ───────────────────────────────────────────────────────────
-    // (antes POST /api/acceso/registro). El registro se hace en la web.
     public static synchronized Resultado<Integer> registrar(RegistroRequest datos) {
-        // 1. Los campos de texto deben llegar
         if (datos == null || !Validaciones.esTexto(datos.getNombre()) || !Validaciones.esTexto(datos.getCorreo())
                 || !Validaciones.esTexto(datos.getContrasena()) || !Validaciones.esTexto(datos.getTelefono())
                 || !Validaciones.esTexto(datos.getCurp())) {
@@ -149,13 +131,11 @@ public final class AuthServicio {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_acepta_terminos);
         }
 
-        // 2. Limpiar y normalizar ANTES de validar y de buscar duplicados
         String nombre = datos.getNombre().trim();
         String correo = datos.getCorreo().trim().toLowerCase(Locale.ROOT);
         String telefono = datos.getTelefono();
         String curp = datos.getCurp().trim().toUpperCase(Locale.ROOT);
 
-        // 3. Validar el formato (las reglas viven en validacion/Validaciones)
         if (!Validaciones.esNombre(nombre)) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_nombre_invalido);
         }
@@ -172,13 +152,11 @@ public final class AuthServicio {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_curp_invalida);
         }
 
-        // 4. La alcaldía y el oficio deben existir
         CatalogoDao catalogos = new CatalogoDao();
         if (!catalogos.existeAlcaldia(datos.getIdAlcaldia()) || !catalogos.existeOficio(datos.getIdOficio())) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_alcaldia_oficio);
         }
 
-        // 5. Revisar duplicados
         UsuarioDao usuarios = new UsuarioDao();
         if (usuarios.buscarPorCorreo(correo) != null) {
             return Resultado.error(Resultado.CONFLICTO, R.string.srv_correo_repetido);
@@ -190,7 +168,6 @@ public final class AuthServicio {
             return Resultado.error(Resultado.CONFLICTO, R.string.srv_curp_repetida);
         }
 
-        // 6. Cifrar la contraseña y guardar en SQLite
         String hoy = new SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(new Date());
         Usuario nuevo = new Usuario(Reglas.ROL_TRABAJADOR, nombre, correo, Cifrado.cifrar(datos.getContrasena()),
                 telefono, curp, datos.getIdAlcaldia(), datos.getIdOficio(), Reglas.ESTATUS_EN_PROCESO, hoy);

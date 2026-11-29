@@ -23,12 +23,9 @@ public class Resultado<T> {
     public static final int DEMASIADOS_INTENTOS = 429;
     public static final int ERROR_INTERNO = 500;
 
-    /** 200, 400, 401... igual que los códigos del servidor. */
     public final int codigo;
-    /** Id del texto (R.string.srv_*), o 0 si no hay mensaje. */
     @StringRes
     public final int mensaje;
-    /** Lo que se pidió (perfil, guías, avance...). null si hubo error. */
     public final T datos;
 
     private Resultado(int codigo, @StringRes int mensaje, T datos) {

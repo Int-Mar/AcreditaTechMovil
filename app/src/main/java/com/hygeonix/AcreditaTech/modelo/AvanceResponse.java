@@ -13,12 +13,9 @@ import androidx.annotation.NonNull;
  */
 public class AvanceResponse implements Parcelable {
 
-    /** 0, 50 o 100: cada prueba aprobada suma 50. */
     private int porcentaje;
-    /** "En Diagnóstico", "Preparación Completada" o "Vencida". */
     private String estatus;
     private Prueba tecnica = new Prueba();
-    /** En salud el servicio no manda la calificación, solo el estado. */
     private Prueba salud = new Prueba();
 
     public AvanceResponse() { }
@@ -34,8 +31,6 @@ public class AvanceResponse implements Parcelable {
 
     public Prueba getSalud() { return salud; }
     public void setSalud(Prueba salud) { this.salud = salud != null ? salud : new Prueba(); }
-
-    // ── Parcelable ─────────────────────────────────────────────────────────
 
     protected AvanceResponse(Parcel paquete) {
         porcentaje = paquete.readInt();
@@ -72,9 +67,7 @@ public class AvanceResponse implements Parcelable {
     /** Resumen de una prueba (técnica o salud). */
     public static class Prueba {
 
-        /** Solo viene en la técnica; en salud es null. */
         private Double calificacion;
-        /** "Pendiente", "Aprobado", "Apto", "No Aprobado"... */
         private String estado;
         private boolean aprobada;
         private int intentos;

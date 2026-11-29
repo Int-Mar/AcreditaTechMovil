@@ -44,7 +44,6 @@ public class LoginActivity extends AppCompatActivity {
         TextView tvErrorCorreo = findViewById(R.id.tvEmailError);
         TextView tvErrorContrasena = findViewById(R.id.tvPasswordError);
 
-        // Errores al instante mientras escribe (mismas reglas que los servicios)
         validaCorreo = new ValidacionEnVivo(etEmail, tvErrorCorreo, Validador::correo);
         validaContrasena = new ValidacionEnVivo(etPassword, tvErrorContrasena, Validador::contrasena);
 
@@ -55,7 +54,6 @@ public class LoginActivity extends AppCompatActivity {
         String correo = etEmail.getText().toString().trim();
         String contrasena = etPassword.getText().toString();
 
-        // 1. Validación en pantalla: si algo no cumple, no se llama al servicio
         boolean correoOk = validaCorreo.validar();
         boolean contrasenaOk = validaContrasena.validar();
         if (!correoOk) {
@@ -67,12 +65,10 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        // 2. AuthServicio hace la validación final y revisa la contraseña
         Resultado<LoginResponse> resultado = AuthServicio.iniciarSesion(
                 new LoginRequest(correo.toLowerCase(Locale.ROOT), contrasena));
 
         if (!resultado.esExito() || resultado.datos == null) {
-            // 401: nunca decimos si falló el correo o la contraseña
             Toast.makeText(this, Pantalla.mensaje(this, resultado, R.string.error_login),
                     Toast.LENGTH_LONG).show();
             return;
@@ -80,7 +76,6 @@ public class LoginActivity extends AppCompatActivity {
 
         LoginResponse cuerpo = resultado.datos;
         if (cuerpo.getIdTipoUsuario() == Reglas.ROL_ADMINISTRADOR) {
-            // El panel de administración solo está en la web
             AuthServicio.cerrarSesion(cuerpo.getToken());
             Toast.makeText(this, R.string.error_solo_trabajador, Toast.LENGTH_LONG).show();
             return;
@@ -89,7 +84,7 @@ public class LoginActivity extends AppCompatActivity {
         sesion.guardarToken(cuerpo.getToken());
         guardarNombreYOficio();
         startActivity(new Intent(this, MenuActivity.class));
-        finish(); // para que Atrás no regrese al login
+        finish();
     }
 
     /** Guarda el nombre y el oficio del perfil para los encabezados. */

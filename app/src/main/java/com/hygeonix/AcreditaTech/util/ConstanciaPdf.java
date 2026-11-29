@@ -25,7 +25,6 @@ import java.io.OutputStream;
  */
 public final class ConstanciaPdf {
 
-    // Hoja A4 horizontal, en puntos (1/72 de pulgada), igual que en el backend
     private static final int ANCHO = 842;
     private static final int ALTO = 595;
     private static final int ANCHO_PANEL = 270;
@@ -54,19 +53,15 @@ public final class ConstanciaPdf {
     private static void dibujar(Context contexto, Canvas lienzo, DatosConstancia datos) {
         Paint pincel = new Paint(Paint.ANTI_ALIAS_FLAG);
 
-        // Fondo blanco
         lienzo.drawColor(Color.WHITE);
 
-        // Panel izquierdo con degradado azul
         pincel.setShader(new LinearGradient(0, 0, ANCHO_PANEL, ALTO, AZUL, AZUL_OSC, Shader.TileMode.CLAMP));
         lienzo.drawRect(0, 0, ANCHO_PANEL, ALTO, pincel);
         pincel.setShader(null);
 
-        // Línea naranja
         pincel.setColor(NARANJA);
         lienzo.drawRect(ANCHO_PANEL, 0, ANCHO_PANEL + 7, ALTO, pincel);
 
-        // Logo blanco
         Bitmap logo = BitmapFactory.decodeResource(contexto.getResources(), R.drawable.logoblanco);
         if (logo != null) {
             float escala = Math.min(110f / logo.getWidth(), 80f / logo.getHeight());
@@ -80,7 +75,6 @@ public final class ConstanciaPdf {
         texto(lienzo, pincel, contexto.getString(R.string.pdf_vigencia, datos.getMesesVigencia()),
                 38, ALTO - 50, 9, Color.WHITE, false);
 
-        // Lado derecho: título y nombre
         int x = ANCHO_PANEL + 50;
         int anchoUtil = ANCHO - x - 50;
         texto(lienzo, pincel, contexto.getString(R.string.pdf_titulo).toUpperCase(), x, 90, 11, GRIS, true);
@@ -90,7 +84,6 @@ public final class ConstanciaPdf {
             texto(lienzo, pincel, "CURP  " + datos.getTrabajador().getCurp(), x, 215, 11, GRIS, false);
         }
 
-        // Tarjetas con los datos
         int anchoTarjeta = (anchoUtil - 20) / 2;
         tarjeta(lienzo, pincel, contexto.getString(R.string.pdf_oficio), datos.getTrabajador().getNombreOficio(), x, 250, anchoTarjeta);
         tarjeta(lienzo, pincel, contexto.getString(R.string.pdf_alcaldia), datos.getTrabajador().getNombreAlcaldia(),
@@ -100,7 +93,6 @@ public final class ConstanciaPdf {
                 fecha(datos.getConstancia().getFechaEmision()) + " – " + fecha(datos.getConstancia().getFechaVencimiento()),
                 x + anchoTarjeta + 20, 330, anchoTarjeta);
 
-        // Firma digital (para verificar que la constancia no fue alterada)
         String firma = datos.getConstancia().getFirmaDigital() != null ? datos.getConstancia().getFirmaDigital() : "";
         texto(lienzo, pincel, contexto.getString(R.string.pdf_firma), x, 450, 8, GRIS, true);
         texto(lienzo, pincel, firma, x, 465, 7, GRIS, false);

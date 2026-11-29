@@ -11,16 +11,10 @@ public class Evaluacion {
 
     private int idEvaluacion;
     private int idUsuario;
-    /** 1 = técnica, 2 = salud ocupacional. */
     private int tipoEvaluacion;
     private double calificacion;
-    /** "Pendiente", "Aprobado", "No Aprobado" (técnica) o "Apto", "No Apto" (salud). */
     private String estadoAprobacion;
     private int intentosAcumulados;
-    /**
-     * Temas donde sacó la mitad de los puntos o menos en su último intento
-     * (por ejemplo "E-T2"). Sirven para las guías de refuerzo.
-     */
     private List<String> temasDebiles = new ArrayList<>();
 
     public Evaluacion() { }

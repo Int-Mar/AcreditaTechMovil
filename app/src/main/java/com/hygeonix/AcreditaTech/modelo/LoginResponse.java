@@ -4,7 +4,6 @@ package com.hygeonix.AcreditaTech.modelo;
 public class LoginResponse {
 
     private String token;
-    /** 1 = trabajador, 2 = administrador (ver servicio/Reglas). */
     private int idTipoUsuario;
 
     public LoginResponse() { }

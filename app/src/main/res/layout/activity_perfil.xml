@@ -278,7 +278,6 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
 
-            <!-- Ícono de cámara sobre la foto: solo se ve en modo edición -->
             <ImageView
                 android:id="@+id/imgCambiarFoto"
                 android:layout_width="36dp"

@@ -9,19 +9,14 @@ package com.hygeonix.AcreditaTech.modelo;
 public class Usuario {
 
     private int idUsuario;
-    /** 1 = trabajador, 2 = administrador (ver servicio/Reglas). */
     private int idTipoUsuario;
     private String nombre;
     private String correo;
-    /** Contraseña cifrada ("sal:hash"), nunca en texto plano. Ver servicio/Cifrado. */
     private String contrasena;
     private String telefono;
     private String curp;
-    /** Ruta de la foto en la memoria interna de la app (files/fotos/...), o null si no tiene. */
     private String rutaFoto;
-    /** "En Diagnóstico", "Preparación Completada" o "Vencida". */
     private String estatus;
-    /** Fecha "aaaa-mm-dd". */
     private String fechaRegistro;
     private int idAlcaldia;
     private String nombreAlcaldia;
@@ -55,8 +50,6 @@ public class Usuario {
         copia.setNombreOficio(nombreOficio);
         return copia;
     }
-
-    // ── Getters y setters ──────────────────────────────────────────────────
 
     public int getIdUsuario() { return idUsuario; }
     public void setIdUsuario(int idUsuario) { this.idUsuario = idUsuario; }

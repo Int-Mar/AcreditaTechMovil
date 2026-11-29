@@ -21,7 +21,6 @@ public final class PerfilServicio {
 
     private PerfilServicio() { }
 
-    // ── Ver perfil ─────────────────────────────────────────────────────────
     public static Resultado<PerfilResponse> verPerfil(String token) {
         Integer idUsuario = AuthServicio.requiereSesion(token);
         if (idUsuario == null) return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
@@ -33,13 +32,10 @@ public final class PerfilServicio {
         return Resultado.ok(new PerfilResponse(usuario.copiaSinContrasena()));
     }
 
-    // ── Editar perfil ──────────────────────────────────────────────────────
-    // Permite cambiar SOLO nombre y teléfono.
     public static synchronized Resultado<Void> editarPerfil(String token, EditarPerfilRequest datos) {
         Integer idUsuario = AuthServicio.requiereSesion(token);
         if (idUsuario == null) return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
 
-        // Los dos campos deben llegar
         if (datos == null || !Validaciones.esTexto(datos.getNombre()) || !Validaciones.esTexto(datos.getTelefono())) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_faltan_datos);
         }
@@ -47,11 +43,9 @@ public final class PerfilServicio {
         String nombre = datos.getNombre().trim();
         String telefono = datos.getTelefono();
 
-        // Nombre: solo letras y espacios, 5-25 caracteres
         if (!Validaciones.esNombre(nombre)) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_nombre_invalido);
         }
-        // Teléfono: 10 dígitos empezando con 55
         if (!Validaciones.esTelefono55(telefono)) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_telefono_invalido);
         }
@@ -61,7 +55,6 @@ public final class PerfilServicio {
             return Resultado.error(Resultado.NO_ENCONTRADO, R.string.srv_usuario_no_encontrado);
         }
 
-        // El teléfono no lo debe tener otro usuario
         if (usuarios.telefonoUsadoPorOtro(telefono, idUsuario)) {
             return Resultado.error(Resultado.CONFLICTO, R.string.srv_telefono_repetido);
         }
@@ -72,10 +65,6 @@ public final class PerfilServicio {
         return Resultado.ok(null, R.string.srv_perfil_actualizado);
     }
 
-    // ── Subir foto ─────────────────────────────────────────────────────────
-    // La foto se guarda como archivo en la memoria interna privada de la app
-    // (files/fotos/foto-<id>.jpg) y su ruta en la tabla de usuarios.
-    // Regresa la ruta del archivo guardado.
     public static synchronized Resultado<String> subirFoto(Context contexto, String token,
                                                            byte[] foto, String tipo) {
         Integer idUsuario = AuthServicio.requiereSesion(token);
@@ -84,15 +73,12 @@ public final class PerfilServicio {
         if (foto == null || foto.length == 0) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_sin_imagen);
         }
-        // Solo JPG o PNG
         if (!"image/jpeg".equals(tipo) && !"image/png".equals(tipo)) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_solo_jpg_png);
         }
-        // El contenido de verdad debe ser una imagen
         if (!Validaciones.esImagenReal(foto, tipo)) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_imagen_invalida);
         }
-        // Máximo 2 MB
         if (foto.length > Validaciones.FOTO_MAX_BYTES) {
             return Resultado.error(Resultado.DATOS_INVALIDOS, R.string.srv_imagen_pesada);
         }
@@ -102,7 +88,6 @@ public final class PerfilServicio {
             return Resultado.error(Resultado.NO_ENCONTRADO, R.string.srv_usuario_no_encontrado);
         }
 
-        // Un nombre por usuario: "foto-5.jpg" (si ya tenía otra, se reemplaza)
         String extension = "image/png".equals(tipo) ? "png" : "jpg";
         File archivo;
         try {

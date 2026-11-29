@@ -27,7 +27,6 @@ import java.util.List;
  */
 public class DetalleGuiaActivity extends AppCompatActivity {
 
-    /** Extra con el tipo de guía: Reglas.TIPO_TECNICA o Reglas.TIPO_SALUD. */
     public static final String EXTRA_TIPO_GUIA = "com.hygeonix.AcreditaTech.EXTRA_TIPO_GUIA";
 
     private TextView txtEstado;
@@ -53,7 +52,6 @@ public class DetalleGuiaActivity extends AppCompatActivity {
         txtEstado = findViewById(R.id.txtGuiasEstado);
         listaGuias = findViewById(R.id.recyclerGuias);
 
-        // Al tocar una guía: Intent explícito con el objeto completo
         adaptador = new GuiaAdapter(this::abrirGuia);
         listaGuias.setLayoutManager(new LinearLayoutManager(this));
         listaGuias.setHasFixedSize(true);

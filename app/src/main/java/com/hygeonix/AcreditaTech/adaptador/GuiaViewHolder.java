@@ -42,8 +42,6 @@ public class GuiaViewHolder extends RecyclerView.ViewHolder {
                 : contexto.getString(R.string.guia_generica, posicion + 1));
 
         mostrarSiHay(txtTitulo, guia.getTitulo());
-        // En la lista solo se ve el inicio del texto (maxLines en item_guia.xml);
-        // la guía completa se ve al tocar la tarjeta.
         mostrarSiHay(txtContenido, guia.getContenido());
     }
 

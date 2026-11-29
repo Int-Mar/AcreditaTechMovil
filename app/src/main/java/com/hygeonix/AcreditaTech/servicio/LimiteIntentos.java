@@ -22,7 +22,6 @@ public class LimiteIntentos {
 
     private final long ventanaMs;
     private final int maximo;
-    /** correo → sus intentos. */
     private final Map<String, Registro> registros = new HashMap<>();
 
     public LimiteIntentos(long ventanaMs, int maximo) {

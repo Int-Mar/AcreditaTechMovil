@@ -50,10 +50,8 @@ public class ConstanciaActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // Vinculamos con tu layout de pre-constancia
         setContentView(R.layout.activity_pre_constancia);
 
-        // Activamos la barra de navegación inferior y el mini menú automáticamente
         NavActivity.setupNav(this);
 
         sesion = new SessionManager(this);
@@ -119,7 +117,6 @@ public class ConstanciaActivity extends AppCompatActivity {
 
     /** ConstanciaServicio.descargarPdf → dibuja el PDF y lo guarda en Descargas. */
     private void descargar() {
-        // 1. El servicio revisa las reglas y crea la constancia si aún no la tiene
         Resultado<DatosConstancia> resultado = ConstanciaServicio.descargarPdf(sesion.getToken());
         if (Pantalla.sesionExpirada(this, resultado)) return;
         if (!resultado.esExito() || resultado.datos == null) {
@@ -127,7 +124,6 @@ public class ConstanciaActivity extends AppCompatActivity {
             return;
         }
 
-        // 2. Dibujar y guardar el PDF fuera del hilo principal
         DatosConstancia datos = resultado.datos;
         btnDescargar.setEnabled(false);
         btnDescargar.setText(R.string.constancia_descargando);
@@ -145,7 +141,7 @@ public class ConstanciaActivity extends AppCompatActivity {
     private void terminarDescarga(Uri archivo, String mensaje) {
         if (isFinishing() || isDestroyed()) return;
         Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show();
-        cargarEstado(); // vuelve a pedir el estado (ahora ya tiene código y fechas)
+        cargarEstado();
         if (archivo != null) abrirPdf(archivo);
     }
 
@@ -192,7 +188,6 @@ public class ConstanciaActivity extends AppCompatActivity {
         try {
             startActivity(ver);
         } catch (android.content.ActivityNotFoundException e) {
-            // No hay visor de PDF instalado; el archivo ya quedó en Descargas
         }
     }
 

@@ -17,7 +17,6 @@ import com.hygeonix.AcreditaTech.servicio.Reglas;
  */
 public class GuiaDetalleActivity extends AppCompatActivity {
 
-    /** Extra con la guía (objeto Guia, Parcelable). */
     public static final String EXTRA_GUIA = "com.hygeonix.AcreditaTech.EXTRA_GUIA";
 
     @Override
@@ -27,10 +26,9 @@ public class GuiaDetalleActivity extends AppCompatActivity {
 
         NavActivity.setupNav(this);
 
-        // IntentCompat funciona igual en Android 7 y en las versiones nuevas
         Guia guia = IntentCompat.getParcelableExtra(getIntent(), EXTRA_GUIA, Guia.class);
         if (guia == null) {
-            finish(); // si no llegó la guía, se regresa sin tronar
+            finish();
             return;
         }
         mostrar(guia);

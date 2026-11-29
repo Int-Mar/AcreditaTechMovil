@@ -60,7 +60,6 @@ public class EvaluacionDao {
                 Cursores.entero(fila, TablaEvaluaciones.INTENTOS));
         evaluacion.setIdEvaluacion(Cursores.entero(fila, TablaEvaluaciones.ID));
 
-        // "E-T2,E-T4" → ["E-T2", "E-T4"]
         String temas = Cursores.texto(fila, TablaEvaluaciones.TEMAS_DEBILES);
         if (!TextUtils.isEmpty(temas)) {
             evaluacion.setTemasDebiles(new ArrayList<>(Arrays.asList(temas.split(","))));

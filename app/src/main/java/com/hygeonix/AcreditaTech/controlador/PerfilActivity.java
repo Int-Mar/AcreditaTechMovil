@@ -60,7 +60,6 @@ public class PerfilActivity extends AppCompatActivity {
     private static final int FONDO_EDITABLE = Color.WHITE;
     private static final String TIPO_JPG = "image/jpeg";
 
-    // Llaves para guardar el estado de la pantalla al girar el teléfono
     private static final String ESTADO_EDITANDO = "editando";
     private static final String ESTADO_HAY_FOTO_PENDIENTE = "hayFotoPendiente";
 
@@ -81,34 +80,24 @@ public class PerfilActivity extends AppCompatActivity {
     private SessionManager sesion;
     private Usuario usuario;
     private boolean editando = false;
-    /** Relleno del avatar cuando muestra el ícono por defecto (se quita con foto real). */
     private int rellenoAvatar;
-    /**
-     * Foto elegida que todavía no se guarda (se guarda con "Guardar cambios").
-     * También está en el archivo temporal archivoPendiente() por si se gira el teléfono.
-     */
     private byte[] fotoPendiente;
 
     private final ExecutorService hilo = Executors.newSingleThreadExecutor();
     private final Handler principal = new Handler(Looper.getMainLooper());
 
-    // ── Resultados de los intents (se registran antes de que la pantalla arranque) ──
-
-    /** Pide el permiso de cámara; si lo da, abre la cámara. */
     private final ActivityResultLauncher<String> pedirPermisoCamara =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), concedido -> {
                 if (concedido) abrirCamara();
                 else Toast.makeText(this, R.string.foto_permiso_negado, Toast.LENGTH_LONG).show();
             });
 
-    /** La cámara guardó la foto en el archivo que le pasamos (content:// de FileProvider). */
     private final ActivityResultLauncher<Uri> lanzadorCamara =
             registerForActivityResult(new ActivityResultContracts.TakePicture(), seTomo -> {
                 if (Boolean.TRUE.equals(seTomo)) procesarFoto(uriCaptura(), true);
                 else archivoCaptura().delete();
             });
 
-    /** El selector de fotos regresa la Uri de la imagen elegida (o null si canceló). */
     private final ActivityResultLauncher<PickVisualMediaRequest> lanzadorGaleria =
             registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
                 if (uri != null) procesarFoto(uri, false);
@@ -117,10 +106,8 @@ public class PerfilActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // Vinculamos con tu layout de perfil
         setContentView(R.layout.activity_perfil);
 
-        // Activamos la barra de navegación inferior y el mini menú flotante automáticamente
         NavActivity.setupNav(this);
 
         sesion = new SessionManager(this);
@@ -136,11 +123,9 @@ public class PerfilActivity extends AppCompatActivity {
         btnCancelar = findViewById(R.id.btnCancelProfile);
         rellenoAvatar = imgAvatar.getPaddingLeft();
 
-        // Errores al instante mientras edita (mismas reglas que los servicios)
         validaNombre = new ValidacionEnVivo(etNombre, findViewById(R.id.tvNameError), Validador::nombre);
         validaTelefono = new ValidacionEnVivo(etTelefono, findViewById(R.id.tvPhoneError), Validador::telefono);
 
-        // El círculo de la foto es un botón (deshabilitado hasta "Hacer cambios")
         imgAvatar.setOnClickListener(v -> elegirFoto());
 
         btnEditar.setEnabled(false);
@@ -149,7 +134,6 @@ public class PerfilActivity extends AppCompatActivity {
             else modoEdicion(true);
         });
         btnCancelar.setOnClickListener(v -> {
-            // Regresa a lo que estaba guardado y descarta la foto nueva
             descartarFotoPendiente();
             mostrarPerfil();
             modoEdicion(false);
@@ -157,8 +141,6 @@ public class PerfilActivity extends AppCompatActivity {
 
         cargarPerfil();
 
-        // ¿Se giró el teléfono? Regresa a como estaba: modo edición y foto sin guardar.
-        // (Lo que se escribió en nombre y teléfono lo recupera Android solo.)
         boolean estabaEditando = savedInstanceState != null
                 && savedInstanceState.getBoolean(ESTADO_EDITANDO, false);
         modoEdicion(estabaEditando && usuario != null);
@@ -172,7 +154,6 @@ public class PerfilActivity extends AppCompatActivity {
     protected void onSaveInstanceState(@NonNull Bundle estado) {
         super.onSaveInstanceState(estado);
         estado.putBoolean(ESTADO_EDITANDO, editando);
-        // La foto NO va en el Bundle (puede pesar mucho); ya está en archivoPendiente()
         estado.putBoolean(ESTADO_HAY_FOTO_PENDIENTE, fotoPendiente != null);
     }
 
@@ -213,7 +194,7 @@ public class PerfilActivity extends AppCompatActivity {
     /** Foto real recortada en círculo, o el ícono por defecto si no tiene. */
     private void mostrarFoto(byte[] foto) {
         if (FotoPerfil.mostrar(imgAvatar, foto)) {
-            imgAvatar.setPadding(0, 0, 0, 0); // que la foto llene todo el círculo
+            imgAvatar.setPadding(0, 0, 0, 0);
         } else {
             imgAvatar.setImageResource(R.drawable.perfil);
             imgAvatar.setPadding(rellenoAvatar, rellenoAvatar, rellenoAvatar, rellenoAvatar);
@@ -245,8 +226,6 @@ public class PerfilActivity extends AppCompatActivity {
         campo.setFocusableInTouchMode(activo);
         campo.setBackgroundColor(activo ? FONDO_EDITABLE : FONDO_BLOQUEADO);
     }
-
-    // ── Foto de perfil ─────────────────────────────────────────────────────
 
     /** Diálogo con las dos opciones: "Tomar foto" o "Galería". */
     private void elegirFoto() {
@@ -327,7 +306,6 @@ public class PerfilActivity extends AppCompatActivity {
                 try {
                     FotoPerfil.escribir(archivoPendiente(), bytes);
                 } catch (java.io.IOException e) {
-                    // Sin archivo temporal solo se pierde al girar; la foto sigue en memoria
                 }
             }
             principal.post(() -> {
@@ -359,12 +337,9 @@ public class PerfilActivity extends AppCompatActivity {
         archivoPendiente().delete();
     }
 
-    // ── Guardar ────────────────────────────────────────────────────────────
-
     private void guardar() {
         if (usuario == null) return;
 
-        // 1. Validación en pantalla: si algo no cumple, no se llama al servicio
         boolean nombreOk = validaNombre.validar();
         boolean telefonoOk = validaTelefono.validar();
         if (!nombreOk) {
@@ -380,11 +355,10 @@ public class PerfilActivity extends AppCompatActivity {
         String telefono = etTelefono.getText().toString().trim();
         boolean cambiaronDatos = !nombre.equals(usuario.getNombre()) || !telefono.equals(usuario.getTelefono());
         if (!cambiaronDatos && fotoPendiente == null) {
-            modoEdicion(false); // no cambió nada, no hace falta llamar al servicio
+            modoEdicion(false);
             return;
         }
 
-        // 2. Los servicios hacen la validación final (400 dato inválido, 409 teléfono repetido)
         if (cambiaronDatos) {
             Resultado<Void> resultado = PerfilServicio.editarPerfil(sesion.getToken(),
                     new EditarPerfilRequest(nombre, telefono));
@@ -406,7 +380,7 @@ public class PerfilActivity extends AppCompatActivity {
                 mostrarError(Pantalla.mensaje(this, resultado, R.string.error_interno));
                 return;
             }
-            usuario.setRutaFoto(resultado.datos); // ruta del archivo en la memoria interna
+            usuario.setRutaFoto(resultado.datos);
             descartarFotoPendiente();
         }
 

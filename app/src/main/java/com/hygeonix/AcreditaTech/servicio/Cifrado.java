@@ -17,7 +17,6 @@ import javax.crypto.spec.SecretKeySpec;
  */
 public final class Cifrado {
 
-    /** Clave para firmar las Pre-Constancias (en el backend: CLAVE_FIRMA del .env). */
     private static final String CLAVE_FIRMA = "acreditatech-clave-firma-local";
     private static final SecureRandom AZAR = new SecureRandom();
 
@@ -38,7 +37,6 @@ public final class Cifrado {
         if (dosPuntos < 0) return false;
         String salHex = cifrada.substring(0, dosPuntos);
         String esperado = cifrada.substring(dosPuntos + 1);
-        // MessageDigest.isEqual compara en tiempo constante
         return MessageDigest.isEqual(
                 sha256(salHex + contrasena).getBytes(StandardCharsets.UTF_8),
                 esperado.getBytes(StandardCharsets.UTF_8));

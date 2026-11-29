@@ -18,16 +18,13 @@ public class MainActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_inicio);
 
-        // Temporizador de 2 segundos. Si hay una sesión activa va directo al menú;
-        // si no, pasa a Términos y luego al login. Las sesiones viven en memoria
-        // (AuthServicio), así que al volver a abrir la app se pide el login otra vez.
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             SessionManager sesion = new SessionManager(this);
             boolean haySesion = AuthServicio.sesionActiva(sesion.getToken());
-            if (!haySesion) sesion.cerrarSesion(); // borra un token viejo que ya no sirve
+            if (!haySesion) sesion.cerrarSesion();
             Class<?> siguiente = haySesion ? MenuActivity.class : TermsActivity.class;
             startActivity(new Intent(MainActivity.this, siguiente));
             finish();
-        }, 2000); // 2000 milisegundos = 2 segundos
+        }, 2000);
     }
 }

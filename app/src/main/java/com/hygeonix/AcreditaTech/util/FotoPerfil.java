@@ -30,7 +30,6 @@ import java.io.InputStream;
  */
 public final class FotoPerfil {
 
-    /** Lado máximo de la foto en píxeles: suficiente para el avatar y pesa muy poco. */
     private static final int LADO_MAXIMO = 512;
     private static final int CALIDAD_JPG = 85;
 
@@ -45,7 +44,6 @@ public final class FotoPerfil {
      */
     public static byte[] preparar(ContentResolver resolver, Uri uri) {
         try {
-            // 1. Medir sin cargar la imagen completa en memoria
             BitmapFactory.Options medidas = new BitmapFactory.Options();
             medidas.inJustDecodeBounds = true;
             try (InputStream entrada = resolver.openInputStream(uri)) {
@@ -54,7 +52,6 @@ public final class FotoPerfil {
             }
             if (medidas.outWidth <= 0 || medidas.outHeight <= 0) return null;
 
-            // 2. Cargarla ya reducida (inSampleSize = 2, 4, 8...)
             int escala = 1;
             while (Math.min(medidas.outWidth, medidas.outHeight) / (escala * 2) >= LADO_MAXIMO) escala *= 2;
             BitmapFactory.Options opciones = new BitmapFactory.Options();
@@ -66,10 +63,8 @@ public final class FotoPerfil {
             }
             if (original == null) return null;
 
-            // 3. Enderezar (muchas cámaras guardan la foto "acostada" con un dato EXIF)
             int grados = gradosDeRotacion(resolver, uri);
 
-            // 4. Recortar cuadrada desde el centro, rotar y reducir en un solo paso
             int lado = Math.min(original.getWidth(), original.getHeight());
             int x = (original.getWidth() - lado) / 2;
             int y = (original.getHeight() - lado) / 2;
@@ -80,7 +75,6 @@ public final class FotoPerfil {
             Bitmap lista = Bitmap.createBitmap(original, x, y, lado, lado, matriz, true);
             if (lista != original) original.recycle();
 
-            // 5. Comprimir en JPG
             ByteArrayOutputStream salida = new ByteArrayOutputStream();
             lista.compress(Bitmap.CompressFormat.JPEG, CALIDAD_JPG, salida);
             lista.recycle();

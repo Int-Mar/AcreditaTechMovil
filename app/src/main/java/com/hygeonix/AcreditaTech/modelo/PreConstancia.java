@@ -6,12 +6,9 @@ public class PreConstancia {
     private int idConstancia;
     private int idEvaluacion;
     private int idUsuario;
-    /** Folio, por ejemplo "ACR-1A2B3C4D". */
     private String codigo;
-    /** Fechas en formato "aaaa-mm-dd". */
     private String fechaEmision;
     private String fechaVencimiento;
-    /** Firma HMAC-SHA256 de "codigo|idUsuario|fecha". */
     private String firmaDigital;
 
     public PreConstancia() { }

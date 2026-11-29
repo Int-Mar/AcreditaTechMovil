@@ -24,7 +24,6 @@ public final class ConstanciaServicio {
 
     private ConstanciaServicio() { }
 
-    // ── Ver mi constancia ──────────────────────────────────────────────────
     public static Resultado<ConstanciaResponse> verMiConstancia(String token) {
         Integer idUsuario = AuthServicio.requiereSesion(token);
         if (idUsuario == null) return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
@@ -46,8 +45,6 @@ public final class ConstanciaServicio {
         return Resultado.ok(respuesta);
     }
 
-    // ── Descargar PDF ──────────────────────────────────────────────────────
-    // Si todavía no la tiene, la crea y la guarda.
     public static synchronized Resultado<DatosConstancia> descargarPdf(String token) {
         Integer idUsuario = AuthServicio.requiereSesion(token);
         if (idUsuario == null) return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
@@ -66,7 +63,6 @@ public final class ConstanciaServicio {
         ConstanciaDao constancias = new ConstanciaDao();
         PreConstancia constancia = constancias.buscarDeUsuario(idUsuario);
 
-        // Si ya tenía una y venció, no se vuelve a descargar: hay que renovar
         if (constancia != null && !estaVigente(constancia.getFechaVencimiento())) {
             usuarios.actualizarEstatus(idUsuario, Reglas.ESTATUS_VENCIDA);
             return Resultado.error(Resultado.PROHIBIDO, R.string.srv_constancia_vencida);
@@ -93,9 +89,6 @@ public final class ConstanciaServicio {
                 constancia, Reglas.MESES_VIGENCIA));
     }
 
-    // ── Renovar ────────────────────────────────────────────────────────────
-    // Borra la constancia vencida y reinicia las evaluaciones para que las
-    // vuelva a presentar.
     public static synchronized Resultado<Void> renovar(String token) {
         Integer idUsuario = AuthServicio.requiereSesion(token);
         if (idUsuario == null) return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
@@ -115,8 +108,6 @@ public final class ConstanciaServicio {
 
         return Resultado.ok(null, R.string.srv_renovada);
     }
-
-    // ── Reglas ─────────────────────────────────────────────────────────────
 
     /** ¿Aprobó las dos evaluaciones (técnica "Aprobado" y salud "Apto")? */
     static boolean completoLasPruebas(List<Evaluacion> evaluaciones) {
