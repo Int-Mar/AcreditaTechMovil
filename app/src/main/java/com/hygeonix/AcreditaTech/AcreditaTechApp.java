@@ -14,6 +14,9 @@ import com.hygeonix.AcreditaTech.util.TemaManager;
 
 public class AcreditaTechApp extends Application {
 
+    // Es lo primero que corre al abrir la app. Prepara la base de datos, carga las sesiones guardadas y pone
+    // el tema que eligió el usuario. Además, cada vez que se abre una pantalla, le acomoda las barras del
+    // teléfono.
     @Override
     public void onCreate() {
         super.onCreate();

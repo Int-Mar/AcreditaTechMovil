@@ -22,37 +22,50 @@ public final class Validaciones {
 
     private static final int[] FIRMA_PNG = {0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a};
 
+    // Este constructor es privado para que nadie cree objetos de esta clase, porque solo se usan sus métodos
+    // directamente.
     private Validaciones() { }
 
+    // Dice si el dato sí existe y no viene vacío de origen.
     public static boolean esTexto(String v) {
         return v != null;
     }
 
+    // Dice si el nombre tiene solo letras y espacios, de 5 a 25 letras.
     public static boolean esNombre(String v) {
         return esTexto(v) && REGLA_NOMBRE.matcher(v.trim()).matches();
     }
 
+    // Dice si el correo no es muy largo y es de Gmail, Outlook o Hotmail.
     public static boolean esCorreoValido(String v) {
         return esTexto(v) && v.trim().length() <= CORREO_MAX
                 && REGLA_CORREO.matcher(v.trim()).matches();
     }
 
+    // Dice si el teléfono tiene 10 números y empieza con 55.
     public static boolean esTelefono55(String v) {
         return esTexto(v) && REGLA_TELEFONO.matcher(v).matches();
     }
 
+    // Dice si la contraseña tiene de 8 a 20 letras, con al menos una minúscula, una mayúscula, un número y un
+    // símbolo.
     public static boolean esContrasena(String v) {
         return esTexto(v) && REGLA_CONTRASENA.matcher(v).matches();
     }
 
+    // Dice si la CURP tiene la forma correcta: letras, fecha de nacimiento, sexo, estado y los últimos
+    // caracteres.
     public static boolean esCurp(String v) {
         return esTexto(v) && REGLA_CURP.matcher(v.trim().toUpperCase()).matches();
     }
 
+    // Dice si el número existe y es mayor que cero.
     public static boolean esIdValido(Integer v) {
         return v != null && v > 0;
     }
 
+    // Revisa los primeros datos del archivo para saber si de verdad es una imagen JPG o PNG, y no otro
+    // archivo con el nombre cambiado.
     public static boolean esImagenReal(byte[] bytes, String tipo) {
         if (bytes == null) return false;
         if ("image/jpeg".equals(tipo)) {

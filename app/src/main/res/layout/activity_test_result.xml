@@ -68,7 +68,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/result_titulo_tecnico"
-                    android:textColor="#78909C"
+                    android:textColor="@color/gris_azulado"
                     android:textSize="14sp"
                     android:fontFamily="sans-serif" />
             </LinearLayout>
@@ -94,7 +94,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/result_calificacion"
-                        android:textColor="#000000"
+                        android:textColor="@color/negro"
                         android:textSize="19sp"
                         android:textStyle="bold"
                         android:fontFamily="sans-serif-medium" />
@@ -103,7 +103,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/result_avance_total"
-                        android:textColor="#78909C"
+                        android:textColor="@color/gris_azulado"
                         android:textSize="13sp"
                         android:layout_marginBottom="16dp" />
 
@@ -146,7 +146,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         tools:text="@string/feedback_aprobado_titulo"
-                        android:textColor="#000000"
+                        android:textColor="@color/negro"
                         android:textSize="15sp"
                         android:textStyle="bold"
                         android:fontFamily="sans-serif-medium"
@@ -158,7 +158,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         tools:text="@string/result_salud_bien"
-                        android:textColor="#78909C"
+                        android:textColor="@color/gris_azulado"
                         android:textSize="13sp"
                         android:fontFamily="sans-serif"
                         android:gravity="center" />
@@ -169,4 +169,4 @@
         </LinearLayout>
     </ScrollView>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

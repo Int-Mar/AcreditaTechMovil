@@ -15,6 +15,8 @@ public class GuiaDetalleActivity extends AppCompatActivity {
 
     public static final String EXTRA_GUIA = "com.hygeonix.AcreditaTech.EXTRA_GUIA";
 
+    // Al abrir la pantalla, pone el diseño y el menú de abajo y recibe la guía que le mandaron. Si no llegó
+    // ninguna, cierra la pantalla; si llegó, la muestra.
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -30,6 +32,8 @@ public class GuiaDetalleActivity extends AppCompatActivity {
         mostrar(guia);
     }
 
+    // Llena la pantalla con los datos de la guía: si es técnica o de salud, su código, el tema, el título y
+    // el contenido. Si tiene una infografía sugerida la muestra; si no, esconde ese espacio.
     private void mostrar(Guia guia) {
         TextView txtTipo = findViewById(R.id.txtDetalleTipo);
         TextView txtCodigo = findViewById(R.id.txtDetalleCodigo);

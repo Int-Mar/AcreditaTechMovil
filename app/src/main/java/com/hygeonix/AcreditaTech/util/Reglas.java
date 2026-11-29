@@ -23,8 +23,11 @@ public final class Reglas {
 
     public static final long DURACION_SESION_MS = 8L * 60 * 60 * 1000;
 
+    // Este constructor es privado para que nadie cree objetos de esta clase, porque solo se usan sus métodos
+    // directamente.
     private Reglas() { }
 
+    // Dice si un estado cuenta como aprobado, ya sea Aprobado o Apto.
     public static boolean estaAprobada(String estado) {
         return APROBADO.equals(estado) || APTO.equals(estado);
     }

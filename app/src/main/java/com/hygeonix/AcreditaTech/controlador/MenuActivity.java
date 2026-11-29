@@ -28,6 +28,8 @@ public class MenuActivity extends AppCompatActivity {
     private SessionManager sesion;
     private AvanceResponse avance;
 
+    // Al abrir el menú principal, pone el diseño y el menú de abajo y busca los textos del avance. Los dos
+    // botones abren el resultado de la prueba técnica o el de la de salud.
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -50,6 +52,7 @@ public class MenuActivity extends AppCompatActivity {
         btnOcupacional.setOnClickListener(v -> abrirResultado(TestResultActivity.TIPO_OCUPACIONAL));
     }
 
+    // Cada vez que el usuario regresa a esta pantalla, vuelve a mostrar su oficio y su avance actualizado.
     @Override
     protected void onResume() {
         super.onResume();
@@ -57,6 +60,8 @@ public class MenuActivity extends AppCompatActivity {
         cargarAvance();
     }
 
+    // Pone el oficio del usuario como título. Si no estaba guardado, lo busca en su perfil y lo guarda; si de
+    // plano no hay, pone un título general.
     private void mostrarOficio() {
         String oficio = sesion.getOficio();
         if (oficio.trim().isEmpty()) {
@@ -71,6 +76,8 @@ public class MenuActivity extends AppCompatActivity {
         else txtTitulo.setText(oficio);
     }
 
+    // Abre la pantalla de resultados de la prueba elegida, mandándole el avance del usuario. Si el avance
+    // todavía no carga, no hace nada.
     private void abrirResultado(int tipo) {
         if (avance == null) return;
         Intent intent = new Intent(MenuActivity.this, TestResultActivity.class);
@@ -79,6 +86,8 @@ public class MenuActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
+    // Pide el avance del usuario. Si la sesión venció, lo manda a iniciar sesión; si hubo un error, lo
+    // muestra; si salió bien, lo enseña en pantalla.
     private void cargarAvance() {
         Resultado<AvanceResponse> resultado = AvanceServicio.verAvance(sesion.getToken());
         if (Pantalla.sesionExpirada(this, resultado)) return;
@@ -90,6 +99,8 @@ public class MenuActivity extends AppCompatActivity {
         mostrarAvance(avance);
     }
 
+    // Muestra el porcentaje de avance, llena la barra, escribe el estatus y dice cómo va en la prueba técnica
+    // y en la de salud.
     private void mostrarAvance(AvanceResponse avance) {
         txtPorcentaje.setText(getString(R.string.avance_porcentaje, avance.getPorcentaje()));
         progressAvance.setProgress(avance.getPorcentaje());
@@ -103,6 +114,7 @@ public class MenuActivity extends AppCompatActivity {
                 saludAprobada ? getString(R.string.estado_apta) : estado(avance.getSalud())));
     }
 
+    // Regresa el estado de una prueba; si no tiene, regresa la palabra pendiente.
     private String estado(AvanceResponse.Prueba prueba) {
         return prueba != null && prueba.getEstado() != null
                 ? prueba.getEstado() : getString(R.string.estado_pendiente);

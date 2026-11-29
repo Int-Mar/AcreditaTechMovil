@@ -124,7 +124,7 @@
                 android:background="@drawable/bg_input_field"
                 android:hint="@string/login_email_hint"
                 android:textColor="?attr/appTextColor"
-                android:textColorHint="#888888"
+                android:textColorHint="@color/gris_hint"
                 android:inputType="textEmailAddress"
                 android:autofillHints="emailAddress"
                 android:paddingHorizontal="12dp"
@@ -136,7 +136,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="#D32F2F"
+                android:textColor="@color/rojo_error"
                 android:textSize="12sp"
                 android:visibility="gone" />
 
@@ -162,7 +162,7 @@
                 android:background="@drawable/bg_input_field"
                 android:hint="@string/login_password_hint"
                 android:textColor="?attr/appTextColor"
-                android:textColorHint="#888888"
+                android:textColorHint="@color/gris_hint"
                 android:inputType="textPassword"
                 android:autofillHints="password"
                 android:paddingHorizontal="12dp"
@@ -174,7 +174,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="#D32F2F"
+                android:textColor="@color/rojo_error"
                 android:textSize="12sp"
                 android:visibility="gone" />
 
@@ -191,7 +191,7 @@
                 android:textColor="@android:color/white"
                 android:textAllCaps="false"
                 android:fontFamily="sans-serif-medium"
-                android:backgroundTint="#1D3E5B"
+                android:backgroundTint="@color/btn_general"
                 app:cornerRadius="8dp" />
 
             <TextView
@@ -200,11 +200,11 @@
                 android:layout_height="48dp"
                 android:gravity="center"
                 android:text="@string/login_ir_registro"
-                android:textColor="#1D3E5B"
+                android:textColor="@color/btn_general"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

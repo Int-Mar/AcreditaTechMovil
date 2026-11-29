@@ -17,8 +17,12 @@ import java.util.Locale;
 
 public final class ConstanciaServicio {
 
+    // Este constructor es privado para que nadie cree objetos de esta clase, porque solo se usan sus métodos
+    // directamente.
     private ConstanciaServicio() { }
 
+    // Revisa la sesión y busca si el usuario ya tiene constancia. Si la tiene, regresa su código, fechas y si
+    // sigue vigente o ya venció. Si no la tiene, dice si ya puede generarla porque aprobó las dos pruebas.
     public static Resultado<ConstanciaResponse> verMiConstancia(String token) {
         Integer idUsuario = AuthServicio.requiereSesion(token);
         if (idUsuario == null) return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
@@ -40,6 +44,10 @@ public final class ConstanciaServicio {
         return Resultado.ok(respuesta);
     }
 
+    // Prepara los datos para el PDF de la constancia. Revisa la sesión, que el usuario exista y que haya
+    // aprobado las dos pruebas. Si su constancia ya venció, lo avisa y cambia su estatus. Si todavía no tiene
+    // constancia, crea una nueva con un código al azar, la fecha de hoy, la fecha en que vence y su firma, y
+    // la guarda. Al final regresa los datos del trabajador, sin su contraseña, junto con la constancia.
     public static synchronized Resultado<DatosConstancia> descargarPdf(String token) {
         Integer idUsuario = AuthServicio.requiereSesion(token);
         if (idUsuario == null) return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
@@ -84,6 +92,8 @@ public final class ConstanciaServicio {
                 constancia, Reglas.MESES_VIGENCIA));
     }
 
+    // Deja al usuario empezar de nuevo cuando su constancia ya venció. Revisa la sesión y que sí tenga una
+    // constancia vencida. Luego la borra, reinicia sus evaluaciones y lo regresa a en proceso.
     public static synchronized Resultado<Void> renovar(String token) {
         Integer idUsuario = AuthServicio.requiereSesion(token);
         if (idUsuario == null) return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
@@ -104,6 +114,7 @@ public final class ConstanciaServicio {
         return Resultado.ok(null, R.string.srv_renovada);
     }
 
+    // Dice si el usuario aprobó las dos pruebas: la técnica y la de salud.
     static boolean completoLasPruebas(List<Evaluacion> evaluaciones) {
         Evaluacion tecnica = AvanceServicio.buscarEvaluacion(evaluaciones, Reglas.TIPO_TECNICA);
         Evaluacion salud = AvanceServicio.buscarEvaluacion(evaluaciones, Reglas.TIPO_SALUD);
@@ -112,14 +123,17 @@ public final class ConstanciaServicio {
                 && Reglas.estaAprobada(salud.getEstadoAprobacion());
     }
 
+    // Dice si la fecha de vencimiento todavía no ha pasado comparándola con la fecha de hoy.
     static boolean estaVigente(String fechaVencimiento) {
         return fechaVencimiento != null && fechaVencimiento.compareTo(fecha(Calendar.getInstance())) >= 0;
     }
 
+    // Crea un código para la constancia que empieza con ACR y sigue con letras y números al azar.
     private static String generarCodigo() {
         return "ACR-" + Cifrado.azarHex(4).toUpperCase(Locale.ROOT);
     }
 
+    // Convierte una fecha del calendario en texto con el formato año-mes-día.
     private static String fecha(Calendar calendario) {
         return new SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(calendario.getTime());
     }

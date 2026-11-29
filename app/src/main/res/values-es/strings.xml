@@ -220,4 +220,14 @@
     <string name="registro_falta_terminos">Debes aceptar los Términos y Condiciones</string>
     <string name="login_ir_registro">¿No tienes cuenta? Regístrate</string>
     <string name="registro_ir_login">¿Ya tienes cuenta? Inicia sesión</string>
+    <string name="buscar_guias_hint">Buscar guía por título</string>
+    <string name="buscar_limpiar">Borrar búsqueda</string>
+    <string name="buscar_sin_resultados">No hay guías con ese título</string>
+    <string name="guia_marcar_favorita">Agregar a favoritas</string>
+    <string name="guia_quitar_favorita">Quitar de favoritas</string>
+    <string name="guia_agregada_favoritas">Agregada a favoritas</string>
+    <string name="guia_quitada_favoritas">Quitada de favoritas</string>
+    <string name="filtro_favoritas_ver">Ver solo favoritas</string>
+    <string name="filtro_favoritas_quitar">Ver todas las guías</string>
+    <string name="favoritas_vacias">Aún no tienes guías favoritas. Toca la estrella de una guía para agregarla.</string>
 </resources>

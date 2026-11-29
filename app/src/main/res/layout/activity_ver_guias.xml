@@ -44,7 +44,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/guia_tecnica"
-            android:textColor="#78909C"
+            android:textColor="@color/gris_azulado"
             android:textSize="14sp"
             android:fontFamily="sans-serif" />
     </LinearLayout>
@@ -57,7 +57,7 @@
         android:layout_marginStart="24dp"
         android:layout_marginEnd="24dp"
         android:layout_marginTop="12dp"
-        android:background="#386B90"
+        android:background="@color/azul_guia"
         android:fontFamily="sans-serif-medium"
         android:gravity="center"
         android:padding="12dp"

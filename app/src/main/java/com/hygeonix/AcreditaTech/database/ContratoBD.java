@@ -2,6 +2,8 @@ package com.hygeonix.AcreditaTech.database;
 
 public final class ContratoBD {
 
+    // Este constructor es privado para que nadie cree objetos de esta clase, porque solo se usan sus métodos
+    // directamente.
     private ContratoBD() { }
 
     public static final class TablaAlcaldias {
@@ -13,6 +15,8 @@ public final class ContratoBD {
                 + ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + NOMBRE + " TEXT NOT NULL)";
 
+        // Este constructor es privado porque esta parte solo guarda nombres y no se necesita crear objetos de
+        // ella.
         private TablaAlcaldias() { }
     }
 
@@ -25,6 +29,8 @@ public final class ContratoBD {
                 + ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + NOMBRE + " TEXT NOT NULL)";
 
+        // Este constructor es privado porque esta parte solo guarda nombres y no se necesita crear objetos de
+        // ella.
         private TablaOficios() { }
     }
 
@@ -37,6 +43,8 @@ public final class ContratoBD {
                 + ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + TIPO + " TEXT NOT NULL)";
 
+        // Este constructor es privado porque esta parte solo guarda nombres y no se necesita crear objetos de
+        // ella.
         private TablaTiposUsuario() { }
     }
 
@@ -49,6 +57,8 @@ public final class ContratoBD {
                 + ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + NOMBRE + " TEXT NOT NULL)";
 
+        // Este constructor es privado porque esta parte solo guarda nombres y no se necesita crear objetos de
+        // ella.
         private TablaTiposEvaluacion() { }
     }
 
@@ -81,6 +91,8 @@ public final class ContratoBD {
                 + ESTATUS + " TEXT NOT NULL DEFAULT 'En Diagnóstico', "
                 + FECHA_REGISTRO + " TEXT)";
 
+        // Este constructor es privado porque esta parte solo guarda nombres y no se necesita crear objetos de
+        // ella.
         private TablaUsuarios() { }
     }
 
@@ -103,6 +115,8 @@ public final class ContratoBD {
                 + INTENTOS + " INTEGER NOT NULL DEFAULT 0, "
                 + TEMAS_DEBILES + " TEXT)";
 
+        // Este constructor es privado porque esta parte solo guarda nombres y no se necesita crear objetos de
+        // ella.
         private TablaEvaluaciones() { }
     }
 
@@ -117,6 +131,7 @@ public final class ContratoBD {
         public static final String TITULO = "titulo";
         public static final String CONTENIDO = "contenido_multimedia";
         public static final String INFOGRAFIA = "infografia_sugerida";
+        public static final String FAVORITA = "favorita";
 
         static final String CREAR = "CREATE TABLE " + TABLA + " ("
                 + ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
@@ -128,8 +143,14 @@ public final class ContratoBD {
                 + TITULO + " TEXT NOT NULL, "
                 + CONTENIDO + " TEXT NOT NULL, "
                 + INFOGRAFIA + " TEXT, "
+                + FAVORITA + " INTEGER NOT NULL DEFAULT 0, "
                 + "UNIQUE (" + ID_OFICIO + ", " + CODIGO + "))";
 
+        static final String AGREGAR_FAVORITA = "ALTER TABLE " + TABLA
+                + " ADD COLUMN " + FAVORITA + " INTEGER NOT NULL DEFAULT 0";
+
+        // Este constructor es privado porque esta parte solo guarda nombres y no se necesita crear objetos de
+        // ella.
         private TablaGuias() { }
     }
 
@@ -152,6 +173,8 @@ public final class ContratoBD {
                 + FECHA_VENCIMIENTO + " TEXT NOT NULL, "
                 + FIRMA + " TEXT NOT NULL)";
 
+        // Este constructor es privado porque esta parte solo guarda nombres y no se necesita crear objetos de
+        // ella.
         private TablaConstancias() { }
     }
 }

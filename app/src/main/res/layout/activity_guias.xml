@@ -17,6 +17,89 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardBuscador"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginTop="16dp"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="4dp"
+        app:cardBackgroundColor="?attr/appCardColor"
+        app:layout_constraintTop_toBottomOf="@id/includeTopBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnFiltroFavoritas">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="4dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_buscar" />
+
+            <EditText
+                android:id="@+id/etBuscarGuia"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:background="@android:color/transparent"
+                android:hint="@string/buscar_guias_hint"
+                android:imeOptions="actionSearch"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLength="50"
+                android:maxLines="1"
+                android:textColor="?attr/appTextColor"
+                android:textColorHint="@color/gris_azulado"
+                android:textSize="14sp" />
+
+            <ImageButton
+                android:id="@+id/btnLimpiarBusqueda"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/buscar_limpiar"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_cerrar"
+                android:visibility="gone" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/btnFiltroFavoritas"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="24dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/filtro_favoritas_ver"
+        android:foreground="?android:attr/selectableItemBackground"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="4dp"
+        app:cardBackgroundColor="?attr/appCardColor"
+        app:layout_constraintTop_toTopOf="@id/cardBuscador"
+        app:layout_constraintBottom_toBottomOf="@id/cardBuscador"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:id="@+id/imgFiltroFavoritas"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_estrella_gris" />
+    </androidx.cardview.widget.CardView>
+
     <!-- DATOS DE USUARIO Y TÍTULO DE SECCIÓN -->
     <LinearLayout
         android:id="@+id/layoutUserTitle"
@@ -25,7 +108,7 @@
         android:orientation="vertical"
         android:paddingHorizontal="24dp"
         android:layout_marginTop="16dp"
-        app:layout_constraintTop_toBottomOf="@id/includeTopBar"
+        app:layout_constraintTop_toBottomOf="@id/cardBuscador"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -44,13 +127,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/header_user_default"
-            android:textColor="#78909C"
+            android:textColor="@color/gris_azulado"
             android:textSize="14sp"
             android:fontFamily="sans-serif" />
     </LinearLayout>
 
     <!-- CONTENEDOR DE TARJETAS DE GUÍAS CON SCROLL -->
     <ScrollView
+        android:id="@+id/scrollTarjetas"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="12dp"
@@ -86,7 +170,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/test_tecnico_title"
-                        android:textColor="#000000"
+                        android:textColor="@color/negro"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         android:fontFamily="sans-serif-medium" />
@@ -95,7 +179,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/guias_lee_tu_guia"
-                        android:textColor="#78909C"
+                        android:textColor="@color/gris_azulado"
                         android:textSize="12sp"
                         android:layout_marginBottom="14dp"
                         android:fontFamily="sans-serif" />
@@ -134,7 +218,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/test_ocupacional_title"
-                        android:textColor="#000000"
+                        android:textColor="@color/negro"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         android:fontFamily="sans-serif-medium" />
@@ -143,7 +227,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/guias_lee_tu_guia"
-                        android:textColor="#78909C"
+                        android:textColor="@color/gris_azulado"
                         android:textSize="12sp"
                         android:layout_marginBottom="14dp"
                         android:fontFamily="sans-serif" />
@@ -166,6 +250,36 @@
         </LinearLayout>
     </ScrollView>
 
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerBusqueda"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="24dp"
+        android:paddingBottom="24dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/layoutUserTitle"
+        app:layout_constraintBottom_toTopOf="@id/includeBottomNav"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/txtBusquedaVacia"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="32dp"
+        android:gravity="center"
+        android:text="@string/buscar_sin_resultados"
+        android:textColor="@color/gris_azulado"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/layoutUserTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
     <!-- BARRA INFERIOR REUTILIZABLE -->
     <include
         android:id="@+id/includeBottomNav"
@@ -176,4 +290,4 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
