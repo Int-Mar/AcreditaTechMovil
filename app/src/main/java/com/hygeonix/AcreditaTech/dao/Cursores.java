@@ -1,0 +1,21 @@
+package com.hygeonix.AcreditaTech.dao;
+
+import android.database.Cursor;
+
+final class Cursores {
+
+    private Cursores() { }
+
+    static int entero(Cursor fila, String columna) {
+        return fila.getInt(fila.getColumnIndexOrThrow(columna));
+    }
+
+    static double decimal(Cursor fila, String columna) {
+        return fila.getDouble(fila.getColumnIndexOrThrow(columna));
+    }
+
+    static String texto(Cursor fila, String columna) {
+        int posicion = fila.getColumnIndexOrThrow(columna);
+        return fila.isNull(posicion) ? null : fila.getString(posicion);
+    }
+}
