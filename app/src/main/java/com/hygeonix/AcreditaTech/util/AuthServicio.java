@@ -20,20 +20,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/**
- * Acceso: iniciar sesión, registro, catálogos y revisar la sesión.
- * Traducción de controladores/acceso_controlador.js y seguridad/sesion.js.
- *
- * Los usuarios se buscan en SQLite (dao/UsuarioDao).
- *
- * En el backend la sesión era un token JWT firmado. Aquí es un texto al azar que
- * se guarda junto con el id del usuario y la hora en que vence (8 horas). Las
- * sesiones también se guardan en el teléfono, así que siguen abiertas aunque se
- * cierre la app.
- */
 public final class AuthServicio {
 
-    /** Una sesión abierta: de quién es y cuándo vence. */
     private static class Sesion {
         final int idUsuario;
         final int idTipoUsuario;
@@ -46,7 +34,6 @@ public final class AuthServicio {
         }
     }
 
-    /** Catálogos para el formulario de registro. */
     public static class Catalogos {
         public final List<Catalogo> alcaldias;
         public final List<Catalogo> oficios;
@@ -65,7 +52,6 @@ public final class AuthServicio {
 
     private AuthServicio() { }
 
-    /** Carga las sesiones guardadas en el teléfono. Se llama una vez al abrir la app. */
     public static synchronized void iniciar(Context contexto) {
         sesionesGuardadas = contexto.getApplicationContext()
                 .getSharedPreferences(ARCHIVO_SESIONES, Context.MODE_PRIVATE);
@@ -82,7 +68,6 @@ public final class AuthServicio {
         }
     }
 
-    /** Guarda una sesión nueva en memoria y en el teléfono. */
     private static void guardarSesion(String token, Sesion sesion) {
         SESIONES.put(token, sesion);
         if (sesionesGuardadas != null) {
@@ -92,7 +77,6 @@ public final class AuthServicio {
         }
     }
 
-    /** Borra una sesión de memoria y del teléfono. */
     private static void borrarSesion(String token) {
         SESIONES.remove(token);
         if (sesionesGuardadas != null) sesionesGuardadas.edit().remove(token).apply();
@@ -127,7 +111,6 @@ public final class AuthServicio {
         return Resultado.ok(respuesta, R.string.srv_sesion_iniciada);
     }
 
-    /** Regresa el id del usuario de la sesión, o null si no hay sesión o ya venció. */
     public static synchronized Integer requiereSesion(String token) {
         if (token == null) return null;
         Sesion sesion = SESIONES.get(token);
@@ -139,7 +122,6 @@ public final class AuthServicio {
         return sesion.idUsuario;
     }
 
-    /** ¿La sesión es de un administrador? (antes soloAdministrador). */
     public static synchronized boolean esAdministrador(String token) {
         if (requiereSesion(token) == null) return false;
         return SESIONES.get(token).idTipoUsuario == Reglas.ROL_ADMINISTRADOR;

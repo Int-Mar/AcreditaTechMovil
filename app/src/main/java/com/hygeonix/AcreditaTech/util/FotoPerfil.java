@@ -19,15 +19,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-/**
- * Ayudas para la foto de perfil:
- *  - preparar(): toma la foto de la cámara o de la galería, la reduce y la
- *    convierte en JPG (bytes) para dársela a PerfilServicio.subirFoto.
- *  - guardar(): escribe la foto en la memoria interna privada de la app
- *    (files/fotos). Solo esta app puede leer esa carpeta; no hace falta permiso.
- *  - leerArchivo(): lee una foto guardada.
- *  - mostrar(): pone esos bytes recortados en círculo dentro del avatar.
- */
 public final class FotoPerfil {
 
     private static final int LADO_MAXIMO = 512;
@@ -35,13 +26,6 @@ public final class FotoPerfil {
 
     private FotoPerfil() { }
 
-    /**
-     * Lee la imagen de la Uri (cámara o galería), la endereza según la orientación
-     * con que se tomó, la recorta cuadrada desde el centro, la reduce a 512 px y la
-     * comprime en JPG. Regresa null si no se pudo leer.
-     *
-     * Hace trabajo pesado: llamarla fuera del hilo principal.
-     */
     public static byte[] preparar(ContentResolver resolver, Uri uri) {
         try {
             BitmapFactory.Options medidas = new BitmapFactory.Options();
@@ -84,10 +68,6 @@ public final class FotoPerfil {
         }
     }
 
-    /**
-     * Guarda la foto en la memoria interna privada de la app: files/fotos/nombreArchivo.
-     * Si ya había un archivo con ese nombre, lo reemplaza.
-     */
     public static File guardar(Context contexto, String nombreArchivo, byte[] foto) throws IOException {
         File carpeta = new File(contexto.getFilesDir(), "fotos");
         if (!carpeta.exists() && !carpeta.mkdirs()) {
@@ -98,14 +78,12 @@ public final class FotoPerfil {
         return archivo;
     }
 
-    /** Escribe los bytes en el archivo (lo crea o lo reemplaza). */
     public static void escribir(File archivo, byte[] bytes) throws IOException {
         try (FileOutputStream salida = new FileOutputStream(archivo)) {
             salida.write(bytes);
         }
     }
 
-    /** Lee una foto guardada. Regresa null si no hay ruta o el archivo no existe. */
     public static byte[] leerArchivo(String ruta) {
         if (ruta == null || ruta.isEmpty()) return null;
         File archivo = new File(ruta);
@@ -124,7 +102,6 @@ public final class FotoPerfil {
         }
     }
 
-    /** Pone la foto (bytes JPG o PNG) recortada en círculo. Regresa false si no se pudo. */
     public static boolean mostrar(ImageView avatar, byte[] foto) {
         if (foto == null || foto.length == 0) return false;
         Bitmap bitmap = BitmapFactory.decodeByteArray(foto, 0, foto.length);

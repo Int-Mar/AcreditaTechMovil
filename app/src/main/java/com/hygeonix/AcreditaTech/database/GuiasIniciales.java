@@ -2,13 +2,6 @@ package com.hygeonix.AcreditaTech.database;
 
 import com.hygeonix.AcreditaTech.modelo.Guia;
 
-/**
- * Las 40 guías de capacitación de la base original del proyecto
- * (AcreditaTech/base-de-datos/04_guias.sql): 5 técnicas + 5 de salud por oficio.
- * Oficios: 1 Electricidad Residencial, 2 Plomería, 3 Carpintería, 4 Albañilería.
- *
- * Solo se usan una vez, cuando se crea la base (DatosIniciales).
- */
 final class GuiasIniciales {
 
     private GuiasIniciales() { }

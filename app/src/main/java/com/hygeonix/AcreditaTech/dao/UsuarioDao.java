@@ -11,7 +11,6 @@ import com.hygeonix.AcreditaTech.modelo.Usuario;
 import com.hygeonix.AcreditaTech.database.AcreditaDbHelper;
 import com.hygeonix.AcreditaTech.database.ContratoBD;
 
-/** Todo el SQL de la tabla de usuarios (musuario). */
 public class UsuarioDao {
 
     private static final String SELECT_USUARIO = "SELECT u." + TablaUsuarios.ID
@@ -34,7 +33,6 @@ public class UsuarioDao {
 
     private final AcreditaDbHelper baseDatos = AcreditaDbHelper.obtener();
 
-    /** Guarda un usuario nuevo y regresa su id (o -1 si falló). */
     public long insertar(Usuario usuario) {
         ContentValues valores = new ContentValues();
         valores.put(TablaUsuarios.ID_TIPO_USUARIO, usuario.getIdTipoUsuario());
@@ -54,7 +52,6 @@ public class UsuarioDao {
         return buscarUno("u." + TablaUsuarios.ID + " = ?", String.valueOf(idUsuario));
     }
 
-    /** El correo se compara en minúsculas. */
     public Usuario buscarPorCorreo(String correo) {
         return buscarUno("LOWER(u." + TablaUsuarios.CORREO + ") = LOWER(?)", correo);
     }
@@ -67,7 +64,6 @@ public class UsuarioDao {
         return buscarUno("UPPER(u." + TablaUsuarios.CURP + ") = UPPER(?)", curp);
     }
 
-    /** ¿Ese teléfono ya lo tiene OTRO usuario? (para validar al editar el perfil). */
     public boolean telefonoUsadoPorOtro(String telefono, int idUsuario) {
         String[] columnas = {TablaUsuarios.ID};
         String filtro = TablaUsuarios.TELEFONO + " = ? AND " + TablaUsuarios.ID + " <> ?";
@@ -78,7 +74,6 @@ public class UsuarioDao {
         }
     }
 
-    /** Cambia nombre y teléfono. Regresa true si se actualizó. */
     public boolean actualizarPerfil(int idUsuario, String nombre, String telefono) {
         ContentValues valores = new ContentValues();
         valores.put(TablaUsuarios.NOMBRE, nombre);
@@ -86,7 +81,6 @@ public class UsuarioDao {
         return actualizar(idUsuario, valores);
     }
 
-    /** Guarda la ruta del archivo de la foto (en la memoria interna de la app). */
     public boolean actualizarFoto(int idUsuario, String rutaFoto) {
         ContentValues valores = new ContentValues();
         valores.put(TablaUsuarios.RUTA_FOTO, rutaFoto);

@@ -1,6 +1,5 @@
 package com.hygeonix.AcreditaTech.modelo;
 
-/** Lo que regresa ConstanciaServicio.verMiConstancia. */
 public class ConstanciaResponse {
 
     private boolean tieneConstancia;

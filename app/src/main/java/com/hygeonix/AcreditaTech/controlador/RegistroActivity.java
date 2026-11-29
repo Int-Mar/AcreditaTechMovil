@@ -26,11 +26,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Registro de un trabajador nuevo con los mismos campos que la web. Los datos se
- * revisan en pantalla y AuthServicio los guarda en SQLite con UsuarioDao.
- * Al terminar regresa al inicio de sesión con el correo ya escrito.
- */
 public class RegistroActivity extends AppCompatActivity {
 
     private EditText etNombre;
@@ -77,7 +72,6 @@ public class RegistroActivity extends AppCompatActivity {
         tvIrLogin.setOnClickListener(v -> irAlLogin(null));
     }
 
-    /** Llena las listas de alcaldías y oficios desde SQLite. */
     private void cargarCatalogos() {
         Resultado<AuthServicio.Catalogos> resultado = AuthServicio.obtenerCatalogos();
         List<Catalogo> alcaldias = new ArrayList<>();
@@ -90,7 +84,6 @@ public class RegistroActivity extends AppCompatActivity {
         llenarLista(spOficio, oficios, R.string.registro_elige_oficio);
     }
 
-    /** Pone las opciones en el Spinner, con un primer renglón de "Selecciona...". */
     private void llenarLista(Spinner lista, List<Catalogo> opciones, @StringRes int textoInicial) {
         List<Catalogo> conInicio = new ArrayList<>();
         conInicio.add(new Catalogo(0, getString(textoInicial)));
@@ -101,13 +94,11 @@ public class RegistroActivity extends AppCompatActivity {
         lista.setAdapter(adaptador);
     }
 
-    /** Id de la opción elegida, o 0 si sigue en "Selecciona...". */
     private int idElegido(Spinner lista) {
         Object elegido = lista.getSelectedItem();
         return elegido instanceof Catalogo ? ((Catalogo) elegido).getId() : 0;
     }
 
-    /** Revisa todo, registra en SQLite y regresa al inicio de sesión. */
     private void registrar() {
         boolean nombreOk = validaNombre.validar();
         boolean telefonoOk = validaTelefono.validar();
@@ -147,12 +138,10 @@ public class RegistroActivity extends AppCompatActivity {
         irAlLogin(correo);
     }
 
-    /** Muestra un mensaje corto. */
     private void avisar(@StringRes int mensaje) {
         Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show();
     }
 
-    /** Abre el inicio de sesión; si hay correo, lo deja escrito. */
     private void irAlLogin(String correo) {
         Intent intent = new Intent(this, LoginActivity.class);
         if (correo != null) intent.putExtra(LoginActivity.EXTRA_CORREO, correo);

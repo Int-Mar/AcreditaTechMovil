@@ -33,11 +33,6 @@ import java.io.OutputStream;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/**
- * Pre-Constancia: ConstanciaServicio revisa las reglas (aprobó las dos pruebas,
- * sigue vigente) y crea el folio; util/ConstanciaPdf dibuja el PDF y se guarda
- * en Descargas.
- */
 public class ConstanciaActivity extends AppCompatActivity {
 
     private Button btnDescargar;
@@ -79,7 +74,6 @@ public class ConstanciaActivity extends AppCompatActivity {
         hilo.shutdown();
     }
 
-    /** ConstanciaServicio.verMiConstancia: ¿ya la tiene? ¿puede generarla? */
     private void cargarEstado() {
         Resultado<ConstanciaResponse> resultado = ConstanciaServicio.verMiConstancia(sesion.getToken());
         if (Pantalla.sesionExpirada(this, resultado)) return;
@@ -115,7 +109,6 @@ public class ConstanciaActivity extends AppCompatActivity {
         }
     }
 
-    /** ConstanciaServicio.descargarPdf → dibuja el PDF y lo guarda en Descargas. */
     private void descargar() {
         Resultado<DatosConstancia> resultado = ConstanciaServicio.descargarPdf(sesion.getToken());
         if (Pantalla.sesionExpirada(this, resultado)) return;
@@ -145,11 +138,6 @@ public class ConstanciaActivity extends AppCompatActivity {
         if (archivo != null) abrirPdf(archivo);
     }
 
-    /**
-     * Android 10+ : carpeta pública Descargas con MediaStore (no pide permisos).
-     * Android 7 a 9: carpeta Descargas propia de la app (tampoco pide permisos);
-     * se abre con FileProvider (ver res/xml/rutas_archivos.xml).
-     */
     private Uri guardarEnDescargas(DatosConstancia datos, String nombre) throws IOException {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             ContentResolver resolver = getContentResolver();
@@ -197,7 +185,6 @@ public class ConstanciaActivity extends AppCompatActivity {
         }
     }
 
-    /** "2026-11-13T06:00:00.000Z" → "13/11/2026". */
     private static String fecha(String iso) {
         if (iso == null || iso.length() < 10) return iso == null ? "" : iso;
         return iso.substring(8, 10) + "/" + iso.substring(5, 7) + "/" + iso.substring(0, 4);

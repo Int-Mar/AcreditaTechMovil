@@ -12,7 +12,6 @@ import com.hygeonix.AcreditaTech.util.AuthServicio;
 import com.hygeonix.AcreditaTech.util.BarrasSistema;
 import com.hygeonix.AcreditaTech.util.TemaManager;
 
-/** Se ejecuta una vez al abrir la app, antes de cualquier pantalla. */
 public class AcreditaTechApp extends Application {
 
     @Override

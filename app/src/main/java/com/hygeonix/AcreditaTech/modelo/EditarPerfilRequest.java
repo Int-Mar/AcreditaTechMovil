@@ -1,6 +1,5 @@
 package com.hygeonix.AcreditaTech.modelo;
 
-/** Datos para PerfilServicio.editarPerfil: solo nombre y teléfono. */
 public class EditarPerfilRequest {
 
     private String nombre;

@@ -7,14 +7,6 @@ import androidx.annotation.NonNull;
 
 import java.util.Objects;
 
-/**
- * Una guía de estudio (tabla ctutorial).
- *
- * Es Parcelable para poder mandarla COMPLETA de una pantalla a otra dentro de un
- * Intent (DetalleGuiaActivity → GuiaDetalleActivity) sin volver a consultar la base.
- * Parcelable es el formato propio de Android: más rápido que Serializable porque
- * no usa reflexión; nosotros decimos qué se escribe y en qué orden.
- */
 public class Guia implements Parcelable {
 
     private int idGuia;
@@ -69,7 +61,6 @@ public class Guia implements Parcelable {
     public String getInfografia() { return infografia; }
     public void setInfografia(String infografia) { this.infografia = infografia; }
 
-    /** Lee la guía del paquete, en el MISMO orden en que se escribió. */
     protected Guia(Parcel paquete) {
         idGuia = paquete.readInt();
         idOficio = paquete.readInt();

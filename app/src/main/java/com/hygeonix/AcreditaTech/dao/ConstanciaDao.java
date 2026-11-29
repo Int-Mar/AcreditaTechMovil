@@ -9,7 +9,6 @@ import com.hygeonix.AcreditaTech.modelo.PreConstancia;
 import com.hygeonix.AcreditaTech.database.AcreditaDbHelper;
 import com.hygeonix.AcreditaTech.database.ContratoBD;
 
-/** Todo el SQL de la tabla de Pre-Constancias (mpre_constancia). */
 public class ConstanciaDao {
 
     private static final String[] COLUMNAS = {
@@ -20,7 +19,6 @@ public class ConstanciaDao {
 
     private final AcreditaDbHelper baseDatos = AcreditaDbHelper.obtener();
 
-    /** La Pre-Constancia más reciente del usuario, o null si no tiene. */
     public PreConstancia buscarDeUsuario(int idUsuario) {
         SQLiteDatabase bd = baseDatos.getReadableDatabase();
         try (Cursor fila = bd.query(TablaConstancias.TABLA, COLUMNAS,
@@ -30,7 +28,6 @@ public class ConstanciaDao {
         }
     }
 
-    /** Guarda una Pre-Constancia nueva y regresa su id (o -1 si falló). */
     public long insertar(PreConstancia constancia) {
         ContentValues valores = new ContentValues();
         valores.put(TablaConstancias.ID_EVALUACION, constancia.getIdEvaluacion());
@@ -42,7 +39,6 @@ public class ConstanciaDao {
         return baseDatos.getWritableDatabase().insert(TablaConstancias.TABLA, null, valores);
     }
 
-    /** Borra las Pre-Constancias del usuario (al renovar una vencida). */
     public void borrarDeUsuario(int idUsuario) {
         baseDatos.getWritableDatabase().delete(TablaConstancias.TABLA,
                 TablaConstancias.ID_USUARIO + " = ?", new String[]{String.valueOf(idUsuario)});

@@ -57,10 +57,6 @@ public class MenuActivity extends AppCompatActivity {
         cargarAvance();
     }
 
-    /**
-     * El título muestra el oficio con el que se registró (Plomería, Carpintería...).
-     * Se guarda al iniciar sesión; si no está, se pide a PerfilServicio.
-     */
     private void mostrarOficio() {
         String oficio = sesion.getOficio();
         if (oficio.trim().isEmpty()) {
@@ -75,10 +71,6 @@ public class MenuActivity extends AppCompatActivity {
         else txtTitulo.setText(oficio);
     }
 
-    /**
-     * Intent explícito a TestResultActivity con el avance COMPLETO (objeto
-     * Parcelable), así esa pantalla no tiene que volver a pedirlo.
-     */
     private void abrirResultado(int tipo) {
         if (avance == null) return;
         Intent intent = new Intent(MenuActivity.this, TestResultActivity.class);
@@ -111,7 +103,6 @@ public class MenuActivity extends AppCompatActivity {
                 saludAprobada ? getString(R.string.estado_apta) : estado(avance.getSalud())));
     }
 
-    /** El estado lo manda el servicio; si no viene, "Pendiente". */
     private String estado(AvanceResponse.Prueba prueba) {
         return prueba != null && prueba.getEstado() != null
                 ? prueba.getEstado() : getString(R.string.estado_pendiente);

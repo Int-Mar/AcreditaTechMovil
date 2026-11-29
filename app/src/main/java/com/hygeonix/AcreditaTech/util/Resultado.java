@@ -2,15 +2,6 @@ package com.hygeonix.AcreditaTech.util;
 
 import androidx.annotation.StringRes;
 
-/**
- * Lo que regresa cada servicio. Es la versión en Java de lo que respondía el
- * servidor: un código (los mismos números que HTTP), un mensaje y los datos.
- *
- * Ejemplo en el backend JS:  res.status(409).json({ mensaje: 'El teléfono ya está registrado' })
- * Aquí:                      Resultado.error(Resultado.CONFLICTO, R.string.srv_telefono_repetido)
- *
- * El mensaje es un id de R.string para que salga en el idioma del teléfono.
- */
 public class Resultado<T> {
 
     public static final int OK = 200;
@@ -50,7 +41,6 @@ public class Resultado<T> {
         return new Resultado<>(codigo, mensaje, null);
     }
 
-    /** true si salió bien (códigos 200 a 299). */
     public boolean esExito() {
         return codigo >= 200 && codigo < 300;
     }

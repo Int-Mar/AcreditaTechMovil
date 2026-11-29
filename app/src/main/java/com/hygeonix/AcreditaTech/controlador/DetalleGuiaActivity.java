@@ -20,11 +20,6 @@ import com.hygeonix.AcreditaTech.util.Pantalla;
 
 import java.util.List;
 
-/**
- * Lista de guías de un tipo (técnica u ocupacional) del oficio del trabajador,
- * una tarjeta por guía en un RecyclerView. Al tocar una tarjeta se abre
- * GuiaDetalleActivity con la guía completa (Parcelable).
- */
 public class DetalleGuiaActivity extends AppCompatActivity {
 
     public static final String EXTRA_TIPO_GUIA = "com.hygeonix.AcreditaTech.EXTRA_TIPO_GUIA";
@@ -83,7 +78,6 @@ public class DetalleGuiaActivity extends AppCompatActivity {
         });
     }
 
-    /** Abre la guía tocada. No se vuelve a consultar la base: va el objeto entero. */
     private void abrirGuia(@NonNull Guia guia) {
         Intent intent = new Intent(this, GuiaDetalleActivity.class);
         intent.putExtra(GuiaDetalleActivity.EXTRA_GUIA, guia);

@@ -18,11 +18,6 @@ import com.hygeonix.AcreditaTech.modelo.DatosConstancia;
 import java.io.IOException;
 import java.io.OutputStream;
 
-/**
- * Dibuja el PDF de la Pre-Constancia con PdfDocument (viene incluido en Android,
- * no necesita librerías). Es una versión sencilla de utilidades/constancia_pdf.js
- * del backend: panel azul con el logo a la izquierda y los datos a la derecha.
- */
 public final class ConstanciaPdf {
 
     private static final int ANCHO = 842;
@@ -118,7 +113,6 @@ public final class ConstanciaPdf {
         lienzo.drawText(texto != null ? texto : "", x, y, pincel);
     }
 
-    /** Baja el tamaño de letra hasta que el texto quepa en el ancho (mínimo 8). */
     private static float tamanoQueCabe(Paint pincel, String texto, float ancho, float tamano) {
         pincel.setTypeface(Typeface.DEFAULT_BOLD);
         pincel.setTextSize(tamano);
@@ -129,7 +123,6 @@ public final class ConstanciaPdf {
         return tamano;
     }
 
-    /** "2026-11-27" → "27/11/2026". */
     private static String fecha(String iso) {
         if (iso == null || iso.length() < 10) return iso == null ? "" : iso;
         return iso.substring(8, 10) + "/" + iso.substring(5, 7) + "/" + iso.substring(0, 4);

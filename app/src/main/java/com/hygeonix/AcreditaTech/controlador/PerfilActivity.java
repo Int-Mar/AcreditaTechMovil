@@ -40,20 +40,6 @@ import java.io.File;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/**
- * Perfil: muestra los datos de PerfilServicio.verPerfil y, con "Hacer cambios",
- * deja cambiar nombre, teléfono y foto. El correo y la alcaldía son solo lectura.
- *
- * Foto: el círculo es un botón que solo funciona en modo edición. Al tocarlo se
- * elige "Tomar foto" (intent implícito de cámara, contrato TakePicture) o
- * "Galería" (selector de fotos del sistema, contrato PickVisualMedia). Los dos
- * usan ActivityResultLauncher.
- *
- * La foto nueva se ve al instante y se guarda en un archivo temporal
- * (cache/fotos/pendiente.jpg) para que NO se pierda si se gira el teléfono.
- * Al pulsar "Guardar cambios", PerfilServicio.subirFoto la guarda en la memoria
- * interna privada de la app (files/fotos) y su ruta en SQLite.
- */
 public class PerfilActivity extends AppCompatActivity {
 
     private static final int FONDO_BLOQUEADO = Color.parseColor("#D9D9D9");
@@ -149,7 +135,6 @@ public class PerfilActivity extends AppCompatActivity {
         }
     }
 
-    /** Android lo llama antes de destruir la pantalla (por ejemplo, al girar). */
     @Override
     protected void onSaveInstanceState(@NonNull Bundle estado) {
         super.onSaveInstanceState(estado);
@@ -191,7 +176,6 @@ public class PerfilActivity extends AppCompatActivity {
         btnEditar.setEnabled(true);
     }
 
-    /** Foto real recortada en círculo, o el ícono por defecto si no tiene. */
     private void mostrarFoto(byte[] foto) {
         if (FotoPerfil.mostrar(imgAvatar, foto)) {
             imgAvatar.setPadding(0, 0, 0, 0);
@@ -201,7 +185,6 @@ public class PerfilActivity extends AppCompatActivity {
         }
     }
 
-    /** Nombre, teléfono y foto se editan desde la app; el correo y la alcaldía no. */
     private void modoEdicion(boolean activo) {
         editando = activo;
         editable(etNombre, activo);
@@ -227,7 +210,6 @@ public class PerfilActivity extends AppCompatActivity {
         campo.setBackgroundColor(activo ? FONDO_EDITABLE : FONDO_BLOQUEADO);
     }
 
-    /** Diálogo con las dos opciones: "Tomar foto" o "Galería". */
     private void elegirFoto() {
         if (!editando) return;
         CharSequence[] opciones = {getString(R.string.foto_tomar), getString(R.string.foto_galeria)};
@@ -241,7 +223,6 @@ public class PerfilActivity extends AppCompatActivity {
                 .show();
     }
 
-    /** La cámara necesita el permiso CAMERA (está en el manifest); se pide la primera vez. */
     private void tomarFoto() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
                 == PackageManager.PERMISSION_GRANTED) {
@@ -251,11 +232,6 @@ public class PerfilActivity extends AppCompatActivity {
         }
     }
 
-    /**
-     * Intent implícito: "que cualquier app de cámara tome una foto". Le pasamos,
-     * con FileProvider (content://, nunca file://), un archivo temporal donde
-     * guardarla en tamaño completo.
-     */
     private void abrirCamara() {
         try {
             lanzadorCamara.launch(uriCaptura());
@@ -264,7 +240,6 @@ public class PerfilActivity extends AppCompatActivity {
         }
     }
 
-    /** Selector de fotos del sistema: no necesita permiso de almacenamiento. */
     private void abrirGaleria() {
         try {
             lanzadorGaleria.launch(new PickVisualMediaRequest.Builder()
@@ -275,29 +250,22 @@ public class PerfilActivity extends AppCompatActivity {
         }
     }
 
-    /** Archivo temporal para la cámara (carpeta cache/fotos, ver res/xml/rutas_archivos.xml). */
     private File archivoCaptura() {
         File carpeta = new File(getCacheDir(), "fotos");
         if (!carpeta.exists()) carpeta.mkdirs();
         return new File(carpeta, "captura.jpg");
     }
 
-    /** Uri "content://" del archivo temporal, que la app de cámara sí puede escribir. */
     private Uri uriCaptura() {
         return FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", archivoCaptura());
     }
 
-    /** Archivo temporal con la foto elegida que aún no se guarda (sobrevive al girar). */
     private File archivoPendiente() {
         File carpeta = new File(getCacheDir(), "fotos");
         if (!carpeta.exists()) carpeta.mkdirs();
         return new File(carpeta, "pendiente.jpg");
     }
 
-    /**
-     * Reduce la foto, la deja en fotoPendiente y en archivoPendiente() para
-     * guardarla después. Si vino de la cámara, borra la captura original.
-     */
     private void procesarFoto(Uri uri, boolean deCamara) {
         hilo.execute(() -> {
             byte[] bytes = FotoPerfil.preparar(getContentResolver(), uri);
@@ -320,7 +288,6 @@ public class PerfilActivity extends AppCompatActivity {
         });
     }
 
-    /** Después de girar el teléfono: vuelve a cargar la foto que no se había guardado. */
     private void recuperarFotoPendiente() {
         hilo.execute(() -> {
             byte[] bytes = FotoPerfil.leerArchivo(archivoPendiente().getAbsolutePath());

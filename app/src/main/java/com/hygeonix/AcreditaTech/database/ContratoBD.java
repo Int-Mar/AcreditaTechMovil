@@ -1,21 +1,9 @@
 package com.hygeonix.AcreditaTech.database;
 
-/**
- * Nombres de las tablas y columnas de la base de datos SQLite de la app, y las
- * sentencias para crearlas. Son los mismos nombres que la base original del
- * proyecto (PostgreSQL: calcaldia, coficio, ctipo_usuario, ctipo_evaluacion,
- * musuario, eevaluacion, ctutorial, mpre_constancia), para que sea fácil
- * compararlas. Solo están las tablas y columnas que la app usa; lo de la web
- * que la app no ocupa (ficha de salud, preguntas, opciones, respuestas) no se
- * copió.
- *
- * Aquí solo están los nombres de tablas y columnas; las consultas están en el paquete dao.
- */
 public final class ContratoBD {
 
     private ContratoBD() { }
 
-    /** Catálogo de alcaldías. */
     public static final class TablaAlcaldias {
         public static final String TABLA = "calcaldia";
         public static final String ID = "id_alcaldia";
@@ -28,7 +16,6 @@ public final class ContratoBD {
         private TablaAlcaldias() { }
     }
 
-    /** Catálogo de oficios. */
     public static final class TablaOficios {
         public static final String TABLA = "coficio";
         public static final String ID = "id_oficio";
@@ -41,7 +28,6 @@ public final class ContratoBD {
         private TablaOficios() { }
     }
 
-    /** Catálogo de tipos de usuario: 1 Trabajador, 2 Administrador. */
     public static final class TablaTiposUsuario {
         public static final String TABLA = "ctipo_usuario";
         public static final String ID = "id_tipo_usuario";
@@ -54,7 +40,6 @@ public final class ContratoBD {
         private TablaTiposUsuario() { }
     }
 
-    /** Catálogo de tipos de evaluación: 1 Evaluación Técnica, 2 Salud Ocupacional. */
     public static final class TablaTiposEvaluacion {
         public static final String TABLA = "ctipo_evaluacion";
         public static final String ID = "id_tipo_evaluacion";
@@ -67,7 +52,6 @@ public final class ContratoBD {
         private TablaTiposEvaluacion() { }
     }
 
-    /** Usuarios (trabajadores y administradores). */
     public static final class TablaUsuarios {
         public static final String TABLA = "musuario";
         public static final String ID = "id_usuario";
@@ -100,7 +84,6 @@ public final class ContratoBD {
         private TablaUsuarios() { }
     }
 
-    /** Resultados de los tests de cada usuario. */
     public static final class TablaEvaluaciones {
         public static final String TABLA = "eevaluacion";
         public static final String ID = "id_evaluacion";
@@ -123,7 +106,6 @@ public final class ContratoBD {
         private TablaEvaluaciones() { }
     }
 
-    /** Guías de estudio de cada oficio. */
     public static final class TablaGuias {
         public static final String TABLA = "ctutorial";
         public static final String ID = "id_tutorial";
@@ -151,7 +133,6 @@ public final class ContratoBD {
         private TablaGuias() { }
     }
 
-    /** Pre-Constancias emitidas. */
     public static final class TablaConstancias {
         public static final String TABLA = "mpre_constancia";
         public static final String ID = "id_constancia";

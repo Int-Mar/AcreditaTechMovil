@@ -6,28 +6,15 @@ import com.hygeonix.AcreditaTech.R;
 
 import java.util.regex.Pattern;
 
-/**
- * Mensajes de error para la pantalla, con las mismas reglas de {@link Validaciones}
- * (traducidas de seguridad/validaciones.js del backend). Sirven para avisar al
- * instante mientras la persona escribe; los servicios (clases *Servicio en util) siempre
- * hacen la validación final, igual que lo hacía el servidor.
- *
- * Cada método regresa null si el valor es válido, o el id del mensaje de error
- * (R.string.val_*), para que salga en el idioma del teléfono.
- */
 public final class Validador {
 
     public static final int CONTRASENA_MIN = 8;
     public static final int CONTRASENA_MAX = 20;
     public static final int CORREO_MAX = Validaciones.CORREO_MAX;
-    // Si cambias estos límites, cambia también los textos val_* en strings.xml
-    /** Únicos dominios aceptados (los mismos que en Validaciones.REGLA_CORREO). */
     private static final String[] DOMINIOS = {"gmail.com", "outlook.com", "hotmail.com"};
 
-    // Parte antes del @: letras, números y . _ % + -
     private static final Pattern REGLA_USUARIO_CORREO =
             Pattern.compile("^[A-Za-z0-9._%+\\-]+$");
-    // Dominio con al menos un punto (ejemplo.com)
     private static final Pattern REGLA_DOMINIO =
             Pattern.compile("^[A-Za-z0-9\\-]+(\\.[A-Za-z0-9\\-]+)*\\.[A-Za-z]{2,}$");
 
@@ -52,10 +39,6 @@ public final class Validador {
         return null;
     }
 
-    /**
-     * Correo para iniciar sesión: formato válido, con @ y dominio.
-     * Las cuentas de AcreditaTech solo se registran con @gmail.com, @outlook.com o @hotmail.com.
-     */
     @StringRes
     public static Integer correo(String v) {
         String c = v == null ? "" : v.trim();
@@ -85,11 +68,6 @@ public final class Validador {
         return false;
     }
 
-    /**
-     * Contraseña para iniciar sesión: solo se revisa la longitud (8 a 20).
-     * La regla completa (mayúscula, minúscula, número y símbolo) se pide al
-     * registrarse, en la web (Validaciones.esContrasena).
-     */
     @StringRes
     public static Integer contrasena(String v) {
         if (v == null || v.isEmpty()) return R.string.val_contrasena_vacia;
@@ -100,7 +78,6 @@ public final class Validador {
         return null;
     }
 
-    /** Contraseña para registrarse: 8 a 20 caracteres con mayúscula, minúscula, número y símbolo. */
     @StringRes
     public static Integer contrasenaNueva(String v) {
         Integer error = contrasena(v);
@@ -109,7 +86,6 @@ public final class Validador {
         return null;
     }
 
-    /** CURP de 18 caracteres con el formato oficial. */
     @StringRes
     public static Integer curp(String v) {
         String c = v == null ? "" : v.trim();

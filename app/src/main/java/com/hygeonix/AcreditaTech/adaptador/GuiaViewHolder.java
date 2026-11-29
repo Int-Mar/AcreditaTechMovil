@@ -10,11 +10,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.hygeonix.AcreditaTech.R;
 import com.hygeonix.AcreditaTech.modelo.Guia;
 
-/**
- * Una tarjeta de la lista de guías (layout item_guia.xml).
- * Busca sus vistas UNA sola vez (en el constructor); al reciclarse solo cambia
- * los textos en {@link #mostrar}.
- */
 public class GuiaViewHolder extends RecyclerView.ViewHolder {
 
     private final TextView txtNumero;
@@ -30,7 +25,6 @@ public class GuiaViewHolder extends RecyclerView.ViewHolder {
         txtContenido = vista.findViewById(R.id.txtGuiaContenido);
     }
 
-    /** Pone los datos de la guía en la tarjeta. */
     public void mostrar(Guia guia, int posicion, int total) {
         Context contexto = itemView.getContext();
 

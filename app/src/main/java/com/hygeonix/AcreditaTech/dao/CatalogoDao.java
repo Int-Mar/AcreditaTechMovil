@@ -12,7 +12,6 @@ import java.util.List;
 import com.hygeonix.AcreditaTech.database.AcreditaDbHelper;
 import com.hygeonix.AcreditaTech.database.ContratoBD;
 
-/** Todo el SQL de los catálogos de alcaldías (calcaldia) y oficios (coficio). */
 public class CatalogoDao {
 
     private final AcreditaDbHelper baseDatos = AcreditaDbHelper.obtener();
@@ -25,12 +24,10 @@ public class CatalogoDao {
         return listar(TablaOficios.TABLA, TablaOficios.ID, TablaOficios.NOMBRE);
     }
 
-    /** ¿Existe la alcaldía con ese id? */
     public boolean existeAlcaldia(int idAlcaldia) {
         return existe(TablaAlcaldias.TABLA, TablaAlcaldias.ID, idAlcaldia);
     }
 
-    /** ¿Existe el oficio con ese id? */
     public boolean existeOficio(int idOficio) {
         return existe(TablaOficios.TABLA, TablaOficios.ID, idOficio);
     }

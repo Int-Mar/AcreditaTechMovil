@@ -14,7 +14,6 @@ import java.util.List;
 import com.hygeonix.AcreditaTech.database.AcreditaDbHelper;
 import com.hygeonix.AcreditaTech.database.ContratoBD;
 
-/** Todo el SQL de la tabla de evaluaciones (eevaluacion). */
 public class EvaluacionDao {
 
     private static final String[] COLUMNAS = {
@@ -25,7 +24,6 @@ public class EvaluacionDao {
 
     private final AcreditaDbHelper baseDatos = AcreditaDbHelper.obtener();
 
-    /** Evaluaciones del usuario, la más reciente primero. */
     public List<Evaluacion> listarDeUsuario(int idUsuario) {
         List<Evaluacion> evaluaciones = new ArrayList<>();
         SQLiteDatabase bd = baseDatos.getReadableDatabase();
@@ -39,10 +37,6 @@ public class EvaluacionDao {
         return evaluaciones;
     }
 
-    /**
-     * Deja las evaluaciones del usuario como nuevas (calificación 0, "Pendiente",
-     * 0 intentos). Se usa al renovar la Pre-Constancia.
-     */
     public void reiniciarDeUsuario(int idUsuario, String estadoPendiente) {
         ContentValues valores = new ContentValues();
         valores.put(TablaEvaluaciones.CALIFICACION, 0);

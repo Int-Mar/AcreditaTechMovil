@@ -8,13 +8,6 @@ import java.security.SecureRandom;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 
-/**
- * Cifrado de contraseñas y firma de la Pre-Constancia.
- *
- * En el backend la contraseña se cifraba con bcrypt. Aquí se usa SHA-256 con una
- * "sal" (texto al azar distinto para cada usuario), que viene incluido en Java.
- * Se guarda como "sal:hash"; nunca se guarda la contraseña en texto plano.
- */
 public final class Cifrado {
 
     private static final String CLAVE_FIRMA = "acreditatech-clave-firma-local";
@@ -22,7 +15,6 @@ public final class Cifrado {
 
     private Cifrado() { }
 
-    /** Cifra una contraseña con una sal nueva. Regresa "sal:hash". */
     public static String cifrar(String contrasena) {
         byte[] sal = new byte[16];
         AZAR.nextBytes(sal);
@@ -30,7 +22,6 @@ public final class Cifrado {
         return salHex + ":" + sha256(salHex + contrasena);
     }
 
-    /** ¿La contraseña escrita corresponde a la cifrada? (en el backend: bcrypt.compare). */
     public static boolean comparar(String contrasena, String cifrada) {
         if (contrasena == null || cifrada == null) return false;
         int dosPuntos = cifrada.indexOf(':');
@@ -42,7 +33,6 @@ public final class Cifrado {
                 esperado.getBytes(StandardCharsets.UTF_8));
     }
 
-    /** Firma HMAC-SHA256 (en el backend: crypto.createHmac("sha256", CLAVE_FIRMA)). */
     public static String firmar(String texto) {
         try {
             Mac mac = Mac.getInstance("HmacSHA256");
@@ -53,7 +43,6 @@ public final class Cifrado {
         }
     }
 
-    /** n bytes al azar en hexadecimal (para tokens y folios). */
     public static String azarHex(int n) {
         byte[] bytes = new byte[n];
         AZAR.nextBytes(bytes);

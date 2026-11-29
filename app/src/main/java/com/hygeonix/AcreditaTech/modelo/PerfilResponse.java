@@ -1,6 +1,5 @@
 package com.hygeonix.AcreditaTech.modelo;
 
-/** Lo que regresa PerfilServicio.verPerfil: el usuario sin contraseña. */
 public class PerfilResponse {
 
     private Usuario perfil;

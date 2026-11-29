@@ -9,7 +9,6 @@ import com.hygeonix.AcreditaTech.modelo.Usuario;
 
 import java.util.List;
 
-/** Avance del trabajador: cuánto lleva y en qué estatus está. */
 public final class AvanceServicio {
 
     private AvanceServicio() { }
@@ -47,7 +46,6 @@ public final class AvanceServicio {
         return Resultado.ok(respuesta);
     }
 
-    /** La primera de la lista es la más reciente. */
     static Evaluacion buscarEvaluacion(List<Evaluacion> evaluaciones, int tipo) {
         for (Evaluacion e : evaluaciones) if (e.getTipoEvaluacion() == tipo) return e;
         return null;

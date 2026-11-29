@@ -12,7 +12,6 @@ import java.util.List;
 import com.hygeonix.AcreditaTech.database.AcreditaDbHelper;
 import com.hygeonix.AcreditaTech.database.ContratoBD;
 
-/** Todo el SQL de la tabla de guías (ctutorial). */
 public class GuiaDao {
 
     private static final String[] COLUMNAS = {
@@ -22,11 +21,6 @@ public class GuiaDao {
 
     private final AcreditaDbHelper baseDatos = AcreditaDbHelper.obtener();
 
-    /**
-     * Guías de un oficio, ordenadas por tipo y por id.
-     *
-     * @param tipo 1 = técnica, 2 = salud, null = las dos.
-     */
     public List<Guia> listarPorOficio(int idOficio, Integer tipo) {
         String filtro = TablaGuias.ID_OFICIO + " = ?";
         String[] valores = {String.valueOf(idOficio)};
@@ -46,7 +40,6 @@ public class GuiaDao {
         return guias;
     }
 
-    /** Convierte la fila actual del cursor en un objeto Guia. */
     private static Guia leer(Cursor fila) {
         return new Guia(
                 Cursores.entero(fila, TablaGuias.ID),
@@ -60,7 +53,6 @@ public class GuiaDao {
                 Cursores.texto(fila, TablaGuias.INFOGRAFIA));
     }
 
-    /** Los valores de una guía listos para insertarla (también los usa DatosIniciales). */
     public static ContentValues aValores(Guia guia) {
         ContentValues valores = new ContentValues();
         valores.put(TablaGuias.ID_OFICIO, guia.getIdOficio());

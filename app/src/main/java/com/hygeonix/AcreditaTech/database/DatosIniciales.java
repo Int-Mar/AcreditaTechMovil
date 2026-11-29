@@ -8,17 +8,6 @@ import com.hygeonix.AcreditaTech.util.Cifrado;
 import com.hygeonix.AcreditaTech.util.Reglas;
 import com.hygeonix.AcreditaTech.dao.GuiaDao;
 
-/**
- * Datos con los que nace la base de datos (solo corre una vez, desde
- * AcreditaDbHelper.onCreate). Catálogos y guías son los de la base original del
- * proyecto (base-de-datos/01_estructura.sql y 04_guias.sql).
- *
- * Cuentas de prueba (correo / contraseña):
- *   juan.perez@gmail.com    / Plomero#2026  → plomero, aprobó los dos tests, puede generar su Pre-Constancia
- *   maria.lopez@outlook.com / Electrica#26  → electricista, reprobó la técnica y le falta salud
- *   carlos.ruiz@hotmail.com / Carpinter#1   → carpintero, su Pre-Constancia ya venció
- *   admin@gmail.com         / Admin#2026    → administrador (la app no lo deja entrar)
- */
 final class DatosIniciales {
 
     private static final int ELECTRICIDAD = 1;

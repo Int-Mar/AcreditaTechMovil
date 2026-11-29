@@ -1,11 +1,5 @@
 package com.hygeonix.AcreditaTech.modelo;
 
-/**
- * Un usuario (tabla musuario). Se guarda en SQLite (dao/UsuarioDao).
- *
- * PerfilServicio.verPerfil regresa una copia SIN la contraseña, igual que el
- * SELECT del backend, que nunca la mandaba.
- */
 public class Usuario {
 
     private int idUsuario;
@@ -40,7 +34,6 @@ public class Usuario {
         this.fechaRegistro = fechaRegistro;
     }
 
-    /** Copia para mostrar en pantalla: todo menos la contraseña. */
     public Usuario copiaSinContrasena() {
         Usuario copia = new Usuario(idTipoUsuario, nombre, correo, null, telefono, curp,
                 idAlcaldia, idOficio, estatus, fechaRegistro);

@@ -1,6 +1,5 @@
 package com.hygeonix.AcreditaTech.modelo;
 
-/** Lo que hace falta para dibujar el PDF de la Pre-Constancia. */
 public class DatosConstancia {
 
     private Usuario trabajador;

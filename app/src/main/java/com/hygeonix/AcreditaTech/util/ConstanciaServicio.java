@@ -15,11 +15,6 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Pre-Constancia: ver si la tiene, generarla y renovarla. Se guarda en SQLite
- * con ConstanciaDao. El PDF lo dibuja util/ConstanciaPdf con los datos que
- * regresa {@link #descargarPdf}.
- */
 public final class ConstanciaServicio {
 
     private ConstanciaServicio() { }
@@ -109,7 +104,6 @@ public final class ConstanciaServicio {
         return Resultado.ok(null, R.string.srv_renovada);
     }
 
-    /** ¿Aprobó las dos evaluaciones (técnica "Aprobado" y salud "Apto")? */
     static boolean completoLasPruebas(List<Evaluacion> evaluaciones) {
         Evaluacion tecnica = AvanceServicio.buscarEvaluacion(evaluaciones, Reglas.TIPO_TECNICA);
         Evaluacion salud = AvanceServicio.buscarEvaluacion(evaluaciones, Reglas.TIPO_SALUD);
@@ -118,12 +112,10 @@ public final class ConstanciaServicio {
                 && Reglas.estaAprobada(salud.getEstadoAprobacion());
     }
 
-    /** Vigente si vence hoy o después. Las fechas "aaaa-mm-dd" se pueden comparar como texto. */
     static boolean estaVigente(String fechaVencimiento) {
         return fechaVencimiento != null && fechaVencimiento.compareTo(fecha(Calendar.getInstance())) >= 0;
     }
 
-    /** Folio: "ACR-" + 8 caracteres hexadecimales al azar. */
     private static String generarCodigo() {
         return "ACR-" + Cifrado.azarHex(4).toUpperCase(Locale.ROOT);
     }

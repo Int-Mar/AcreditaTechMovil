@@ -1,6 +1,5 @@
 package com.hygeonix.AcreditaTech.modelo;
 
-/** Datos para AuthServicio.iniciarSesion. */
 public class LoginRequest {
 
     private String correo;

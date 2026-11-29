@@ -1,6 +1,5 @@
 package com.hygeonix.AcreditaTech.modelo;
 
-/** Datos que llena la persona en la pantalla de registro (RegistroActivity). */
 public class RegistroRequest {
 
     private String nombre;

@@ -1,6 +1,5 @@
 package com.hygeonix.AcreditaTech.modelo;
 
-/** Lo que regresa AuthServicio.iniciarSesion: token de sesión y tipo de usuario. */
 public class LoginResponse {
 
     private String token;

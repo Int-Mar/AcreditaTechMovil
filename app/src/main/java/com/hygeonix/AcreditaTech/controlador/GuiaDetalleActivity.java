@@ -11,10 +11,6 @@ import com.hygeonix.AcreditaTech.R;
 import com.hygeonix.AcreditaTech.modelo.Guia;
 import com.hygeonix.AcreditaTech.util.Reglas;
 
-/**
- * Una guía completa. La recibe como objeto Guia (Parcelable) en el Intent que
- * manda DetalleGuiaActivity; no consulta la base de datos.
- */
 public class GuiaDetalleActivity extends AppCompatActivity {
 
     public static final String EXTRA_GUIA = "com.hygeonix.AcreditaTech.EXTRA_GUIA";

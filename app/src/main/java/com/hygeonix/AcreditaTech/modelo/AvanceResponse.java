@@ -5,12 +5,6 @@ import android.os.Parcelable;
 
 import androidx.annotation.NonNull;
 
-/**
- * Avance del trabajador (lo regresa AvanceServicio.verAvance).
- *
- * Es Parcelable para que MenuActivity lo mande completo a TestResultActivity
- * dentro del Intent, y esa pantalla no tenga que volver a pedirlo.
- */
 public class AvanceResponse implements Parcelable {
 
     private int porcentaje;
@@ -64,7 +58,6 @@ public class AvanceResponse implements Parcelable {
         }
     };
 
-    /** Resumen de una prueba (técnica o salud). */
     public static class Prueba {
 
         private Double calificacion;
@@ -93,7 +86,6 @@ public class AvanceResponse implements Parcelable {
         public int getIntentos() { return intentos; }
         public void setIntentos(int intentos) { this.intentos = intentos; }
 
-        /** Lee la prueba en el mismo orden en que {@link #escribir} la guardó. */
         Prueba(Parcel paquete) {
             boolean tieneCalificacion = paquete.readInt() == 1;
             double valor = paquete.readDouble();

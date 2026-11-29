@@ -14,13 +14,6 @@ import com.hygeonix.AcreditaTech.util.Resultado;
 import com.hygeonix.AcreditaTech.util.Pantalla;
 import com.hygeonix.AcreditaTech.util.SessionManager;
 
-/**
- * Resultados de los tests (solo lectura). Los tests se hacen en la web.
- *
- * Recibe el avance COMPLETO (objeto AvanceResponse, Parcelable) en el Intent que
- * manda MenuActivity. Solo si no llegó (por ejemplo, otra pantalla la abrió sin
- * él) lo pide a AvanceServicio.
- */
 public class TestResultActivity extends AppCompatActivity {
 
     public static final String EXTRA_AVANCE = "com.hygeonix.AcreditaTech.EXTRA_AVANCE";
@@ -78,7 +71,6 @@ public class TestResultActivity extends AppCompatActivity {
         }
     }
 
-    /** Solo se usa si el Intent no trajo el avance. */
     private void cargar() {
         Resultado<AvanceResponse> resultado =
                 AvanceServicio.verAvance(new SessionManager(this).getToken());
@@ -148,7 +140,6 @@ public class TestResultActivity extends AppCompatActivity {
         return p.getEstado() == null || "Pendiente".equals(p.getEstado());
     }
 
-    /** El estado lo manda el servicio; si no viene, "Pendiente" en el idioma del teléfono. */
     private String textoEstado(AvanceResponse.Prueba p) {
         return p.getEstado() != null ? p.getEstado() : getString(R.string.estado_pendiente);
     }

@@ -3,10 +3,6 @@ package com.hygeonix.AcreditaTech.modelo;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Resultado de un test de un usuario (tabla eevaluacion).
- * Los tests se presentan en la web; la app solo los lee.
- */
 public class Evaluacion {
 
     private int idEvaluacion;

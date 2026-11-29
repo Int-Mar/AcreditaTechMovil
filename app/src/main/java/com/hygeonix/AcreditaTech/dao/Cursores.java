@@ -2,7 +2,6 @@ package com.hygeonix.AcreditaTech.dao;
 
 import android.database.Cursor;
 
-/** Atajos para leer una columna del Cursor por su nombre (los usan los DAOs). */
 final class Cursores {
 
     private Cursores() { }

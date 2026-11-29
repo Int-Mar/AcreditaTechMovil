@@ -1,6 +1,5 @@
 package com.hygeonix.AcreditaTech.modelo;
 
-/** Una Pre-Constancia emitida (tabla mpre_constancia). */
 public class PreConstancia {
 
     private int idConstancia;

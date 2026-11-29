@@ -14,15 +14,10 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/** Guías de estudio del oficio del usuario (se leen de SQLite con GuiaDao). */
 public final class GuiaServicio {
 
     private GuiaServicio() { }
 
-    /**
-     * @param tipo     1 = técnica, 2 = salud, null = todas.
-     * @param refuerzo true = solo guías de los temas donde le fue mal en su último intento.
-     */
     public static Resultado<GuiasResponse> verGuias(String token, Integer tipo, boolean refuerzo) {
         Integer idUsuario = AuthServicio.requiereSesion(token);
         if (idUsuario == null) return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
@@ -41,7 +36,6 @@ public final class GuiaServicio {
         return Resultado.ok(new GuiasResponse(guias));
     }
 
-    /** Deja solo las guías cuyo tema salió débil en su último intento. */
     private static List<Guia> soloTemasDebiles(List<Guia> guias, int idUsuario) {
         Set<String> temasDebiles = new HashSet<>();
         for (Evaluacion e : new EvaluacionDao().listarDeUsuario(idUsuario)) {

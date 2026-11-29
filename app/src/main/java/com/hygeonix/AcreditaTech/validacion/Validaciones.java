@@ -2,14 +2,6 @@ package com.hygeonix.AcreditaTech.validacion;
 
 import java.util.regex.Pattern;
 
-/**
- * Reglas de validación de AcreditaTech, traducidas de seguridad/validaciones.js
- * del backend. TODOS los servicios usan esta clase: así cada regla se cambia en
- * un solo lugar.
- *
- * Cada método regresa true si el dato cumple la regla. Los mensajes de error para
- * la pantalla están en {@link Validador} (que usa estas mismas reglas).
- */
 public final class Validaciones {
 
     static final Pattern REGLA_NOMBRE = Pattern.compile("^[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]{5,25}$");
@@ -32,7 +24,6 @@ public final class Validaciones {
 
     private Validaciones() { }
 
-    /** En JS revisaba typeof v === 'string'; en Java basta con que no sea null. */
     public static boolean esTexto(String v) {
         return v != null;
     }
@@ -58,15 +49,10 @@ public final class Validaciones {
         return esTexto(v) && REGLA_CURP.matcher(v.trim().toUpperCase()).matches();
     }
 
-    /** Id numérico positivo (como un INTEGER de la base de datos). */
     public static boolean esIdValido(Integer v) {
         return v != null && v > 0;
     }
 
-    /**
-     * Imagen real: revisa los primeros bytes del archivo (su "firma"), no solo el
-     * tipo que dice traer, que cualquiera puede falsificar.
-     */
     public static boolean esImagenReal(byte[] bytes, String tipo) {
         if (bytes == null) return false;
         if ("image/jpeg".equals(tipo)) {

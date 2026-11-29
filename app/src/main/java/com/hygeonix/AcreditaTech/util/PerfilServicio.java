@@ -12,10 +12,6 @@ import com.hygeonix.AcreditaTech.validacion.Validaciones;
 import java.io.File;
 import java.io.IOException;
 
-/**
- * Perfil del usuario: verlo, editar nombre y teléfono, y cambiar la foto.
- * Los datos se leen y guardan en SQLite con UsuarioDao.
- */
 public final class PerfilServicio {
 
     private PerfilServicio() { }

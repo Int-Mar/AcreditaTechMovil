@@ -26,7 +26,6 @@ import java.util.Locale;
 
 public class LoginActivity extends AppCompatActivity {
 
-    /** Extra con el correo recién registrado, para dejarlo escrito. */
     public static final String EXTRA_CORREO = "correo";
 
     private EditText etEmail;
@@ -102,7 +101,6 @@ public class LoginActivity extends AppCompatActivity {
         finish();
     }
 
-    /** Guarda el nombre y el oficio del perfil para los encabezados. */
     private void guardarNombreYOficio() {
         Resultado<PerfilResponse> perfil = PerfilServicio.verPerfil(sesion.getToken());
         if (perfil.esExito() && perfil.datos != null && perfil.datos.getPerfil() != null) {
