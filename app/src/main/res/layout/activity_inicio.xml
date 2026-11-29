@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_splash_gradient">
 
-    <!-- Logo central -->
+    <!-- Inicio de la aplicación -->
 
     <!-- Texto inferior "AcreditaTech" -->
 
