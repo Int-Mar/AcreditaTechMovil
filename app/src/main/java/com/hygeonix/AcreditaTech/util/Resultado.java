@@ -19,28 +19,35 @@ public class Resultado<T> {
     public final int mensaje;
     public final T datos;
 
+    // Crea un resultado con su código, su mensaje y sus datos. Es privado para que solo se creen con los
+    // métodos de abajo.
     private Resultado(int codigo, @StringRes int mensaje, T datos) {
         this.codigo = codigo;
         this.mensaje = mensaje;
         this.datos = datos;
     }
 
+    // Crea un resultado de éxito con los datos que se le dan y sin mensaje.
     public static <T> Resultado<T> ok(T datos) {
         return new Resultado<>(OK, 0, datos);
     }
 
+    // Crea un resultado de éxito con los datos y un mensaje para mostrar.
     public static <T> Resultado<T> ok(T datos, @StringRes int mensaje) {
         return new Resultado<>(OK, mensaje, datos);
     }
 
+    // Crea un resultado que avisa que algo nuevo se guardó bien, con sus datos y un mensaje.
     public static <T> Resultado<T> creado(T datos, @StringRes int mensaje) {
         return new Resultado<>(CREADO, mensaje, datos);
     }
 
+    // Crea un resultado de error con su código y el mensaje que explica qué pasó.
     public static <T> Resultado<T> error(int codigo, @StringRes int mensaje) {
         return new Resultado<>(codigo, mensaje, null);
     }
 
+    // Dice si el resultado salió bien.
     public boolean esExito() {
         return codigo >= 200 && codigo < 300;
     }

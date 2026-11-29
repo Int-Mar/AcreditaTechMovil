@@ -29,6 +29,7 @@ public class UsuarioDao {
 
     private final AcreditaDbHelper baseDatos = AcreditaDbHelper.obtener();
 
+    // Guarda un usuario nuevo en la base de datos con todos sus datos y regresa su número nuevo.
     public long insertar(Usuario usuario) {
         ContentValues valores = new ContentValues();
         valores.put(TablaUsuarios.ID_TIPO_USUARIO, usuario.getIdTipoUsuario());
@@ -44,22 +45,27 @@ public class UsuarioDao {
         return baseDatos.getWritableDatabase().insert(TablaUsuarios.TABLA, null, valores);
     }
 
+    // Busca a un usuario por su número.
     public Usuario buscarPorId(int idUsuario) {
         return buscarUno(de(TablaUsuarios.TABLA, TablaUsuarios.ID) + " = ?", String.valueOf(idUsuario));
     }
 
+    // Busca a un usuario por su correo, sin importar mayúsculas o minúsculas.
     public Usuario buscarPorCorreo(String correo) {
         return buscarUno("LOWER(" + de(TablaUsuarios.TABLA, TablaUsuarios.CORREO) + ") = LOWER(?)", correo);
     }
 
+    // Busca a un usuario por su teléfono.
     public Usuario buscarPorTelefono(String telefono) {
         return buscarUno(de(TablaUsuarios.TABLA, TablaUsuarios.TELEFONO) + " = ?", telefono);
     }
 
+    // Busca a un usuario por su CURP, sin importar mayúsculas o minúsculas.
     public Usuario buscarPorCurp(String curp) {
         return buscarUno("UPPER(" + de(TablaUsuarios.TABLA, TablaUsuarios.CURP) + ") = UPPER(?)", curp);
     }
 
+    // Dice si el teléfono ya lo tiene otro usuario que no sea el mismo. Al final cierra la lectura.
     public boolean telefonoUsadoPorOtro(String telefono, int idUsuario) {
         String[] columnas = {TablaUsuarios.ID};
         String filtro = TablaUsuarios.TELEFONO + " = ? AND " + TablaUsuarios.ID + " <> ?";
@@ -73,6 +79,7 @@ public class UsuarioDao {
         }
     }
 
+    // Cambia el nombre y el teléfono del usuario y dice si se pudo.
     public boolean actualizarPerfil(int idUsuario, String nombre, String telefono) {
         ContentValues valores = new ContentValues();
         valores.put(TablaUsuarios.NOMBRE, nombre);
@@ -80,24 +87,29 @@ public class UsuarioDao {
         return actualizar(idUsuario, valores);
     }
 
+    // Guarda dónde quedó la foto del usuario y dice si se pudo.
     public boolean actualizarFoto(int idUsuario, String rutaFoto) {
         ContentValues valores = new ContentValues();
         valores.put(TablaUsuarios.RUTA_FOTO, rutaFoto);
         return actualizar(idUsuario, valores);
     }
 
+    // Cambia el estatus del usuario y dice si se pudo.
     public boolean actualizarEstatus(int idUsuario, String estatus) {
         ContentValues valores = new ContentValues();
         valores.put(TablaUsuarios.ESTATUS, estatus);
         return actualizar(idUsuario, valores);
     }
 
+    // Guarda los cambios que se le den en el usuario con ese número y dice si sí lo encontró.
     private boolean actualizar(int idUsuario, ContentValues valores) {
         int filas = baseDatos.getWritableDatabase().update(TablaUsuarios.TABLA, valores,
                 TablaUsuarios.ID + " = ?", new String[]{String.valueOf(idUsuario)});
         return filas > 0;
     }
 
+    // Busca a un solo usuario juntando sus datos con el nombre de su alcaldía y de su oficio. Si lo encuentra
+    // lo regresa; si no, regresa vacío. Al final cierra la lectura.
     private Usuario buscarUno(String filtro, String valor) {
         SQLiteDatabase bd = baseDatos.getReadableDatabase();
         Cursor fila = bd.query(TABLAS_USUARIO, COLUMNAS_USUARIO, filtro, new String[]{valor},
@@ -109,10 +121,14 @@ public class UsuarioDao {
         }
     }
 
+    // Pega el nombre de la tabla con el de la columna para que la base de datos sepa de qué tabla es cada
+    // columna.
     private static String de(String tabla, String columna) {
         return tabla + "." + columna;
     }
 
+    // Convierte la fila que se está leyendo en un usuario con todos sus datos, incluyendo el nombre de su
+    // alcaldía y de su oficio.
     private static Usuario leer(Cursor fila) {
         Usuario usuario = new Usuario();
         usuario.setIdUsuario(Cursores.entero(fila, TablaUsuarios.ID));

@@ -15,6 +15,10 @@ import com.hygeonix.AcreditaTech.util.TemaManager;
 
 public class NavActivity {
 
+    // Prepara el menú de abajo que comparten las pantallas. Muestra el nombre del usuario. El botón de
+    // opciones abre una ventanita para cambiar entre tema claro y oscuro o cerrar sesión. Los demás botones
+    // llevan al inicio, a las guías, a la Pre-Constancia y al perfil, sin volver a abrir la pantalla en la
+    // que ya está.
     public static void setupNav(Activity activity) {
 
         Pantalla.mostrarNombre(activity);

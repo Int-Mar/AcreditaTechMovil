@@ -4,8 +4,11 @@ import com.hygeonix.AcreditaTech.modelo.Guia;
 
 final class GuiasIniciales {
 
+    // Este constructor es privado para que nadie cree objetos de esta clase, porque solo se usan sus métodos
+    // directamente.
     private GuiasIniciales() { }
 
+    // Regresa todas las guías de estudio de inicio, de cada oficio y de cada tipo de evaluación.
     static Guia[] todas() {
         return new Guia[] {
             new Guia(0, 1, 1, "E-G1", "E-T1",

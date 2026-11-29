@@ -34,6 +34,9 @@ public class LoginActivity extends AppCompatActivity {
     private ValidacionEnVivo validaCorreo;
     private ValidacionEnVivo validaContrasena;
 
+    // Al abrir la pantalla de inicio de sesión, conecta los campos de correo y contraseña con sus revisiones
+    // en vivo y le dice al botón que inicie sesión. Si viene de registrarse, escribe su correo y pasa a la
+    // contraseña. El texto de abajo lleva a la pantalla de registro.
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -64,6 +67,10 @@ public class LoginActivity extends AppCompatActivity {
         });
     }
 
+    // Revisa que el correo y la contraseña estén bien escritos; si alguno no, pone el cursor ahí. Luego
+    // intenta iniciar sesión. Si falla, muestra el error. Si es administrador, no lo deja entrar porque la
+    // app es solo para trabajadores. Si todo está bien, guarda la sesión, su nombre y su oficio, y abre el
+    // menú.
     private void iniciarSesion() {
         String correo = etEmail.getText().toString().trim();
         String contrasena = etPassword.getText().toString();
@@ -101,6 +108,7 @@ public class LoginActivity extends AppCompatActivity {
         finish();
     }
 
+    // Busca el perfil del usuario y guarda su nombre y su oficio para mostrarlos en las demás pantallas.
     private void guardarNombreYOficio() {
         Resultado<PerfilResponse> perfil = PerfilServicio.verPerfil(sesion.getToken());
         if (perfil.esExito() && perfil.datos != null && perfil.datos.getPerfil() != null) {

@@ -42,6 +42,9 @@ public class ConstanciaActivity extends AppCompatActivity {
     private final ExecutorService hilo = Executors.newSingleThreadExecutor();
     private final Handler principal = new Handler(Looper.getMainLooper());
 
+    // Al abrir la pantalla de la Pre-Constancia, pone el diseño y el menú de abajo, escribe el nombre del
+    // usuario y busca los renglones de texto. Deja el botón de descargar apagado hasta saber si puede usarlo
+    // y luego revisa el estado de su constancia.
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -68,12 +71,15 @@ public class ConstanciaActivity extends AppCompatActivity {
         cargarEstado();
     }
 
+    // Al cerrar la pantalla, detiene el trabajo en segundo plano.
     @Override
     protected void onDestroy() {
         super.onDestroy();
         hilo.shutdown();
     }
 
+    // Pregunta si el usuario ya tiene constancia o si puede generarla. Si la sesión venció, lo manda a
+    // iniciar sesión; si hubo un error, lo muestra; si salió bien, enseña el estado.
     private void cargarEstado() {
         Resultado<ConstanciaResponse> resultado = ConstanciaServicio.verMiConstancia(sesion.getToken());
         if (Pantalla.sesionExpirada(this, resultado)) return;
@@ -84,6 +90,9 @@ public class ConstanciaActivity extends AppCompatActivity {
         mostrarEstado(resultado.datos);
     }
 
+    // Llena la pantalla según el caso. Si ya tiene constancia, muestra su código, estado y fechas, y solo
+    // deja descargar si sigue vigente. Si aprobó todo pero aún no la genera, le avisa que ya puede. Si le
+    // faltan pruebas, deja el botón apagado.
     private void mostrarEstado(ConstanciaResponse c) {
         if (c.isTieneConstancia()) {
             boolean vigente = "Vigente".equals(c.getEstado());
@@ -109,6 +118,8 @@ public class ConstanciaActivity extends AppCompatActivity {
         }
     }
 
+    // Pide los datos de la constancia. Si todo está bien, apaga el botón, pone que está descargando y en
+    // segundo plano crea el PDF y lo guarda en Descargas. Al terminar avisa si se guardó o si hubo un error.
     private void descargar() {
         Resultado<DatosConstancia> resultado = ConstanciaServicio.descargarPdf(sesion.getToken());
         if (Pantalla.sesionExpirada(this, resultado)) return;
@@ -131,6 +142,8 @@ public class ConstanciaActivity extends AppCompatActivity {
         });
     }
 
+    // Al terminar la descarga muestra un aviso, vuelve a revisar el estado y, si el archivo se guardó, lo
+    // abre.
     private void terminarDescarga(Uri archivo, String mensaje) {
         if (isFinishing() || isDestroyed()) return;
         Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show();
@@ -138,6 +151,9 @@ public class ConstanciaActivity extends AppCompatActivity {
         if (archivo != null) abrirPdf(archivo);
     }
 
+    // Guarda el PDF en la carpeta de Descargas. En teléfonos nuevos lo crea primero como pendiente, lo llena
+    // y luego lo marca como listo; si falla, lo borra. En teléfonos viejos lo guarda en la carpeta de
+    // descargas de la app. Regresa la dirección del archivo.
     private Uri guardarEnDescargas(DatosConstancia datos, String nombre) throws IOException {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             ContentResolver resolver = getContentResolver();
@@ -169,6 +185,7 @@ public class ConstanciaActivity extends AppCompatActivity {
         }
     }
 
+    // Intenta abrir el PDF con alguna app del teléfono que lea PDF. Si no hay ninguna, no hace nada.
     private void abrirPdf(Uri uri) {
         Intent ver = new Intent(Intent.ACTION_VIEW)
                 .setDataAndType(uri, "application/pdf")
@@ -179,12 +196,15 @@ public class ConstanciaActivity extends AppCompatActivity {
         }
     }
 
+    // Escribe los textos que se le den en los renglones de la constancia, uno por renglón, y deja vacíos los
+    // que sobren.
     private void mostrarLineas(String... textos) {
         for (int i = 0; i < lineas.length; i++) {
             lineas[i].setText(i < textos.length ? textos[i] : "");
         }
     }
 
+    // Cambia una fecha de año-mes-día a día/mes/año para que se lea mejor.
     private static String fecha(String iso) {
         if (iso == null || iso.length() < 10) return iso == null ? "" : iso;
         return iso.substring(8, 10) + "/" + iso.substring(5, 7) + "/" + iso.substring(0, 4);

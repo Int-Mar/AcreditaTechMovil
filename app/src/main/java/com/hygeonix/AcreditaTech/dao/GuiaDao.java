@@ -21,6 +21,8 @@ public class GuiaDao {
 
     private final AcreditaDbHelper baseDatos = AcreditaDbHelper.obtener();
 
+    // Trae las guías del oficio del usuario. Si se pide un tipo, solo trae las de ese tipo. Las ordena por
+    // tipo y por número, las guarda en una lista y al final cierra la lectura.
     public List<Guia> listarPorOficio(int idOficio, Integer tipo) {
         String filtro = TablaGuias.ID_OFICIO + " = ?";
         String[] valores = {String.valueOf(idOficio)};
@@ -43,6 +45,12 @@ public class GuiaDao {
         return guias;
     }
 
+    // Este método busca las guías del oficio del usuario cuyo título tenga el texto que escribió, sin
+    // importar si usó mayúsculas o minúsculas. Si el usuario solo quiere ver sus favoritas, deja fuera las
+    // que no lo son. Le pide a la base de datos solo las columnas que necesita, pone primero las favoritas y
+    // luego ordena por título de la A a la Z. Revisa los resultados uno por uno, convierte cada uno en una
+    // guía y la agrega a una lista. Al terminar cierra la lectura para no gastar memoria y regresa la lista,
+    // que queda vacía si no encontró nada.
     public List<Guia> buscarPorTitulo(int idOficio, String texto, boolean soloFavoritas) {
         String filtro = TablaGuias.ID_OFICIO + " = ? AND LOWER(" + TablaGuias.TITULO + ") LIKE LOWER(?) ESCAPE '\\'";
         String[] valores = {String.valueOf(idOficio), "%" + escaparLike(texto.trim()) + "%"};
@@ -65,14 +73,17 @@ public class GuiaDao {
         return guias;
     }
 
+    // Marca una guía como favorita y dice si se pudo.
     public boolean marcarFavorita(int idGuia) {
         return cambiarFavorita(idGuia, true);
     }
 
+    // Quita una guía de favoritas y dice si se pudo.
     public boolean quitarFavorita(int idGuia) {
         return cambiarFavorita(idGuia, false);
     }
 
+    // Guarda en la base de datos si la guía es favorita o no, y dice si sí encontró la guía para cambiarla.
     private boolean cambiarFavorita(int idGuia, boolean favorita) {
         ContentValues valores = new ContentValues();
         valores.put(TablaGuias.FAVORITA, favorita ? 1 : 0);
@@ -81,10 +92,13 @@ public class GuiaDao {
         return filas > 0;
     }
 
+    // Prepara el texto que escribió el usuario para que los signos de por ciento, guion bajo y diagonal
+    // invertida se busquen como signos normales y no cambien la búsqueda.
     private static String escaparLike(String texto) {
         return texto.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
     }
 
+    // Convierte la fila que se está leyendo en una guía con todos sus datos, incluyendo si es favorita.
     private static Guia leer(Cursor fila) {
         Guia guia = new Guia(
                 Cursores.entero(fila, TablaGuias.ID),
@@ -100,6 +114,7 @@ public class GuiaDao {
         return guia;
     }
 
+    // Junta los datos de una guía en un paquete listo para guardarla en la base de datos.
     public static ContentValues aValores(Guia guia) {
         ContentValues valores = new ContentValues();
         valores.put(TablaGuias.ID_OFICIO, guia.getIdOficio());

@@ -50,6 +50,9 @@ public class GuidesActivity extends AppCompatActivity {
     private final Handler esperaBusqueda = new Handler(Looper.getMainLooper());
     private final Runnable buscarAhora = this::buscar;
 
+    // Al abrir la pantalla de guías, prepara los dos botones que abren las guías técnicas y las de salud.
+    // También prepara el buscador para que busque un momento después de que el usuario deja de escribir, la
+    // equis para borrar lo escrito y el botón de la estrella para ver solo favoritas.
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -111,22 +114,29 @@ public class GuidesActivity extends AppCompatActivity {
         pintarFiltroFavoritas();
     }
 
+    // Cada vez que el usuario regresa a esta pantalla, vuelve a buscar si había texto escrito o el botón de
+    // favoritas prendido, para que se vea lo más nuevo.
     @Override
     protected void onResume() {
         super.onResume();
         if (soloFavoritas || !textoBuscado().isEmpty()) buscar();
     }
 
+    // Al cerrar la pantalla, cancela la búsqueda que estaba por hacerse.
     @Override
     protected void onDestroy() {
         esperaBusqueda.removeCallbacks(buscarAhora);
         super.onDestroy();
     }
 
+    // Regresa lo que el usuario escribió en el buscador, sin espacios al inicio ni al final.
     private String textoBuscado() {
         return etBuscar.getText().toString().trim();
     }
 
+    // Muestra u oculta la equis según haya texto. Si no hay texto ni el botón de favoritas prendido, regresa a las
+    // tarjetas normales. Si no, busca las guías y muestra los resultados, o un mensaje si no hay ninguno. Si
+    // mientras tanto el usuario cambió algo, ignora la respuesta vieja.
     private void buscar() {
         String texto = textoBuscado();
         btnLimpiar.setVisibility(texto.isEmpty() ? View.GONE : View.VISIBLE);
@@ -157,6 +167,8 @@ public class GuidesActivity extends AppCompatActivity {
         });
     }
 
+    // Pinta el botón de la estrella: azul con estrella amarilla cuando está prendido y del color de las
+    // tarjetas con estrella gris cuando está apagado.
     private void pintarFiltroFavoritas() {
         btnFavoritas.setCardBackgroundColor(soloFavoritas
                 ? ContextCompat.getColor(this, R.color.btn_general)
@@ -165,12 +177,14 @@ public class GuidesActivity extends AppCompatActivity {
         btnFavoritas.setContentDescription(getString(soloFavoritas ? R.string.filtro_favoritas_quitar : R.string.filtro_favoritas_ver));
     }
 
+    // Busca el color de las tarjetas del tema actual, claro u oscuro.
     private int obtenerColorTarjeta() {
         TypedValue valor = new TypedValue();
         getTheme().resolveAttribute(R.attr.appCardColor, valor, true);
         return valor.data;
     }
 
+    // Esconde los resultados de búsqueda y vuelve a mostrar las tarjetas de guías técnicas y de salud.
     private void mostrarTarjetas() {
         adaptador.submitList(null);
         listaBusqueda.setVisibility(View.GONE);
@@ -178,6 +192,8 @@ public class GuidesActivity extends AppCompatActivity {
         scrollTarjetas.setVisibility(View.VISIBLE);
     }
 
+    // Muestra un aviso de agregada o quitada de favoritas, cambia la guía y al terminar vuelve a buscar para
+    // que se vea la estrella nueva.
     private void cambiarFavorita(@NonNull Guia guia) {
         Toast.makeText(this, guia.isFavorita() ? R.string.guia_quitada_favoritas : R.string.guia_agregada_favoritas,
                 Toast.LENGTH_SHORT).show();
@@ -186,6 +202,7 @@ public class GuidesActivity extends AppCompatActivity {
         });
     }
 
+    // Abre la pantalla con el detalle completo de la guía que se tocó, mandándole la guía.
     private void abrirGuia(@NonNull Guia guia) {
         Intent intent = new Intent(this, GuiaDetalleActivity.class);
         intent.putExtra(GuiaDetalleActivity.EXTRA_GUIA, guia);

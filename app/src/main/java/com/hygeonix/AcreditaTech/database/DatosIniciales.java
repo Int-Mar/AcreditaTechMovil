@@ -17,8 +17,12 @@ final class DatosIniciales {
     private static final int AZCAPOTZALCO = 1;
     private static final int MIGUEL_HIDALGO = 2;
 
+    // Este constructor es privado para que nadie cree objetos de esta clase, porque solo se usan sus métodos
+    // directamente.
     private DatosIniciales() { }
 
+    // Llena la base de datos con todo lo de inicio: catálogos, guías y usuarios de prueba. Lo hace todo
+    // junto, y si algo falla no guarda nada.
     static void cargar(SQLiteDatabase bd) {
         bd.beginTransaction();
         try {
@@ -31,6 +35,7 @@ final class DatosIniciales {
         }
     }
 
+    // Guarda las alcaldías, los oficios, los tipos de usuario y los tipos de evaluación.
     private static void cargarCatalogos(SQLiteDatabase bd) {
         insertarCatalogo(bd, ContratoBD.TablaAlcaldias.TABLA, ContratoBD.TablaAlcaldias.ID, ContratoBD.TablaAlcaldias.NOMBRE,
                 AZCAPOTZALCO, "Azcapotzalco");
@@ -57,6 +62,7 @@ final class DatosIniciales {
                 Reglas.TIPO_SALUD, "Salud Ocupacional");
     }
 
+    // Guarda una opción de un catálogo con su número y su nombre.
     private static void insertarCatalogo(SQLiteDatabase bd, String tabla, String columnaId,
                                          String columnaNombre, int id, String nombre) {
         ContentValues valores = new ContentValues();
@@ -65,12 +71,15 @@ final class DatosIniciales {
         bd.insertOrThrow(tabla, null, valores);
     }
 
+    // Guarda todas las guías de estudio de inicio.
     private static void cargarGuias(SQLiteDatabase bd) {
         for (Guia guia : GuiasIniciales.todas()) {
             bd.insertOrThrow(ContratoBD.TablaGuias.TABLA, null, GuiaDao.aValores(guia));
         }
     }
 
+    // Guarda los usuarios de prueba, sus evaluaciones y una constancia ya vencida, para poder probar los
+    // distintos casos de la app.
     private static void cargarUsuariosDePrueba(SQLiteDatabase bd) {
         long juan = insertarUsuario(bd, Reglas.ROL_TRABAJADOR, "Juan Pérez García", "juan.perez@gmail.com",
                 "Plomero#2026", "5512345678", "PEGJ900515HDFRRN09", AZCAPOTZALCO, PLOMERIA,
@@ -105,6 +114,7 @@ final class DatosIniciales {
         bd.insertOrThrow(ContratoBD.TablaConstancias.TABLA, null, constancia);
     }
 
+    // Guarda un usuario con su contraseña protegida y regresa su número nuevo.
     private static long insertarUsuario(SQLiteDatabase bd, int rol, String nombre, String correo,
                                         String contrasena, String telefono, String curp,
                                         int idAlcaldia, int idOficio, String estatus, String fechaRegistro) {
@@ -122,6 +132,7 @@ final class DatosIniciales {
         return bd.insertOrThrow(ContratoBD.TablaUsuarios.TABLA, null, valores);
     }
 
+    // Guarda una evaluación de un usuario y regresa su número nuevo.
     private static long insertarEvaluacion(SQLiteDatabase bd, long idUsuario, int tipo, double calificacion,
                                            String estado, int intentos, String temasDebiles) {
         ContentValues valores = new ContentValues();

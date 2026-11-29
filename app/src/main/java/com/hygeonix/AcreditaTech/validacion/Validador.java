@@ -18,8 +18,12 @@ public final class Validador {
     private static final Pattern REGLA_DOMINIO =
             Pattern.compile("^[A-Za-z0-9\\-]+(\\.[A-Za-z0-9\\-]+)*\\.[A-Za-z]{2,}$");
 
+    // Este constructor es privado para que nadie cree objetos de esta clase, porque solo se usan sus métodos
+    // directamente.
     private Validador() { }
 
+    // Revisa el nombre que escribió el usuario. Si está vacío, es muy corto o muy largo, o tiene algo que no
+    // sean letras, regresa el mensaje de error que toca; si está bien, regresa vacío.
     @StringRes
     public static Integer nombre(String v) {
         String n = v == null ? "" : v.trim();
@@ -29,6 +33,8 @@ public final class Validador {
         return null;
     }
 
+    // Revisa el teléfono. Si está vacío, tiene algo que no sean números, no empieza con 55 o no tiene 10
+    // números, regresa el mensaje de error; si está bien, regresa vacío.
     @StringRes
     public static Integer telefono(String v) {
         String t = v == null ? "" : v.trim();
@@ -39,6 +45,9 @@ public final class Validador {
         return null;
     }
 
+    // Revisa el correo paso por paso: que no esté vacío, que no tenga espacios, que no sea muy largo, que
+    // tenga una sola arroba, que antes y después de la arroba esté bien escrito y que sea de Gmail, Outlook o
+    // Hotmail. Regresa el primer error que encuentre, o vacío si todo está bien.
     @StringRes
     public static Integer correo(String v) {
         String c = v == null ? "" : v.trim();
@@ -61,6 +70,7 @@ public final class Validador {
         return null;
     }
 
+    // Dice si lo que va después de la arroba es gmail.com, outlook.com o hotmail.com.
     private static boolean dominioPermitido(String dominio) {
         for (String permitido : DOMINIOS) {
             if (permitido.equalsIgnoreCase(dominio)) return true;
@@ -68,6 +78,8 @@ public final class Validador {
         return false;
     }
 
+    // Revisa que la contraseña no esté vacía y que tenga de 8 a 20 letras. Regresa el mensaje de error o
+    // vacío si está bien.
     @StringRes
     public static Integer contrasena(String v) {
         if (v == null || v.isEmpty()) return R.string.val_contrasena_vacia;
@@ -78,6 +90,8 @@ public final class Validador {
         return null;
     }
 
+    // Revisa una contraseña nueva: además del tamaño, que tenga minúscula, mayúscula, número y símbolo.
+    // Regresa el mensaje de error o vacío si está bien.
     @StringRes
     public static Integer contrasenaNueva(String v) {
         Integer error = contrasena(v);
@@ -86,6 +100,8 @@ public final class Validador {
         return null;
     }
 
+    // Revisa que la CURP no esté vacía, que tenga 18 caracteres y la forma correcta. Regresa el mensaje de
+    // error o vacío si está bien.
     @StringRes
     public static Integer curp(String v) {
         String c = v == null ? "" : v.trim();

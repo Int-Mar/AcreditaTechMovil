@@ -43,6 +43,9 @@ public class RegistroActivity extends AppCompatActivity {
     private ValidacionEnVivo validaCurp;
     private ValidacionEnVivo validaContrasena;
 
+    // Al abrir la pantalla de registro, busca todos los campos, conecta cada uno con su revisión en vivo y
+    // llena las listas de alcaldías y oficios. El botón registra al usuario y el texto de abajo regresa al
+    // inicio de sesión.
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -72,6 +75,7 @@ public class RegistroActivity extends AppCompatActivity {
         tvIrLogin.setOnClickListener(v -> irAlLogin(null));
     }
 
+    // Trae las alcaldías y los oficios de la base de datos y llena con ellos las dos listas para elegir.
     private void cargarCatalogos() {
         Resultado<AuthServicio.Catalogos> resultado = AuthServicio.obtenerCatalogos();
         List<Catalogo> alcaldias = new ArrayList<>();
@@ -84,6 +88,8 @@ public class RegistroActivity extends AppCompatActivity {
         llenarLista(spOficio, oficios, R.string.registro_elige_oficio);
     }
 
+    // Llena una lista para elegir, poniendo primero un texto que pide escoger una opción y después las
+    // opciones.
     private void llenarLista(Spinner lista, List<Catalogo> opciones, @StringRes int textoInicial) {
         List<Catalogo> conInicio = new ArrayList<>();
         conInicio.add(new Catalogo(0, getString(textoInicial)));
@@ -94,11 +100,16 @@ public class RegistroActivity extends AppCompatActivity {
         lista.setAdapter(adaptador);
     }
 
+    // Regresa el número de la opción que eligió el usuario en la lista; si no ha elegido nada, regresa cero.
     private int idElegido(Spinner lista) {
         Object elegido = lista.getSelectedItem();
         return elegido instanceof Catalogo ? ((Catalogo) elegido).getId() : 0;
     }
 
+    // Revisa todos los campos y pone el cursor en el primero que esté mal. Luego revisa que haya elegido
+    // alcaldía y oficio y que haya aceptado los términos. Si todo está bien, junta los datos y registra al
+    // usuario. Si sale bien, lo avisa y lo manda al inicio de sesión con su correo ya escrito; si no, muestra
+    // el error.
     private void registrar() {
         boolean nombreOk = validaNombre.validar();
         boolean telefonoOk = validaTelefono.validar();
@@ -138,10 +149,13 @@ public class RegistroActivity extends AppCompatActivity {
         irAlLogin(correo);
     }
 
+    // Muestra un aviso corto en la parte de abajo de la pantalla.
     private void avisar(@StringRes int mensaje) {
         Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show();
     }
 
+    // Abre la pantalla de inicio de sesión y cierra la de registro. Si se le da un correo, lo manda para que
+    // ya aparezca escrito.
     private void irAlLogin(String correo) {
         Intent intent = new Intent(this, LoginActivity.class);
         if (correo != null) intent.putExtra(LoginActivity.EXTRA_CORREO, correo);

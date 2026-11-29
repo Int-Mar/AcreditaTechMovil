@@ -17,8 +17,13 @@ import com.hygeonix.AcreditaTech.R;
 
 public final class BarrasSistema {
 
+    // Este constructor es privado para que nadie cree objetos de esta clase, porque solo se usan sus métodos
+    // directamente.
     private BarrasSistema() { }
 
+    // Hace que la pantalla use todo el espacio, incluso detrás de la barra de arriba y la de abajo del
+    // teléfono. Pinta ese fondo con el color del encabezado y agrega el espacio justo para que nada quede
+    // tapado por las barras ni por el teclado. Solo lo hace una vez por pantalla.
     public static void aplicar(Activity activity) {
         View contenido = activity.findViewById(android.R.id.content);
         if (contenido == null || contenido.getTag(R.id.barras_sistema_aplicadas) != null) {
@@ -56,6 +61,8 @@ public final class BarrasSistema {
         ViewCompat.requestApplyInsets(contenido);
     }
 
+    // Busca el color del encabezado del tema actual, claro u oscuro. Si no lo encuentra, usa el color de
+    // encabezado por defecto.
     private static int colorEncabezado(Activity activity) {
         TypedValue valor = new TypedValue();
         if (activity.getTheme().resolveAttribute(R.attr.appHeaderColor, valor, true)

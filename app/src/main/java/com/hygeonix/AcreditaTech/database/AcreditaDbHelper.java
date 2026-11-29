@@ -11,12 +11,14 @@ public final class AcreditaDbHelper extends SQLiteOpenHelper {
 
     private static AcreditaDbHelper instancia;
 
+    // Crea el ayudante de la base de datos una sola vez al abrir la app.
     public static synchronized void iniciar(Context contexto) {
         if (instancia == null) {
             instancia = new AcreditaDbHelper(contexto.getApplicationContext());
         }
     }
 
+    // Regresa el ayudante de la base de datos ya creado. Si todavía no se creó, avisa con un error.
     public static synchronized AcreditaDbHelper obtener() {
         if (instancia == null) {
             throw new IllegalStateException("Llama a AcreditaDbHelper.iniciar() en AcreditaTechApp");
@@ -24,16 +26,20 @@ public final class AcreditaDbHelper extends SQLiteOpenHelper {
         return instancia;
     }
 
+    // Crea el ayudante con el nombre y la versión de la base de datos. Es privado para que solo se cree desde
+    // iniciar.
     private AcreditaDbHelper(Context contexto) {
         super(contexto, NOMBRE_BD, null, VERSION_BD);
     }
 
+    // Al abrir la base de datos, activa la revisión de que los datos relacionados entre tablas sí existan.
     @Override
     public void onConfigure(SQLiteDatabase bd) {
         super.onConfigure(bd);
         bd.setForeignKeyConstraintsEnabled(true);
     }
 
+    // La primera vez que se instala la app, crea todas las tablas y las llena con los datos de inicio.
     @Override
     public void onCreate(SQLiteDatabase bd) {
         bd.execSQL(ContratoBD.TablaAlcaldias.CREAR);
@@ -48,6 +54,8 @@ public final class AcreditaDbHelper extends SQLiteOpenHelper {
         DatosIniciales.cargar(bd);
     }
 
+    // Cuando la app se actualiza a una versión nueva de la base de datos, hace los cambios necesarios sin
+    // borrar lo que ya estaba guardado.
     @Override
     public void onUpgrade(SQLiteDatabase bd, int versionVieja, int versionNueva) {
         // Versión 1: tablas iniciales, se crean en onCreate.
