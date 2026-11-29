@@ -229,4 +229,7 @@
     <string name="guia_quitar_favorita">Remove from favorites</string>
     <string name="guia_agregada_favoritas">Added to favorites</string>
     <string name="guia_quitada_favoritas">Removed from favorites</string>
+    <string name="filtro_favoritas_ver">Show only favorites</string>
+    <string name="filtro_favoritas_quitar">Show all guides</string>
+    <string name="favoritas_vacias">You have no favorite guides yet. Tap the star on a guide to add it.</string>
 </resources>

@@ -227,4 +227,7 @@
     <string name="guia_quitar_favorita">Quitar de favoritas</string>
     <string name="guia_agregada_favoritas">Agregada a favoritas</string>
     <string name="guia_quitada_favoritas">Quitada de favoritas</string>
+    <string name="filtro_favoritas_ver">Ver solo favoritas</string>
+    <string name="filtro_favoritas_quitar">Ver todas las guías</string>
+    <string name="favoritas_vacias">Aún no tienes guías favoritas. Toca la estrella de una guía para agregarla.</string>
 </resources>

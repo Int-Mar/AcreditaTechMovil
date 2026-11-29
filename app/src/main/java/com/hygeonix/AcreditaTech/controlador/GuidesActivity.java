@@ -6,15 +6,19 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -34,6 +38,9 @@ public class GuidesActivity extends AppCompatActivity {
 
     private EditText etBuscar;
     private ImageButton btnLimpiar;
+    private CardView btnFavoritas;
+    private ImageView iconoFavoritas;
+    private boolean soloFavoritas;
     private View scrollTarjetas;
     private RecyclerView listaBusqueda;
     private TextView txtSinResultados;
@@ -93,12 +100,21 @@ public class GuidesActivity extends AppCompatActivity {
             }
         });
         btnLimpiar.setOnClickListener(v -> etBuscar.setText(""));
+
+        btnFavoritas = findViewById(R.id.btnFiltroFavoritas);
+        iconoFavoritas = findViewById(R.id.imgFiltroFavoritas);
+        btnFavoritas.setOnClickListener(v -> {
+            soloFavoritas = !soloFavoritas;
+            pintarFiltroFavoritas();
+            buscar();
+        });
+        pintarFiltroFavoritas();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if (!textoBuscado().isEmpty()) buscar();
+        if (soloFavoritas || !textoBuscado().isEmpty()) buscar();
     }
 
     @Override
@@ -114,15 +130,17 @@ public class GuidesActivity extends AppCompatActivity {
     private void buscar() {
         String texto = textoBuscado();
         btnLimpiar.setVisibility(texto.isEmpty() ? View.GONE : View.VISIBLE);
-        if (texto.isEmpty()) {
+        if (texto.isEmpty() && !soloFavoritas) {
             mostrarTarjetas();
             return;
         }
-        repositorio.buscarGuias(texto, new GuiaRepository.Respuesta() {
+        boolean favoritas = soloFavoritas;
+        repositorio.buscarGuias(texto, favoritas, new GuiaRepository.Respuesta() {
             @Override
             public void alTerminar(@NonNull List<Guia> guias) {
-                if (isFinishing() || isDestroyed() || !texto.equals(textoBuscado())) return;
+                if (isFinishing() || isDestroyed() || !texto.equals(textoBuscado()) || favoritas != soloFavoritas) return;
                 adaptador.submitList(guias);
+                txtSinResultados.setText(favoritas && texto.isEmpty() ? R.string.favoritas_vacias : R.string.buscar_sin_resultados);
                 scrollTarjetas.setVisibility(View.GONE);
                 listaBusqueda.setVisibility(guias.isEmpty() ? View.GONE : View.VISIBLE);
                 txtSinResultados.setVisibility(guias.isEmpty() ? View.VISIBLE : View.GONE);
@@ -137,6 +155,20 @@ public class GuidesActivity extends AppCompatActivity {
                         Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    private void pintarFiltroFavoritas() {
+        btnFavoritas.setCardBackgroundColor(soloFavoritas
+                ? ContextCompat.getColor(this, R.color.btn_general)
+                : obtenerColorTarjeta());
+        iconoFavoritas.setImageResource(soloFavoritas ? R.drawable.ic_estrella_llena : R.drawable.ic_estrella_gris);
+        btnFavoritas.setContentDescription(getString(soloFavoritas ? R.string.filtro_favoritas_quitar : R.string.filtro_favoritas_ver));
+    }
+
+    private int obtenerColorTarjeta() {
+        TypedValue valor = new TypedValue();
+        getTheme().resolveAttribute(R.attr.appCardColor, valor, true);
+        return valor.data;
     }
 
     private void mostrarTarjetas() {

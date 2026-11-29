@@ -36,7 +36,7 @@ public final class GuiaServicio {
         return Resultado.ok(new GuiasResponse(guias));
     }
 
-    public static Resultado<GuiasResponse> buscarGuias(String token, String texto) {
+    public static Resultado<GuiasResponse> buscarGuias(String token, String texto, boolean soloFavoritas) {
         Integer idUsuario = AuthServicio.requiereSesion(token);
         if (idUsuario == null) return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
 
@@ -47,7 +47,7 @@ public final class GuiaServicio {
 
         String busqueda = texto == null ? "" : texto.trim();
         if (busqueda.length() > 50) busqueda = busqueda.substring(0, 50);
-        return Resultado.ok(new GuiasResponse(new GuiaDao().buscarPorTitulo(usuario.getIdOficio(), busqueda)));
+        return Resultado.ok(new GuiasResponse(new GuiaDao().buscarPorTitulo(usuario.getIdOficio(), busqueda, soloFavoritas)));
     }
 
     public static Resultado<Void> cambiarFavorita(String token, int idGuia, boolean favorita) {

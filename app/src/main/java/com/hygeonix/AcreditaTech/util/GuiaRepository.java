@@ -44,10 +44,10 @@ public class GuiaRepository {
         });
     }
 
-    public void buscarGuias(String texto, Respuesta respuesta) {
+    public void buscarGuias(String texto, boolean soloFavoritas, Respuesta respuesta) {
         String token = sesion.getToken();
         HILO_FONDO.execute(() -> {
-            Resultado<GuiasResponse> resultado = GuiaServicio.buscarGuias(token, texto);
+            Resultado<GuiasResponse> resultado = GuiaServicio.buscarGuias(token, texto, soloFavoritas);
             hiloPrincipal.post(() -> {
                 if (resultado.esExito() && resultado.datos != null) {
                     respuesta.alTerminar(resultado.datos.getGuias());

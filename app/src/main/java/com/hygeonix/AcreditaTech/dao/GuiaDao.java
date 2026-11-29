@@ -43,9 +43,13 @@ public class GuiaDao {
         return guias;
     }
 
-    public List<Guia> buscarPorTitulo(int idOficio, String texto) {
+    public List<Guia> buscarPorTitulo(int idOficio, String texto, boolean soloFavoritas) {
         String filtro = TablaGuias.ID_OFICIO + " = ? AND LOWER(" + TablaGuias.TITULO + ") LIKE LOWER(?) ESCAPE '\\'";
         String[] valores = {String.valueOf(idOficio), "%" + escaparLike(texto.trim()) + "%"};
+        if (soloFavoritas) {
+            filtro += " AND " + TablaGuias.FAVORITA + " = ?";
+            valores = new String[]{valores[0], valores[1], "1"};
+        }
         String orden = TablaGuias.FAVORITA + " DESC, " + TablaGuias.TITULO + " ASC";
 
         List<Guia> guias = new ArrayList<>();
