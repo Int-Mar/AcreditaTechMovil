@@ -36,7 +36,7 @@ public class DetalleGuiaActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_detalleguia);
+        setContentView(R.layout.activity_ver_guias);
 
         NavActivity.setupNav(this);
 
