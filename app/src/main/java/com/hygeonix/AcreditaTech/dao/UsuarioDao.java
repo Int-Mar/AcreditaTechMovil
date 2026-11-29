@@ -13,16 +13,18 @@ import com.hygeonix.AcreditaTech.database.ContratoBD;
 
 public class UsuarioDao {
 
-    private static final String TABLAS_USUARIO = TablaUsuarios.TABLA + " u"
-            + " JOIN " + TablaAlcaldias.TABLA + " a ON a." + TablaAlcaldias.ID + " = u." + TablaUsuarios.ID_ALCALDIA
-            + " JOIN " + TablaOficios.TABLA + " o ON o." + TablaOficios.ID + " = u." + TablaUsuarios.ID_OFICIO;
+    private static final String TABLAS_USUARIO = TablaUsuarios.TABLA
+            + " JOIN " + TablaAlcaldias.TABLA + " ON " + de(TablaAlcaldias.TABLA, TablaAlcaldias.ID) + " = " + de(TablaUsuarios.TABLA, TablaUsuarios.ID_ALCALDIA)
+            + " JOIN " + TablaOficios.TABLA + " ON " + de(TablaOficios.TABLA, TablaOficios.ID) + " = " + de(TablaUsuarios.TABLA, TablaUsuarios.ID_OFICIO);
 
     private static final String[] COLUMNAS_USUARIO = {
-            "u." + TablaUsuarios.ID, "u." + TablaUsuarios.ID_TIPO_USUARIO, "u." + TablaUsuarios.NOMBRE,
-            "u." + TablaUsuarios.CORREO, "u." + TablaUsuarios.CONTRASENA, "u." + TablaUsuarios.TELEFONO,
-            "u." + TablaUsuarios.CURP, "u." + TablaUsuarios.RUTA_FOTO, "u." + TablaUsuarios.ESTATUS,
-            "u." + TablaUsuarios.FECHA_REGISTRO, "u." + TablaUsuarios.ID_ALCALDIA, "a." + TablaAlcaldias.NOMBRE,
-            "u." + TablaUsuarios.ID_OFICIO, "o." + TablaOficios.NOMBRE
+            de(TablaUsuarios.TABLA, TablaUsuarios.ID), de(TablaUsuarios.TABLA, TablaUsuarios.ID_TIPO_USUARIO),
+            de(TablaUsuarios.TABLA, TablaUsuarios.NOMBRE), de(TablaUsuarios.TABLA, TablaUsuarios.CORREO),
+            de(TablaUsuarios.TABLA, TablaUsuarios.CONTRASENA), de(TablaUsuarios.TABLA, TablaUsuarios.TELEFONO),
+            de(TablaUsuarios.TABLA, TablaUsuarios.CURP), de(TablaUsuarios.TABLA, TablaUsuarios.RUTA_FOTO),
+            de(TablaUsuarios.TABLA, TablaUsuarios.ESTATUS), de(TablaUsuarios.TABLA, TablaUsuarios.FECHA_REGISTRO),
+            de(TablaUsuarios.TABLA, TablaUsuarios.ID_ALCALDIA), de(TablaAlcaldias.TABLA, TablaAlcaldias.NOMBRE),
+            de(TablaUsuarios.TABLA, TablaUsuarios.ID_OFICIO), de(TablaOficios.TABLA, TablaOficios.NOMBRE)
     };
 
     private final AcreditaDbHelper baseDatos = AcreditaDbHelper.obtener();
@@ -43,19 +45,19 @@ public class UsuarioDao {
     }
 
     public Usuario buscarPorId(int idUsuario) {
-        return buscarUno("u." + TablaUsuarios.ID + " = ?", String.valueOf(idUsuario));
+        return buscarUno(de(TablaUsuarios.TABLA, TablaUsuarios.ID) + " = ?", String.valueOf(idUsuario));
     }
 
     public Usuario buscarPorCorreo(String correo) {
-        return buscarUno("LOWER(u." + TablaUsuarios.CORREO + ") = LOWER(?)", correo);
+        return buscarUno("LOWER(" + de(TablaUsuarios.TABLA, TablaUsuarios.CORREO) + ") = LOWER(?)", correo);
     }
 
     public Usuario buscarPorTelefono(String telefono) {
-        return buscarUno("u." + TablaUsuarios.TELEFONO + " = ?", telefono);
+        return buscarUno(de(TablaUsuarios.TABLA, TablaUsuarios.TELEFONO) + " = ?", telefono);
     }
 
     public Usuario buscarPorCurp(String curp) {
-        return buscarUno("UPPER(u." + TablaUsuarios.CURP + ") = UPPER(?)", curp);
+        return buscarUno("UPPER(" + de(TablaUsuarios.TABLA, TablaUsuarios.CURP) + ") = UPPER(?)", curp);
     }
 
     public boolean telefonoUsadoPorOtro(String telefono, int idUsuario) {
@@ -105,6 +107,10 @@ public class UsuarioDao {
         } finally {
             fila.close();
         }
+    }
+
+    private static String de(String tabla, String columna) {
+        return tabla + "." + columna;
     }
 
     private static Usuario leer(Cursor fila) {

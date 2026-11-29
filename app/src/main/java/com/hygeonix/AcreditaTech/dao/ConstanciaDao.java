@@ -42,8 +42,8 @@ public class ConstanciaDao {
         return baseDatos.getWritableDatabase().insert(TablaConstancias.TABLA, null, valores);
     }
 
-    public void borrarDeUsuario(int idUsuario) {
-        baseDatos.getWritableDatabase().delete(TablaConstancias.TABLA,
+    public int borrarDeUsuario(int idUsuario) {
+        return baseDatos.getWritableDatabase().delete(TablaConstancias.TABLA,
                 TablaConstancias.ID_USUARIO + " = ?", new String[]{String.valueOf(idUsuario)});
     }
 
