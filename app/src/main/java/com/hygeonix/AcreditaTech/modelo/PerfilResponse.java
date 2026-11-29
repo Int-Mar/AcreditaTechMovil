@@ -1,6 +1,15 @@
 package com.hygeonix.AcreditaTech.modelo;
 
-/** Respuesta de GET /api/perfil: { "perfil": { ... } }. */
 public class PerfilResponse {
-    public Usuario perfil;
+
+    private Usuario perfil;
+
+    public PerfilResponse() { }
+
+    public PerfilResponse(Usuario perfil) {
+        this.perfil = perfil;
+    }
+
+    public Usuario getPerfil() { return perfil; }
+    public void setPerfil(Usuario perfil) { this.perfil = perfil; }
 }

@@ -206,7 +206,7 @@
                     android:fontFamily="sans-serif-medium"
                     android:gravity="center"
                     android:padding="8dp"
-                    tools:text="@string/error_sin_conexion"
+                    tools:text="@string/error_interno"
                     android:textColor="#6D0A0A"
                     android:textSize="11sp"
                     android:visibility="gone"
@@ -256,15 +256,20 @@
 
             <!-- FOTO DE PERFIL: círculo a caballo entre el fondo y el panel azul
                  (mitad arriba, mitad sobre el panel). Va después del panel para quedar encima.
-                 La foto se descarga desde PerfilActivity. -->
+                 Es un botón: está deshabilitado hasta pulsar "Hacer cambios"; al tocarlo,
+                 PerfilActivity abre el diálogo "Tomar foto" / "Galería". -->
             <ImageView
                 android:id="@+id/imgAvatar"
                 android:layout_width="120dp"
                 android:layout_height="120dp"
                 android:background="@drawable/bg_circle_avatar"
                 android:backgroundTint="#E0E0E0"
+                android:clickable="false"
                 android:contentDescription="@string/perfil_foto_desc"
                 android:elevation="6dp"
+                android:enabled="false"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
                 android:padding="22dp"
                 android:scaleType="centerCrop"
                 android:src="@drawable/perfil"
@@ -272,6 +277,22 @@
                 app:layout_constraintBottom_toTopOf="@id/panelDatosPerfil"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
+
+            <ImageView
+                android:id="@+id/imgCambiarFoto"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_circle_avatar"
+                android:backgroundTint="#F7931E"
+                android:contentDescription="@string/perfil_cambiar_foto_desc"
+                android:elevation="7dp"
+                android:padding="7dp"
+                android:src="@android:drawable/ic_menu_camera"
+                android:visibility="gone"
+                app:tint="@android:color/white"
+                tools:visibility="visible"
+                app:layout_constraintBottom_toBottomOf="@id/imgAvatar"
+                app:layout_constraintEnd_toEndOf="@id/imgAvatar" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>

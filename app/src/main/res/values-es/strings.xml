@@ -48,9 +48,8 @@
         Azcapotzalco y Miguel Hidalgo.</string>
     <string name="terms_aceptar">Aceptar y continuar</string>
 
-    <!-- Conexión con el servidor -->
-    <string name="cargando">Conectando con el servidor…</string>
-    <string name="error_sin_conexion">No se pudo conectar. Espera un momento e intenta de nuevo.</string>
+    <string name="cargando">Cargando…</string>
+    <string name="error_interno">Algo salió mal. Intenta de nuevo.</string>
     <string name="error_login">Correo electrónico o contraseña incorrectos. Verifica tus datos.</string>
     <string name="error_campos_vacios">Escribe tu correo y tu contraseña.</string>
     <string name="error_solo_trabajador">El panel de administración solo está disponible en la página web.</string>
@@ -64,11 +63,12 @@
     <string name="guias_de_tu_oficio">Guías de tu oficio</string>
     <string name="guias_tecnicas_titulo">Guías técnicas de tu oficio</string>
     <string name="guias_salud_titulo">Guías de salud ocupacional</string>
-    <string name="guias_sin_conexion">Necesitas conexión a internet para ver tus guías.</string>
     <string name="guias_vacias">Todavía no hay guías para tu oficio.</string>
     <string name="guia_numero">Guía %1$d de %2$d</string>
     <string name="guia_generica">Guía %1$d</string>
     <string name="guia_infografia">Infografía sugerida: %1$s</string>
+    <string name="guia_ver_completa">Toca para leer la guía completa ›</string>
+    <string name="guia_detalle_codigo">Guía %1$s · Tema %2$s</string>
     <string name="titulo_guia">Instalaciones eléctricas residenciales</string>
 
     <!-- Pre-Constancia -->
@@ -86,9 +86,8 @@
     <string name="constancia_aprobaste">Aprobaste tus dos evaluaciones.</string>
     <string name="constancia_puedes_generar">Ya puedes generar y descargar tu Pre-Constancia.</string>
     <string name="constancia_bloqueada">Completa tus evaluaciones en la web para desbloquear esto</string>
-    <string name="constancia_descargando">Descargando…</string>
+    <string name="constancia_descargando">Generando…</string>
     <string name="constancia_guardada">Pre-Constancia guardada en Descargas</string>
-    <string name="constancia_sin_conexion">Necesitas conexión para descargar tu Pre-Constancia.</string>
 
     <!-- Resultados de los tests -->
     <string name="result_titulo_tecnico">Calificación de Test Técnico</string>
@@ -144,8 +143,81 @@
     <string name="val_correo_usuario" formatted="false">Antes del @ solo se permiten letras, números y . _ % + -</string>
     <string name="val_correo_sin_dominio">Falta el dominio después del @ (ejemplo: gmail.com)</string>
     <string name="val_correo_dominio">El dominio del correo no es válido</string>
-    <string name="val_correo_gmail">Usa tu cuenta de Gmail (@gmail.com)</string>
+    <string name="val_correo_gmail">Usa un correo @gmail.com, @outlook.com o @hotmail.com</string>
     <string name="val_contrasena_vacia">Escribe tu contraseña</string>
     <string name="val_contrasena_corta">La contraseña debe tener al menos 8 caracteres</string>
     <string name="val_contrasena_larga">La contraseña no puede pasar de 20 caracteres</string>
+
+    <string name="perfil_cambiar_foto_desc">Cambiar foto de perfil</string>
+    <string name="foto_tomar">Tomar foto</string>
+    <string name="foto_galeria">Galería</string>
+    <string name="foto_permiso_negado">Se necesita el permiso de cámara para tomar la foto.</string>
+    <string name="foto_sin_camara">No hay una app de cámara en este teléfono.</string>
+    <string name="foto_sin_galeria">No hay una app de galería en este teléfono.</string>
+    <string name="foto_error_leer">No se pudo leer la imagen. Prueba con otra.</string>
+    <string name="foto_error_guardar">No se pudo guardar la foto en el teléfono. Intenta de nuevo.</string>
+
+    <string name="constancia_error_guardar">No se pudo guardar la Pre-Constancia. Intenta de nuevo.</string>
+    <string name="pdf_titulo">Pre-Constancia de Preparación en Oficio</string>
+    <string name="pdf_subtitulo">Acreditación para trabajadores de oficio</string>
+    <string name="pdf_otorga">Se otorga a</string>
+    <string name="pdf_oficio">Oficio</string>
+    <string name="pdf_alcaldia">Alcaldía</string>
+    <string name="pdf_folio">Folio</string>
+    <string name="pdf_vigente">Vigencia</string>
+    <string name="pdf_firma">Firma digital</string>
+    <string name="pdf_vigencia">Vigente por %1$d meses a partir de la fecha de emisión.</string>
+
+    <string name="srv_faltan_datos">Faltan datos obligatorios</string>
+    <string name="srv_login_incorrecto">Correo o contraseña incorrectos</string>
+    <string name="srv_demasiados_intentos">Demasiados intentos. Intenta de nuevo en unos minutos</string>
+    <string name="srv_sesion_iniciada">Sesión iniciada</string>
+    <string name="srv_inicia_sesion">Inicia sesión para continuar</string>
+    <string name="srv_usuario_no_encontrado">Usuario no encontrado</string>
+    <string name="srv_nombre_invalido">Nombre inválido: solo letras, entre 5 y 25 caracteres</string>
+    <string name="srv_telefono_invalido">Teléfono inválido: 10 dígitos comenzando con 55</string>
+    <string name="srv_correo_invalido">Correo inválido: debe ser @gmail.com, @outlook.com o @hotmail.com de máximo 50 caracteres</string>
+    <string name="srv_contrasena_invalida">Contraseña inválida: 8 a 20 caracteres con mayúscula, minúscula, número y símbolo</string>
+    <string name="srv_curp_invalida">CURP inválida: revisa que tenga el formato correcto (18 caracteres)</string>
+    <string name="srv_acepta_terminos">Debes aceptar los términos</string>
+    <string name="srv_alcaldia_oficio">Alcaldía u oficio no válido</string>
+    <string name="srv_correo_repetido">El correo ya está registrado</string>
+    <string name="srv_telefono_repetido">El teléfono ya está registrado</string>
+    <string name="srv_curp_repetida">La CURP ya está registrada</string>
+    <string name="srv_registro_exitoso">¡Registro exitoso!</string>
+    <string name="srv_perfil_actualizado">Perfil actualizado correctamente</string>
+    <string name="srv_sin_imagen">No se recibió ninguna imagen</string>
+    <string name="srv_solo_jpg_png">Solo se permiten imágenes JPG o PNG</string>
+    <string name="srv_imagen_invalida">El archivo no es una imagen válida</string>
+    <string name="srv_imagen_pesada">La imagen no debe pesar más de 2 MB</string>
+    <string name="srv_foto_actualizada">Foto actualizada correctamente</string>
+    <string name="srv_tipo_guia">El tipo debe ser 1 (técnica) o 2 (salud)</string>
+    <string name="srv_debes_aprobar">Debes aprobar las dos evaluaciones para obtener tu Pre-Constancia</string>
+    <string name="srv_constancia_vencida">Tu Pre-Constancia está vencida</string>
+    <string name="srv_sin_constancia_renovar">No tienes una Pre-Constancia para renovar</string>
+    <string name="srv_constancia_vigente">Tu Pre-Constancia sigue vigente</string>
+    <string name="srv_renovada">Tus evaluaciones se reiniciaron. Vuelve a presentarlas para renovar tu Pre-Constancia</string>
+    <string name="val_contrasena_regla">La contraseña necesita una mayúscula, una minúscula, un número y un símbolo</string>
+    <string name="val_curp_vacia">Escribe tu CURP</string>
+    <string name="val_curp_longitud">La CURP debe tener 18 caracteres</string>
+    <string name="val_curp_formato">El formato de la CURP no es válido</string>
+    <string name="registro_titulo">Registrarse</string>
+    <string name="registro_nombre">Nombre completo</string>
+    <string name="registro_nombre_hint">ejemplo: Juan Pérez</string>
+    <string name="registro_telefono">Teléfono de contacto</string>
+    <string name="registro_telefono_hint">10 dígitos, empieza con 55</string>
+    <string name="registro_curp">CURP</string>
+    <string name="registro_curp_hint">18 caracteres</string>
+    <string name="registro_contrasena_hint">8 a 20, con A-z, 0-9 y un símbolo</string>
+    <string name="registro_alcaldia">Alcaldía de trabajo</string>
+    <string name="registro_elige_alcaldia">Selecciona tu alcaldía</string>
+    <string name="registro_oficio">Oficio</string>
+    <string name="registro_elige_oficio">Selecciona tu oficio</string>
+    <string name="registro_terminos">Acepto los Términos y Condiciones</string>
+    <string name="registro_boton">Registrarme</string>
+    <string name="registro_falta_alcaldia">Selecciona tu alcaldía de trabajo</string>
+    <string name="registro_falta_oficio">Selecciona tu oficio</string>
+    <string name="registro_falta_terminos">Debes aceptar los Términos y Condiciones</string>
+    <string name="login_ir_registro">¿No tienes cuenta? Regístrate</string>
+    <string name="registro_ir_login">¿Ya tienes cuenta? Inicia sesión</string>
 </resources>

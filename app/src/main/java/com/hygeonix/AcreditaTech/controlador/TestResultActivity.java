@@ -4,25 +4,26 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.IntentCompat;
 
 import com.hygeonix.AcreditaTech.R;
 import com.hygeonix.AcreditaTech.modelo.AvanceResponse;
-import com.hygeonix.AcreditaTech.network.ApiClient;
-import com.hygeonix.AcreditaTech.util.Red;
+import com.hygeonix.AcreditaTech.util.AvanceServicio;
+import com.hygeonix.AcreditaTech.util.Resultado;
+import com.hygeonix.AcreditaTech.util.Pantalla;
+import com.hygeonix.AcreditaTech.util.SessionManager;
 
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
-
-/**
- * Resultados de los tests (solo lectura). Los tests se hacen en la web;
- * aquí solo se muestra lo que responde GET /api/avance.
- */
 public class TestResultActivity extends AppCompatActivity {
 
-    private String tipoTest;
+    public static final String EXTRA_AVANCE = "com.hygeonix.AcreditaTech.EXTRA_AVANCE";
+    public static final String EXTRA_TIPO_TEST = "com.hygeonix.AcreditaTech.EXTRA_TIPO_TEST";
+
+    public static final int TIPO_GENERAL = 0;
+    public static final int TIPO_TECNICO = 1;
+    public static final int TIPO_OCUPACIONAL = 2;
+
+    private int tipoTest;
     private TextView txtTitulo;
     private TextView txtPorcentaje;
     private TextView txtDetalle;
@@ -37,8 +38,7 @@ public class TestResultActivity extends AppCompatActivity {
 
         NavActivity.setupNav(this);
 
-        tipoTest = getIntent().getStringExtra("TIPO_TEST");
-        if (tipoTest == null) tipoTest = "FINAL";
+        tipoTest = getIntent().getIntExtra(EXTRA_TIPO_TEST, TIPO_GENERAL);
 
         txtTitulo = findViewById(R.id.txtTestTitle);
         txtPorcentaje = findViewById(R.id.txtPercentage);
@@ -48,10 +48,10 @@ public class TestResultActivity extends AppCompatActivity {
         cajaPuntaje = findViewById(R.id.layoutScoreBox);
 
         switch (tipoTest) {
-            case "TECNICO":
+            case TIPO_TECNICO:
                 txtTitulo.setText(R.string.result_titulo_tecnico);
                 break;
-            case "OCUPACIONAL":
+            case TIPO_OCUPACIONAL:
                 txtTitulo.setText(R.string.result_titulo_ocupacional);
                 break;
             default:
@@ -63,64 +63,57 @@ public class TestResultActivity extends AppCompatActivity {
         txtFeedbackTitulo.setText("");
         txtFeedbackMensaje.setText("");
 
-        cargar();
+        AvanceResponse avance = IntentCompat.getParcelableExtra(getIntent(), EXTRA_AVANCE, AvanceResponse.class);
+        if (avance != null) {
+            mostrar(avance);
+        } else {
+            cargar();
+        }
     }
 
     private void cargar() {
-        ApiClient.api(this).avance().enqueue(new Callback<AvanceResponse>() {
-            @Override
-            public void onResponse(@NonNull Call<AvanceResponse> call,
-                                   @NonNull Response<AvanceResponse> respuesta) {
-                if (Red.sesionExpirada(TestResultActivity.this, respuesta)) return;
-                AvanceResponse avance = respuesta.body();
-                if (!respuesta.isSuccessful() || avance == null) {
-                    txtDetalle.setText(Red.mensajeDeError(respuesta,
-                            getString(R.string.error_sin_conexion)));
-                    return;
-                }
-                mostrar(avance);
-            }
-
-            @Override
-            public void onFailure(@NonNull Call<AvanceResponse> call, @NonNull Throwable t) {
-                txtDetalle.setText(R.string.error_sin_conexion);
-            }
-        });
+        Resultado<AvanceResponse> resultado =
+                AvanceServicio.verAvance(new SessionManager(this).getToken());
+        if (Pantalla.sesionExpirada(this, resultado)) return;
+        if (!resultado.esExito() || resultado.datos == null) {
+            txtDetalle.setText(Pantalla.mensaje(this, resultado, R.string.error_interno));
+            return;
+        }
+        mostrar(resultado.datos);
     }
 
     private void mostrar(AvanceResponse avance) {
-        AvanceResponse.Prueba tecnica = avance.tecnica != null ? avance.tecnica : new AvanceResponse.Prueba();
-        AvanceResponse.Prueba salud = avance.salud != null ? avance.salud : new AvanceResponse.Prueba();
+        AvanceResponse.Prueba tecnica = avance.getTecnica();
+        AvanceResponse.Prueba salud = avance.getSalud();
 
         switch (tipoTest) {
-            case "TECNICO": {
-                double puntos = tecnica.calificacion != null ? tecnica.calificacion : 0;
+            case TIPO_TECNICO: {
+                double puntos = tecnica.getCalificacion() != null ? tecnica.getCalificacion() : 0;
                 txtPorcentaje.setText(getString(R.string.result_puntos, puntos));
                 txtDetalle.setText(getString(R.string.result_estado_intentos,
-                        tecnica.aprobada ? getString(R.string.estado_aprobada) : textoEstado(tecnica),
-                        tecnica.intentos));
-                retroalimentacion(tecnica.aprobada, pendiente(tecnica),
+                        tecnica.isAprobada() ? getString(R.string.estado_aprobada) : textoEstado(tecnica),
+                        tecnica.getIntentos()));
+                retroalimentacion(tecnica.isAprobada(), pendiente(tecnica),
                         getString(R.string.result_tecnica_bien),
                         getString(R.string.result_tecnica_mal));
                 break;
             }
-            case "OCUPACIONAL":
-                // En salud el trabajador no ve el número, solo el estado
-                txtPorcentaje.setText(salud.aprobada ? getString(R.string.estado_apta) : textoEstado(salud));
-                txtDetalle.setText(getString(R.string.result_intentos, salud.intentos));
-                retroalimentacion(salud.aprobada, pendiente(salud),
+            case TIPO_OCUPACIONAL:
+                txtPorcentaje.setText(salud.isAprobada() ? getString(R.string.estado_apta) : textoEstado(salud));
+                txtDetalle.setText(getString(R.string.result_intentos, salud.getIntentos()));
+                retroalimentacion(salud.isAprobada(), pendiente(salud),
                         getString(R.string.result_salud_bien),
                         getString(R.string.result_salud_mal));
                 break;
             default:
-                txtPorcentaje.setText(getString(R.string.result_porcentaje, avance.porcentaje));
-                txtDetalle.setText(avance.estatus != null ? avance.estatus : "");
-                retroalimentacion(avance.porcentaje == 100, avance.porcentaje == 0
+                txtPorcentaje.setText(getString(R.string.result_porcentaje, avance.getPorcentaje()));
+                txtDetalle.setText(avance.getEstatus() != null ? avance.getEstatus() : "");
+                retroalimentacion(avance.getPorcentaje() == 100, avance.getPorcentaje() == 0
                                 && pendiente(tecnica) && pendiente(salud),
                         getString(R.string.result_general_bien),
                         getString(R.string.result_general_falta, getString(
-                                tecnica.aprobada ? R.string.result_falta_salud
-                                        : salud.aprobada ? R.string.result_falta_tecnica
+                                tecnica.isAprobada() ? R.string.result_falta_salud
+                                        : salud.isAprobada() ? R.string.result_falta_tecnica
                                         : R.string.result_falta_ambas)));
                 break;
         }
@@ -144,11 +137,10 @@ public class TestResultActivity extends AppCompatActivity {
     }
 
     private static boolean pendiente(AvanceResponse.Prueba p) {
-        return p.estado == null || "Pendiente".equals(p.estado);
+        return p.getEstado() == null || "Pendiente".equals(p.getEstado());
     }
 
-    /** El estado lo manda el servidor; si no viene, "Pendiente" en el idioma del teléfono. */
     private String textoEstado(AvanceResponse.Prueba p) {
-        return p.estado != null ? p.estado : getString(R.string.estado_pendiente);
+        return p.getEstado() != null ? p.getEstado() : getString(R.string.estado_pendiente);
     }
 }

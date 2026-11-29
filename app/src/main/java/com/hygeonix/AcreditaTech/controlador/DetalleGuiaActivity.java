@@ -1,87 +1,91 @@
 package com.hygeonix.AcreditaTech.controlador;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.hygeonix.AcreditaTech.R;
 import com.hygeonix.AcreditaTech.adaptador.GuiaAdapter;
 import com.hygeonix.AcreditaTech.modelo.Guia;
-import com.hygeonix.AcreditaTech.repository.GuiaRepository;
-import com.hygeonix.AcreditaTech.util.Red;
+import com.hygeonix.AcreditaTech.util.GuiaRepository;
+import com.hygeonix.AcreditaTech.util.Reglas;
+import com.hygeonix.AcreditaTech.util.Resultado;
+import com.hygeonix.AcreditaTech.util.Pantalla;
 
 import java.util.List;
 
-import retrofit2.Response;
-
-/**
- * Muestra las guías de un tipo (técnica u ocupacional) del oficio del trabajador,
- * una tarjeta por guía en un RecyclerView. El servidor ya filtra por oficio;
- * la app solo muestra lo que llega.
- */
 public class DetalleGuiaActivity extends AppCompatActivity {
 
-    private static final int TIPO_TECNICA = 1;
-    private static final int TIPO_SALUD = 2;
+    public static final String EXTRA_TIPO_GUIA = "com.hygeonix.AcreditaTech.EXTRA_TIPO_GUIA";
 
     private TextView txtEstado;
-    private RecyclerView recyclerGuias;
-    private final GuiaAdapter adaptador = new GuiaAdapter();
+    private RecyclerView listaGuias;
+    private GuiaAdapter adaptador;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        setContentView(R.layout.activity_detalleguia);
+        setContentView(R.layout.activity_ver_guias);
 
         NavActivity.setupNav(this);
 
-        boolean ocupacional = "OCUPACIONAL".equals(getIntent().getStringExtra("TIPO_GUIA"));
-        int tipo = ocupacional ? TIPO_SALUD : TIPO_TECNICA;
+        int tipo = getIntent().getIntExtra(EXTRA_TIPO_GUIA, Reglas.TIPO_TECNICA);
+        boolean esSalud = tipo == Reglas.TIPO_SALUD;
 
         TextView txtSubtipo = findViewById(R.id.txtGuideSubtype);
-        txtSubtipo.setText(ocupacional ? R.string.guia_ocupacional : R.string.guia_tecnica);
+        txtSubtipo.setText(esSalud ? R.string.guia_ocupacional : R.string.guia_tecnica);
 
         TextView txtTitulo = findViewById(R.id.txtGuideTitleHeader);
-        txtTitulo.setText(ocupacional ? R.string.guias_salud_titulo : R.string.guias_tecnicas_titulo);
+        txtTitulo.setText(esSalud ? R.string.guias_salud_titulo : R.string.guias_tecnicas_titulo);
 
         txtEstado = findViewById(R.id.txtGuiasEstado);
-        recyclerGuias = findViewById(R.id.recyclerGuias);
-        recyclerGuias.setAdapter(adaptador);
+        listaGuias = findViewById(R.id.recyclerGuias);
 
-        mostrarMensaje(getString(R.string.cargando));
+        adaptador = new GuiaAdapter(this::abrirGuia);
+        listaGuias.setLayoutManager(new LinearLayoutManager(this));
+        listaGuias.setHasFixedSize(true);
+        listaGuias.setAdapter(adaptador);
 
-        new GuiaRepository(this).obtenerGuias(tipo, new GuiaRepository.Resultado() {
+        cargarGuias(tipo);
+    }
+
+    private void cargarGuias(int tipo) {
+        new GuiaRepository(this).obtenerGuias(tipo, new GuiaRepository.Respuesta() {
             @Override
             public void alTerminar(@NonNull List<Guia> guias) {
+                if (isFinishing() || isDestroyed()) return;
                 if (guias.isEmpty()) {
                     mostrarMensaje(getString(R.string.guias_vacias));
                     return;
                 }
-                adaptador.setGuias(guias);
+                adaptador.submitList(guias);
                 txtEstado.setVisibility(View.GONE);
-                recyclerGuias.setVisibility(View.VISIBLE);
+                listaGuias.setVisibility(View.VISIBLE);
             }
 
             @Override
-            public void alFallar(@NonNull Response<?> respuesta) {
-                if (Red.sesionExpirada(DetalleGuiaActivity.this, respuesta)) return;
-                mostrarMensaje(Red.mensajeDeError(respuesta, getString(R.string.error_sin_conexion)));
-            }
-
-            @Override
-            public void sinConexion() {
-                mostrarMensaje(getString(R.string.guias_sin_conexion));
+            public void alFallar(@NonNull Resultado<?> resultado) {
+                if (isFinishing() || isDestroyed()) return;
+                if (Pantalla.sesionExpirada(DetalleGuiaActivity.this, resultado)) return;
+                mostrarMensaje(Pantalla.mensaje(DetalleGuiaActivity.this, resultado, R.string.error_interno));
             }
         });
     }
 
+    private void abrirGuia(@NonNull Guia guia) {
+        Intent intent = new Intent(this, GuiaDetalleActivity.class);
+        intent.putExtra(GuiaDetalleActivity.EXTRA_GUIA, guia);
+        startActivity(intent);
+    }
+
     private void mostrarMensaje(String mensaje) {
-        recyclerGuias.setVisibility(View.GONE);
+        listaGuias.setVisibility(View.GONE);
         txtEstado.setText(mensaje);
         txtEstado.setVisibility(View.VISIBLE);
     }

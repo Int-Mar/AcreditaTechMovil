@@ -3,7 +3,6 @@ package com.hygeonix.AcreditaTech.util;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-/** Guarda el token de sesión, el nombre y el oficio del trabajador en el teléfono. */
 public class SessionManager {
 
     private static final String PREFS = "acredita_sesion";
@@ -26,10 +25,8 @@ public class SessionManager {
         return prefs.getString(KEY_TOKEN, null) != null;
     }
 
-    /** Formato que va en el encabezado: "Bearer eyJ...". */
-    public String getBearer() {
-        String t = prefs.getString(KEY_TOKEN, null);
-        return t == null ? null : "Bearer " + t;
+    public String getToken() {
+        return prefs.getString(KEY_TOKEN, null);
     }
 
     public void guardarNombre(String nombre) {
@@ -40,7 +37,6 @@ public class SessionManager {
         return prefs.getString(KEY_NOMBRE, "");
     }
 
-    /** Oficio con el que se registró (Plomería, Carpintería...), para el título del menú. */
     public void guardarOficio(String oficio) {
         prefs.edit().putString(KEY_OFICIO, oficio).apply();
     }
@@ -49,8 +45,8 @@ public class SessionManager {
         return prefs.getString(KEY_OFICIO, "");
     }
 
-    /** Borra el token, el nombre y el oficio (cierra la sesión). */
     public void cerrarSesion() {
+        AuthServicio.cerrarSesion(getToken());
         prefs.edit().clear().apply();
     }
 }
