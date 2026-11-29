@@ -1,17 +1,88 @@
 package com.hygeonix.AcreditaTech.modelo;
 
-/** Datos del perfil, tal como los manda GET /api/perfil dentro de "perfil". */
 public class Usuario {
-    public int id_usuario;
-    public String nombre;
-    public String correo;
-    public String telefono;
-    public String curp;
-    public String foto_url;
-    public String estatus;
-    public String fecha_registro;
-    public int id_alcaldia;
-    public String nombre_alcaldia;
-    public int id_oficio;
-    public String nombre_oficio;
+
+    private int idUsuario;
+    private int idTipoUsuario;
+    private String nombre;
+    private String correo;
+    private String contrasena;
+    private String telefono;
+    private String curp;
+    private String rutaFoto;
+    private String estatus;
+    private String fechaRegistro;
+    private int idAlcaldia;
+    private String nombreAlcaldia;
+    private int idOficio;
+    private String nombreOficio;
+
+    public Usuario() { }
+
+    public Usuario(int idTipoUsuario, String nombre, String correo, String contrasena,
+                   String telefono, String curp, int idAlcaldia, int idOficio,
+                   String estatus, String fechaRegistro) {
+        this.idTipoUsuario = idTipoUsuario;
+        this.nombre = nombre;
+        this.correo = correo;
+        this.contrasena = contrasena;
+        this.telefono = telefono;
+        this.curp = curp;
+        this.idAlcaldia = idAlcaldia;
+        this.idOficio = idOficio;
+        this.estatus = estatus;
+        this.fechaRegistro = fechaRegistro;
+    }
+
+    public Usuario copiaSinContrasena() {
+        Usuario copia = new Usuario(idTipoUsuario, nombre, correo, null, telefono, curp,
+                idAlcaldia, idOficio, estatus, fechaRegistro);
+        copia.setIdUsuario(idUsuario);
+        copia.setRutaFoto(rutaFoto);
+        copia.setNombreAlcaldia(nombreAlcaldia);
+        copia.setNombreOficio(nombreOficio);
+        return copia;
+    }
+
+    public int getIdUsuario() { return idUsuario; }
+    public void setIdUsuario(int idUsuario) { this.idUsuario = idUsuario; }
+
+    public int getIdTipoUsuario() { return idTipoUsuario; }
+    public void setIdTipoUsuario(int idTipoUsuario) { this.idTipoUsuario = idTipoUsuario; }
+
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+
+    public String getCorreo() { return correo; }
+    public void setCorreo(String correo) { this.correo = correo; }
+
+    public String getContrasena() { return contrasena; }
+    public void setContrasena(String contrasena) { this.contrasena = contrasena; }
+
+    public String getTelefono() { return telefono; }
+    public void setTelefono(String telefono) { this.telefono = telefono; }
+
+    public String getCurp() { return curp; }
+    public void setCurp(String curp) { this.curp = curp; }
+
+    public String getRutaFoto() { return rutaFoto; }
+    public void setRutaFoto(String rutaFoto) { this.rutaFoto = rutaFoto; }
+
+    public String getEstatus() { return estatus; }
+    public void setEstatus(String estatus) { this.estatus = estatus; }
+
+    public String getFechaRegistro() { return fechaRegistro; }
+    public void setFechaRegistro(String fechaRegistro) { this.fechaRegistro = fechaRegistro; }
+
+    public int getIdAlcaldia() { return idAlcaldia; }
+    public void setIdAlcaldia(int idAlcaldia) { this.idAlcaldia = idAlcaldia; }
+
+    public String getNombreAlcaldia() { return nombreAlcaldia; }
+    public void setNombreAlcaldia(String nombreAlcaldia) { this.nombreAlcaldia = nombreAlcaldia; }
+
+    public int getIdOficio() { return idOficio; }
+    public void setIdOficio(int idOficio) { this.idOficio = idOficio; }
+
+    public String getNombreOficio() { return nombreOficio; }
+    public void setNombreOficio(String nombreOficio) { this.nombreOficio = nombreOficio; }
 }

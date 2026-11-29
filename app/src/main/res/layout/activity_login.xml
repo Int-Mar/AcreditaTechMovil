@@ -194,6 +194,16 @@
                 android:backgroundTint="#1D3E5B"
                 app:cornerRadius="8dp" />
 
+            <TextView
+                android:id="@+id/tvIrRegistro"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:gravity="center"
+                android:text="@string/login_ir_registro"
+                android:textColor="#1D3E5B"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 

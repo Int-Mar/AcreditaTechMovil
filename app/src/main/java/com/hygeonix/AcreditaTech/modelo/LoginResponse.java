@@ -1,9 +1,20 @@
 package com.hygeonix.AcreditaTech.modelo;
 
-/** Respuesta de POST /api/acceso/iniciar-sesion. */
 public class LoginResponse {
-    public String mensaje;
-    public String token;
-    /** 1 = trabajador, 2 = administrador (ver reglas.js del servidor). */
-    public int id_tipo_usuario;
+
+    private String token;
+    private int idTipoUsuario;
+
+    public LoginResponse() { }
+
+    public LoginResponse(String token, int idTipoUsuario) {
+        this.token = token;
+        this.idTipoUsuario = idTipoUsuario;
+    }
+
+    public String getToken() { return token; }
+    public void setToken(String token) { this.token = token; }
+
+    public int getIdTipoUsuario() { return idTipoUsuario; }
+    public void setIdTipoUsuario(int idTipoUsuario) { this.idTipoUsuario = idTipoUsuario; }
 }

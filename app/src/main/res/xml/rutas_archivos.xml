@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="fotos" path="fotos/" />
+
+    <external-files-path name="descargas" path="Download/" />
+</paths>

@@ -1,4 +1,4 @@
-package com.hygeonix.AcreditaTech.util;
+package com.hygeonix.AcreditaTech.validacion;
 
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -8,18 +8,10 @@ import android.widget.TextView;
 
 import java.util.function.Function;
 
-/**
- * Conecta un campo con su regla de Validador y con un TextView rojo debajo,
- * para mostrar el error al instante mientras la persona escribe.
- *
- * El error aparece cuando el campo ya se tocó (se escribió algo o se salió de él),
- * así no sale en rojo un campo que todavía nadie ha llenado.
- */
 public final class ValidacionEnVivo {
 
     private final EditText campo;
     private final TextView error;
-    /** Regresa null si es válido, o el id del mensaje de error (R.string). */
     private final Function<String, Integer> regla;
     private boolean tocado = false;
     private boolean activo = true;
@@ -48,13 +40,11 @@ public final class ValidacionEnVivo {
         });
     }
 
-    /** Revisa el campo, muestra u oculta el error y regresa true si es válido. */
     public boolean validar() {
         tocado = true;
         return revisar();
     }
 
-    /** Para poner texto desde el código (por ejemplo, datos del servidor) sin marcar error. */
     public void ponerTexto(String texto) {
         activo = false;
         campo.setText(texto);

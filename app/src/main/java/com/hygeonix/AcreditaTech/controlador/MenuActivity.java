@@ -6,19 +6,16 @@ import android.widget.Button;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.hygeonix.AcreditaTech.R;
 import com.hygeonix.AcreditaTech.modelo.AvanceResponse;
 import com.hygeonix.AcreditaTech.modelo.PerfilResponse;
-import com.hygeonix.AcreditaTech.network.ApiClient;
-import com.hygeonix.AcreditaTech.util.Red;
+import com.hygeonix.AcreditaTech.util.AvanceServicio;
+import com.hygeonix.AcreditaTech.util.PerfilServicio;
+import com.hygeonix.AcreditaTech.util.Resultado;
+import com.hygeonix.AcreditaTech.util.Pantalla;
 import com.hygeonix.AcreditaTech.util.SessionManager;
-
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
 
 public class MenuActivity extends AppCompatActivity {
 
@@ -28,6 +25,8 @@ public class MenuActivity extends AppCompatActivity {
     private TextView txtTecnica;
     private TextView txtSalud;
     private ProgressBar progressAvance;
+    private SessionManager sesion;
+    private AvanceResponse avance;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +34,7 @@ public class MenuActivity extends AppCompatActivity {
         setContentView(R.layout.activity_menu);
 
         NavActivity.setupNav(this);
+        sesion = new SessionManager(this);
 
         txtTitulo = findViewById(R.id.txtPanelTitulo);
         txtPorcentaje = findViewById(R.id.txtAvancePorcentaje);
@@ -46,96 +46,65 @@ public class MenuActivity extends AppCompatActivity {
         Button btnTecnico = findViewById(R.id.btnVisualizarTecnico);
         Button btnOcupacional = findViewById(R.id.btnVisualizarOcupacional);
 
-        // Botón Test Técnico
-        btnTecnico.setOnClickListener(v -> abrirResultado("TECNICO"));
-        // Botón Test Ocupacional
-        btnOcupacional.setOnClickListener(v -> abrirResultado("OCUPACIONAL"));
+        btnTecnico.setOnClickListener(v -> abrirResultado(TestResultActivity.TIPO_TECNICO));
+        btnOcupacional.setOnClickListener(v -> abrirResultado(TestResultActivity.TIPO_OCUPACIONAL));
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         mostrarOficio();
-        // Se vuelve a pedir al regresar, por si hizo un test en la web mientras tanto
         cargarAvance();
     }
 
-    /**
-     * El título muestra el oficio con el que se registró (Plomería, Carpintería...).
-     * Se guarda al iniciar sesión; si no está (sesión de una versión anterior),
-     * se pide a GET /api/perfil. Mientras tanto queda el texto por defecto.
-     */
     private void mostrarOficio() {
-        String oficio = new SessionManager(this).getOficio();
-        if (!oficio.trim().isEmpty()) {
-            txtTitulo.setText(oficio);
-            return;
+        String oficio = sesion.getOficio();
+        if (oficio.trim().isEmpty()) {
+            Resultado<PerfilResponse> perfil = PerfilServicio.verPerfil(sesion.getToken());
+            if (perfil.esExito() && perfil.datos != null && perfil.datos.getPerfil() != null
+                    && perfil.datos.getPerfil().getNombreOficio() != null) {
+                oficio = perfil.datos.getPerfil().getNombreOficio();
+                sesion.guardarOficio(oficio);
+            }
         }
-        txtTitulo.setText(R.string.user_panel_title);
-        ApiClient.api(this).perfil().enqueue(new Callback<PerfilResponse>() {
-            @Override
-            public void onResponse(@NonNull Call<PerfilResponse> call,
-                                   @NonNull Response<PerfilResponse> respuesta) {
-                if (isFinishing() || isDestroyed()) return;
-                if (!respuesta.isSuccessful() || respuesta.body() == null
-                        || respuesta.body().perfil == null) return;
-                String nuevo = respuesta.body().perfil.nombre_oficio;
-                if (nuevo == null || nuevo.trim().isEmpty()) return;
-                new SessionManager(MenuActivity.this).guardarOficio(nuevo);
-                txtTitulo.setText(nuevo);
-            }
-
-            @Override
-            public void onFailure(@NonNull Call<PerfilResponse> call, @NonNull Throwable t) {
-                // Sin conexión: se queda el título por defecto
-            }
-        });
+        if (oficio.trim().isEmpty()) txtTitulo.setText(R.string.user_panel_title);
+        else txtTitulo.setText(oficio);
     }
 
-    private void abrirResultado(String tipo) {
+    private void abrirResultado(int tipo) {
+        if (avance == null) return;
         Intent intent = new Intent(MenuActivity.this, TestResultActivity.class);
-        intent.putExtra("TIPO_TEST", tipo);
+        intent.putExtra(TestResultActivity.EXTRA_AVANCE, avance);
+        intent.putExtra(TestResultActivity.EXTRA_TIPO_TEST, tipo);
         startActivity(intent);
     }
 
     private void cargarAvance() {
-        ApiClient.api(this).avance().enqueue(new Callback<AvanceResponse>() {
-            @Override
-            public void onResponse(@NonNull Call<AvanceResponse> call,
-                                   @NonNull Response<AvanceResponse> respuesta) {
-                if (Red.sesionExpirada(MenuActivity.this, respuesta)) return;
-                AvanceResponse avance = respuesta.body();
-                if (!respuesta.isSuccessful() || avance == null) {
-                    txtPorcentaje.setText(Red.mensajeDeError(respuesta,
-                            getString(R.string.error_sin_conexion)));
-                    return;
-                }
-                mostrarAvance(avance);
-            }
-
-            @Override
-            public void onFailure(@NonNull Call<AvanceResponse> call, @NonNull Throwable t) {
-                txtPorcentaje.setText(R.string.error_sin_conexion);
-            }
-        });
+        Resultado<AvanceResponse> resultado = AvanceServicio.verAvance(sesion.getToken());
+        if (Pantalla.sesionExpirada(this, resultado)) return;
+        if (!resultado.esExito() || resultado.datos == null) {
+            txtPorcentaje.setText(Pantalla.mensaje(this, resultado, R.string.error_interno));
+            return;
+        }
+        avance = resultado.datos;
+        mostrarAvance(avance);
     }
 
     private void mostrarAvance(AvanceResponse avance) {
-        txtPorcentaje.setText(getString(R.string.avance_porcentaje, avance.porcentaje));
-        progressAvance.setProgress(avance.porcentaje);
-        txtEstatus.setText(avance.estatus != null ? avance.estatus : "");
+        txtPorcentaje.setText(getString(R.string.avance_porcentaje, avance.getPorcentaje()));
+        progressAvance.setProgress(avance.getPorcentaje());
+        txtEstatus.setText(avance.getEstatus() != null ? avance.getEstatus() : "");
 
-        boolean tecnicaAprobada = avance.tecnica != null && avance.tecnica.aprobada;
-        boolean saludAprobada = avance.salud != null && avance.salud.aprobada;
+        boolean tecnicaAprobada = avance.getTecnica().isAprobada();
+        boolean saludAprobada = avance.getSalud().isAprobada();
         txtTecnica.setText(getString(R.string.avance_tecnica,
-                tecnicaAprobada ? getString(R.string.estado_aprobada) : estado(avance.tecnica)));
+                tecnicaAprobada ? getString(R.string.estado_aprobada) : estado(avance.getTecnica())));
         txtSalud.setText(getString(R.string.avance_salud,
-                saludAprobada ? getString(R.string.estado_apta) : estado(avance.salud)));
+                saludAprobada ? getString(R.string.estado_apta) : estado(avance.getSalud())));
     }
 
-    /** El estado lo manda el servidor; si no viene, "Pendiente". */
     private String estado(AvanceResponse.Prueba prueba) {
-        return prueba != null && prueba.estado != null
-                ? prueba.estado : getString(R.string.estado_pendiente);
+        return prueba != null && prueba.getEstado() != null
+                ? prueba.getEstado() : getString(R.string.estado_pendiente);
     }
 }

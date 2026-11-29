@@ -7,6 +7,7 @@ import android.os.Looper;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.hygeonix.AcreditaTech.R;
+import com.hygeonix.AcreditaTech.util.AuthServicio;
 import com.hygeonix.AcreditaTech.util.SessionManager;
 
 public class MainActivity extends AppCompatActivity {
@@ -17,13 +18,13 @@ public class MainActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_inicio);
 
-        // Temporizador de 2 segundos. Si ya hay sesión guardada va directo al menú;
-        // si no, pasa a Términos y luego al login.
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            boolean haySesion = new SessionManager(this).haySesion();
+            SessionManager sesion = new SessionManager(this);
+            boolean haySesion = AuthServicio.sesionActiva(sesion.getToken());
+            if (!haySesion) sesion.cerrarSesion();
             Class<?> siguiente = haySesion ? MenuActivity.class : TermsActivity.class;
             startActivity(new Intent(MainActivity.this, siguiente));
             finish();
-        }, 2000); // 2000 milisegundos = 2 segundos
+        }, 2000);
     }
 }

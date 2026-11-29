@@ -1,7 +1,13 @@
 package com.hygeonix.AcreditaTech.controlador;
 
+import android.Manifest;
+import android.content.ActivityNotFoundException;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -9,35 +15,42 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 
 import com.hygeonix.AcreditaTech.R;
 import com.hygeonix.AcreditaTech.modelo.EditarPerfilRequest;
-import com.hygeonix.AcreditaTech.modelo.MensajeResponse;
 import com.hygeonix.AcreditaTech.modelo.PerfilResponse;
 import com.hygeonix.AcreditaTech.modelo.Usuario;
-import com.hygeonix.AcreditaTech.network.ApiClient;
+import com.hygeonix.AcreditaTech.util.PerfilServicio;
+import com.hygeonix.AcreditaTech.util.Resultado;
 import com.hygeonix.AcreditaTech.util.FotoPerfil;
-import com.hygeonix.AcreditaTech.util.Red;
+import com.hygeonix.AcreditaTech.util.Pantalla;
 import com.hygeonix.AcreditaTech.util.SessionManager;
-import com.hygeonix.AcreditaTech.util.ValidacionEnVivo;
-import com.hygeonix.AcreditaTech.util.Validador;
+import com.hygeonix.AcreditaTech.validacion.ValidacionEnVivo;
+import com.hygeonix.AcreditaTech.validacion.Validador;
 
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
+import java.io.File;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-/**
- * Perfil: muestra los datos de GET /api/perfil y deja cambiar nombre y teléfono
- * con PUT /api/perfil. El correo es solo lectura. La foto viene de foto_url.
- */
 public class PerfilActivity extends AppCompatActivity {
 
     private static final int FONDO_BLOQUEADO = Color.parseColor("#D9D9D9");
     private static final int FONDO_EDITABLE = Color.WHITE;
+    private static final String TIPO_JPG = "image/jpeg";
+
+    private static final String ESTADO_EDITANDO = "editando";
+    private static final String ESTADO_HAY_FOTO_PENDIENTE = "hayFotoPendiente";
 
     private ImageView imgAvatar;
+    private ImageView imgCambiarFoto;
     private TextView tvOficio;
     private EditText etNombre;
     private EditText etCorreo;
@@ -50,19 +63,42 @@ public class PerfilActivity extends AppCompatActivity {
     private ValidacionEnVivo validaNombre;
     private ValidacionEnVivo validaTelefono;
 
+    private SessionManager sesion;
     private Usuario usuario;
     private boolean editando = false;
+    private int rellenoAvatar;
+    private byte[] fotoPendiente;
+
+    private final ExecutorService hilo = Executors.newSingleThreadExecutor();
+    private final Handler principal = new Handler(Looper.getMainLooper());
+
+    private final ActivityResultLauncher<String> pedirPermisoCamara =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), concedido -> {
+                if (concedido) abrirCamara();
+                else Toast.makeText(this, R.string.foto_permiso_negado, Toast.LENGTH_LONG).show();
+            });
+
+    private final ActivityResultLauncher<Uri> lanzadorCamara =
+            registerForActivityResult(new ActivityResultContracts.TakePicture(), seTomo -> {
+                if (Boolean.TRUE.equals(seTomo)) procesarFoto(uriCaptura(), true);
+                else archivoCaptura().delete();
+            });
+
+    private final ActivityResultLauncher<PickVisualMediaRequest> lanzadorGaleria =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) procesarFoto(uri, false);
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // Vinculamos con tu layout de perfil
         setContentView(R.layout.activity_perfil);
 
-        // Activamos la barra de navegación inferior y el mini menú flotante automáticamente
         NavActivity.setupNav(this);
 
+        sesion = new SessionManager(this);
         imgAvatar = findViewById(R.id.imgAvatar);
+        imgCambiarFoto = findViewById(R.id.imgCambiarFoto);
         tvOficio = findViewById(R.id.tvOficioTitle);
         etNombre = findViewById(R.id.etNameProfile);
         etCorreo = findViewById(R.id.etEmailProfile);
@@ -71,10 +107,12 @@ public class PerfilActivity extends AppCompatActivity {
         tvError = findViewById(R.id.tvProfileErrorBanner);
         btnEditar = findViewById(R.id.btnEditSaveProfile);
         btnCancelar = findViewById(R.id.btnCancelProfile);
+        rellenoAvatar = imgAvatar.getPaddingLeft();
 
-        // Errores al instante mientras edita (mismas reglas que el servidor)
         validaNombre = new ValidacionEnVivo(etNombre, findViewById(R.id.tvNameError), Validador::nombre);
         validaTelefono = new ValidacionEnVivo(etTelefono, findViewById(R.id.tvPhoneError), Validador::telefono);
+
+        imgAvatar.setOnClickListener(v -> elegirFoto());
 
         btnEditar.setEnabled(false);
         btnEditar.setOnClickListener(v -> {
@@ -82,68 +120,78 @@ public class PerfilActivity extends AppCompatActivity {
             else modoEdicion(true);
         });
         btnCancelar.setOnClickListener(v -> {
-            // Regresa a lo que estaba guardado en el servidor
+            descartarFotoPendiente();
             mostrarPerfil();
             modoEdicion(false);
         });
 
-        modoEdicion(false);
         cargarPerfil();
+
+        boolean estabaEditando = savedInstanceState != null
+                && savedInstanceState.getBoolean(ESTADO_EDITANDO, false);
+        modoEdicion(estabaEditando && usuario != null);
+        if (estabaEditando && savedInstanceState.getBoolean(ESTADO_HAY_FOTO_PENDIENTE, false)) {
+            recuperarFotoPendiente();
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle estado) {
+        super.onSaveInstanceState(estado);
+        estado.putBoolean(ESTADO_EDITANDO, editando);
+        estado.putBoolean(ESTADO_HAY_FOTO_PENDIENTE, fotoPendiente != null);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        hilo.shutdown();
     }
 
     private void cargarPerfil() {
-        ApiClient.api(this).perfil().enqueue(new Callback<PerfilResponse>() {
-            @Override
-            public void onResponse(@NonNull Call<PerfilResponse> call,
-                                   @NonNull Response<PerfilResponse> respuesta) {
-                if (Red.sesionExpirada(PerfilActivity.this, respuesta)) return;
-                if (!respuesta.isSuccessful() || respuesta.body() == null
-                        || respuesta.body().perfil == null) {
-                    mostrarError(Red.mensajeDeError(respuesta, getString(R.string.error_sin_conexion)));
-                    return;
-                }
-                usuario = respuesta.body().perfil;
-                SessionManager sesion = new SessionManager(PerfilActivity.this);
-                sesion.guardarNombre(usuario.nombre);
-                sesion.guardarOficio(usuario.nombre_oficio);
-                mostrarPerfil();
-                cargarFoto();
-            }
-
-            @Override
-            public void onFailure(@NonNull Call<PerfilResponse> call, @NonNull Throwable t) {
-                mostrarError(getString(R.string.error_sin_conexion));
-            }
-        });
+        Resultado<PerfilResponse> resultado = PerfilServicio.verPerfil(sesion.getToken());
+        if (Pantalla.sesionExpirada(this, resultado)) return;
+        if (!resultado.esExito() || resultado.datos == null || resultado.datos.getPerfil() == null) {
+            mostrarError(Pantalla.mensaje(this, resultado, R.string.error_interno));
+            return;
+        }
+        usuario = resultado.datos.getPerfil();
+        sesion.guardarNombre(usuario.getNombre());
+        sesion.guardarOficio(usuario.getNombreOficio());
+        mostrarPerfil();
     }
 
     private void mostrarPerfil() {
         if (usuario == null) return;
         tvError.setVisibility(View.GONE);
-        String oficio = usuario.nombre_oficio != null && !usuario.nombre_oficio.trim().isEmpty()
-                ? usuario.nombre_oficio : getString(R.string.perfil_oficio_default);
-        String estatus = usuario.estatus != null ? " · " + usuario.estatus : "";
+        String oficio = usuario.getNombreOficio() != null && !usuario.getNombreOficio().trim().isEmpty()
+                ? usuario.getNombreOficio() : getString(R.string.perfil_oficio_default);
+        String estatus = usuario.getEstatus() != null ? " · " + usuario.getEstatus() : "";
         tvOficio.setText(oficio.toUpperCase() + estatus);
-        validaNombre.ponerTexto(usuario.nombre);
-        validaTelefono.ponerTexto(usuario.telefono);
-        etCorreo.setText(usuario.correo);
-        etAlcaldia.setText(usuario.nombre_alcaldia);
+        validaNombre.ponerTexto(usuario.getNombre());
+        validaTelefono.ponerTexto(usuario.getTelefono());
+        etCorreo.setText(usuario.getCorreo());
+        etAlcaldia.setText(usuario.getNombreAlcaldia());
+        mostrarFoto(FotoPerfil.leerArchivo(usuario.getRutaFoto()));
         btnEditar.setEnabled(true);
     }
 
-    /** Foto de perfil: la URL la manda el backend (Supabase Storage, bucket "fotos-perfil"). */
-    private void cargarFoto() {
-        FotoPerfil.cargar(this, usuario.foto_url, imgAvatar, exito -> {
-            // Con foto real quitamos el relleno para que llene todo el círculo
-            if (exito) imgAvatar.setPadding(0, 0, 0, 0);
-        });
+    private void mostrarFoto(byte[] foto) {
+        if (FotoPerfil.mostrar(imgAvatar, foto)) {
+            imgAvatar.setPadding(0, 0, 0, 0);
+        } else {
+            imgAvatar.setImageResource(R.drawable.perfil);
+            imgAvatar.setPadding(rellenoAvatar, rellenoAvatar, rellenoAvatar, rellenoAvatar);
+        }
     }
 
-    /** Nombre y teléfono se editan desde la app; el correo y la alcaldía no. */
     private void modoEdicion(boolean activo) {
         editando = activo;
         editable(etNombre, activo);
         editable(etTelefono, activo);
+        imgAvatar.setEnabled(activo);
+        imgAvatar.setClickable(activo);
+        imgCambiarFoto.setVisibility(activo ? View.VISIBLE : View.GONE);
         if (activo) {
             etNombre.requestFocus();
             etNombre.setSelection(etNombre.getText().length());
@@ -162,10 +210,103 @@ public class PerfilActivity extends AppCompatActivity {
         campo.setBackgroundColor(activo ? FONDO_EDITABLE : FONDO_BLOQUEADO);
     }
 
+    private void elegirFoto() {
+        if (!editando) return;
+        CharSequence[] opciones = {getString(R.string.foto_tomar), getString(R.string.foto_galeria)};
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.perfil_foto_desc)
+                .setItems(opciones, (dialogo, cual) -> {
+                    if (cual == 0) tomarFoto();
+                    else abrirGaleria();
+                })
+                .setNegativeButton(R.string.perfil_cancelar, null)
+                .show();
+    }
+
+    private void tomarFoto() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+                == PackageManager.PERMISSION_GRANTED) {
+            abrirCamara();
+        } else {
+            pedirPermisoCamara.launch(Manifest.permission.CAMERA);
+        }
+    }
+
+    private void abrirCamara() {
+        try {
+            lanzadorCamara.launch(uriCaptura());
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, R.string.foto_sin_camara, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void abrirGaleria() {
+        try {
+            lanzadorGaleria.launch(new PickVisualMediaRequest.Builder()
+                    .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                    .build());
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, R.string.foto_sin_galeria, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private File archivoCaptura() {
+        File carpeta = new File(getCacheDir(), "fotos");
+        if (!carpeta.exists()) carpeta.mkdirs();
+        return new File(carpeta, "captura.jpg");
+    }
+
+    private Uri uriCaptura() {
+        return FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", archivoCaptura());
+    }
+
+    private File archivoPendiente() {
+        File carpeta = new File(getCacheDir(), "fotos");
+        if (!carpeta.exists()) carpeta.mkdirs();
+        return new File(carpeta, "pendiente.jpg");
+    }
+
+    private void procesarFoto(Uri uri, boolean deCamara) {
+        hilo.execute(() -> {
+            byte[] bytes = FotoPerfil.preparar(getContentResolver(), uri);
+            if (deCamara) archivoCaptura().delete();
+            if (bytes != null) {
+                try {
+                    FotoPerfil.escribir(archivoPendiente(), bytes);
+                } catch (java.io.IOException e) {
+                }
+            }
+            principal.post(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                if (bytes == null) {
+                    Toast.makeText(this, R.string.foto_error_leer, Toast.LENGTH_LONG).show();
+                    return;
+                }
+                fotoPendiente = bytes;
+                mostrarFoto(bytes);
+            });
+        });
+    }
+
+    private void recuperarFotoPendiente() {
+        hilo.execute(() -> {
+            byte[] bytes = FotoPerfil.leerArchivo(archivoPendiente().getAbsolutePath());
+            principal.post(() -> {
+                if (isFinishing() || isDestroyed() || bytes == null) return;
+                fotoPendiente = bytes;
+                mostrarFoto(bytes);
+            });
+        });
+    }
+
+    private void descartarFotoPendiente() {
+        fotoPendiente = null;
+        archivoPendiente().delete();
+    }
+
     private void guardar() {
         if (usuario == null) return;
 
-        // 1. Validación en la app: si algo no cumple, no se llama al servidor
         boolean nombreOk = validaNombre.validar();
         boolean telefonoOk = validaTelefono.validar();
         if (!nombreOk) {
@@ -179,43 +320,40 @@ public class PerfilActivity extends AppCompatActivity {
 
         String nombre = etNombre.getText().toString().trim();
         String telefono = etTelefono.getText().toString().trim();
-        if (nombre.equals(usuario.nombre) && telefono.equals(usuario.telefono)) {
-            modoEdicion(false); // no cambió nada, no hace falta llamar al servidor
+        boolean cambiaronDatos = !nombre.equals(usuario.getNombre()) || !telefono.equals(usuario.getTelefono());
+        if (!cambiaronDatos && fotoPendiente == null) {
+            modoEdicion(false);
             return;
         }
 
-        // 2. El servidor hace la validación final (400 dato inválido, 409 teléfono repetido)
-        btnEditar.setEnabled(false);
-        btnCancelar.setEnabled(false);
-        ApiClient.api(this).editarPerfil(new EditarPerfilRequest(nombre, telefono))
-                .enqueue(new Callback<MensajeResponse>() {
-            @Override
-            public void onResponse(@NonNull Call<MensajeResponse> call,
-                                   @NonNull Response<MensajeResponse> respuesta) {
-                if (Red.sesionExpirada(PerfilActivity.this, respuesta)) return;
-                btnEditar.setEnabled(true);
-                btnCancelar.setEnabled(true);
-                if (!respuesta.isSuccessful()) {
-                    mostrarError(Red.mensajeDeError(respuesta, getString(R.string.error_sin_conexion)));
-                    return;
-                }
-                usuario.nombre = nombre;
-                usuario.telefono = telefono;
-                new SessionManager(PerfilActivity.this).guardarNombre(nombre);
-                Red.mostrarNombre(PerfilActivity.this);
-                tvError.setVisibility(View.GONE);
-                modoEdicion(false);
-                Toast.makeText(PerfilActivity.this,
-                        R.string.perfil_actualizado, Toast.LENGTH_SHORT).show();
+        if (cambiaronDatos) {
+            Resultado<Void> resultado = PerfilServicio.editarPerfil(sesion.getToken(),
+                    new EditarPerfilRequest(nombre, telefono));
+            if (Pantalla.sesionExpirada(this, resultado)) return;
+            if (!resultado.esExito()) {
+                mostrarError(Pantalla.mensaje(this, resultado, R.string.error_interno));
+                return;
             }
+            usuario.setNombre(nombre);
+            usuario.setTelefono(telefono);
+            sesion.guardarNombre(nombre);
+            Pantalla.mostrarNombre(this);
+        }
 
-            @Override
-            public void onFailure(@NonNull Call<MensajeResponse> call, @NonNull Throwable t) {
-                btnEditar.setEnabled(true);
-                btnCancelar.setEnabled(true);
-                mostrarError(getString(R.string.error_sin_conexion));
+        if (fotoPendiente != null) {
+            Resultado<String> resultado = PerfilServicio.subirFoto(this, sesion.getToken(), fotoPendiente, TIPO_JPG);
+            if (Pantalla.sesionExpirada(this, resultado)) return;
+            if (!resultado.esExito()) {
+                mostrarError(Pantalla.mensaje(this, resultado, R.string.error_interno));
+                return;
             }
-        });
+            usuario.setRutaFoto(resultado.datos);
+            descartarFotoPendiente();
+        }
+
+        tvError.setVisibility(View.GONE);
+        modoEdicion(false);
+        Toast.makeText(this, R.string.perfil_actualizado, Toast.LENGTH_SHORT).show();
     }
 
     private void mostrarError(String mensaje) {
