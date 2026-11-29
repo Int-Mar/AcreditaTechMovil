@@ -42,7 +42,6 @@ import java.util.concurrent.Executors;
 
 public class PerfilActivity extends AppCompatActivity {
 
-    private static final int FONDO_BLOQUEADO = Color.parseColor("#D9D9D9");
     private static final int FONDO_EDITABLE = Color.WHITE;
     private static final String TIPO_JPG = "image/jpeg";
 
@@ -207,7 +206,7 @@ public class PerfilActivity extends AppCompatActivity {
         campo.setEnabled(activo);
         campo.setFocusable(activo);
         campo.setFocusableInTouchMode(activo);
-        campo.setBackgroundColor(activo ? FONDO_EDITABLE : FONDO_BLOQUEADO);
+        campo.setBackgroundColor(activo ? FONDO_EDITABLE : ContextCompat.getColor(campo.getContext(), R.color.gris_bloqueado));
     }
 
     private void elegirFoto() {

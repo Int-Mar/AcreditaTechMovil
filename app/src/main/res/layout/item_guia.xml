@@ -23,7 +23,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#386B90"
+            android:background="@color/azul_guia"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingStart="16dp"
@@ -40,7 +40,7 @@
                     android:id="@+id/txtGuiaNumero"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="#DDE7EF"
+                    android:textColor="@color/azul_claro"
                     android:textSize="12sp"
                     tools:text="Guía 1 de 5 · E-T1" />
 
@@ -79,7 +79,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
-                android:textColor="#1D3E5B"
+                android:textColor="@color/btn_general"
                 android:textSize="15sp"
                 android:textStyle="italic"
                 tools:text="Conceptos básicos de seguridad" />
@@ -91,7 +91,7 @@
                 android:ellipsize="end"
                 android:maxLines="3"
                 android:lineSpacingExtra="4dp"
-                android:textColor="#333333"
+                android:textColor="@color/texto_oscuro"
                 android:textSize="14sp"
                 tools:text="Texto de la guía…" />
 
@@ -100,7 +100,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:textColor="#78909C"
+                android:textColor="@color/gris_azulado"
                 android:textSize="12sp"
                 android:visibility="gone"
                 tools:text="Infografía sugerida: diagrama de tablero" />
@@ -111,7 +111,7 @@
                 android:layout_gravity="end"
                 android:layout_marginTop="8dp"
                 android:text="@string/guia_ver_completa"
-                android:textColor="#386B90"
+                android:textColor="@color/azul_guia"
                 android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>

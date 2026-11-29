@@ -59,7 +59,7 @@
                 android:maxLength="50"
                 android:maxLines="1"
                 android:textColor="?attr/appTextColor"
-                android:textColorHint="#78909C"
+                android:textColorHint="@color/gris_azulado"
                 android:textSize="14sp" />
 
             <ImageButton
@@ -127,7 +127,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/header_user_default"
-            android:textColor="#78909C"
+            android:textColor="@color/gris_azulado"
             android:textSize="14sp"
             android:fontFamily="sans-serif" />
     </LinearLayout>
@@ -170,7 +170,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/test_tecnico_title"
-                        android:textColor="#000000"
+                        android:textColor="@color/negro"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         android:fontFamily="sans-serif-medium" />
@@ -179,7 +179,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/guias_lee_tu_guia"
-                        android:textColor="#78909C"
+                        android:textColor="@color/gris_azulado"
                         android:textSize="12sp"
                         android:layout_marginBottom="14dp"
                         android:fontFamily="sans-serif" />
@@ -218,7 +218,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/test_ocupacional_title"
-                        android:textColor="#000000"
+                        android:textColor="@color/negro"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         android:fontFamily="sans-serif-medium" />
@@ -227,7 +227,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/guias_lee_tu_guia"
-                        android:textColor="#78909C"
+                        android:textColor="@color/gris_azulado"
                         android:textSize="12sp"
                         android:layout_marginBottom="14dp"
                         android:fontFamily="sans-serif" />
@@ -273,7 +273,7 @@
         android:layout_marginTop="32dp"
         android:gravity="center"
         android:text="@string/buscar_sin_resultados"
-        android:textColor="#78909C"
+        android:textColor="@color/gris_azulado"
         android:textSize="14sp"
         android:visibility="gone"
         app:layout_constraintTop_toBottomOf="@id/layoutUserTitle"

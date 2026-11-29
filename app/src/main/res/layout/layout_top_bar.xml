@@ -19,7 +19,7 @@
         android:layout_marginStart="8dp"
         android:fontFamily="serif"
         android:text="@string/app_name"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/blanco"
         android:textSize="18sp"
         android:textStyle="bold" />
 

@@ -12,4 +12,31 @@
     <color name="light_card_bg">#FFFFFF</color>        <!-- Tarjetas blancas -->
     <color name="light_text_main">#1B2E3C</color>      <!-- Texto oscuro para buen contraste -->
     <color name="btn_general">#1D3E5B</color>          <!-- Color de botones -->
+
+    <color name="amarillo_estrella">#FFC107</color>
+    <color name="amarillo_suave">#FFF176</color>
+    <color name="azul_claro">#DDE7EF</color>
+    <color name="azul_degradado">#365164</color>
+    <color name="azul_guia">#386B90</color>
+    <color name="azul_oscuro">#253A49</color>
+    <color name="azul_profundo">#13354E</color>
+    <color name="blanco">#FFFFFF</color>
+    <color name="blanco_translucido">#33FFFFFF</color>
+    <color name="fondo_translucido">#B8253A49</color>
+    <color name="gris_azulado">#78909C</color>
+    <color name="gris_azulado_claro">#B0BEC5</color>
+    <color name="gris_bloqueado">#D9D9D9</color>
+    <color name="gris_claro">#E0E0E0</color>
+    <color name="gris_hint">#888888</color>
+    <color name="gris_medio">#757575</color>
+    <color name="gris_oscuro">#555555</color>
+    <color name="gris_progreso">#D6DEE5</color>
+    <color name="naranja">#F7931E</color>
+    <color name="negro">#000000</color>
+    <color name="rojo_error">#D32F2F</color>
+    <color name="rojo_oscuro">#6D0A0A</color>
+    <color name="rojo_suave">#EF9A9A</color>
+    <color name="rosa_claro">#FFCDD2</color>
+    <color name="texto_oscuro">#333333</color>
+    <color name="verde_suave">#81C784</color>
 </resources>

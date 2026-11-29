@@ -107,7 +107,7 @@
                 android:textColor="@android:color/white"
                 android:textAllCaps="false"
                 android:fontFamily="sans-serif-medium"
-                android:backgroundTint="#1D3E5B"
+                android:backgroundTint="@color/btn_general"
                 app:cornerRadius="8dp" />
 
         </LinearLayout>
@@ -139,4 +139,4 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
