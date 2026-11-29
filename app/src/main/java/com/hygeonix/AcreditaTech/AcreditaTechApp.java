@@ -8,7 +8,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.hygeonix.AcreditaTech.database.AcreditaDbHelper;
-import com.hygeonix.AcreditaTech.servicio.AuthServicio;
+import com.hygeonix.AcreditaTech.util.AuthServicio;
 import com.hygeonix.AcreditaTech.util.BarrasSistema;
 import com.hygeonix.AcreditaTech.util.TemaManager;
 

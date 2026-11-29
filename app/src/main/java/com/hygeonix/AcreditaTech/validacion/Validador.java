@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 /**
  * Mensajes de error para la pantalla, con las mismas reglas de {@link Validaciones}
  * (traducidas de seguridad/validaciones.js del backend). Sirven para avisar al
- * instante mientras la persona escribe; los servicios (paquete servicio) siempre
+ * instante mientras la persona escribe; los servicios (clases *Servicio en util) siempre
  * hacen la validación final, igual que lo hacía el servidor.
  *
  * Cada método regresa null si el valor es válido, o el id del mensaje de error

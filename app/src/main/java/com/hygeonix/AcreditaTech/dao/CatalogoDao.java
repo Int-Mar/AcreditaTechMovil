@@ -1,4 +1,4 @@
-package com.hygeonix.AcreditaTech.database;
+package com.hygeonix.AcreditaTech.dao;
 
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
@@ -9,6 +9,8 @@ import com.hygeonix.AcreditaTech.modelo.Catalogo;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.hygeonix.AcreditaTech.database.AcreditaDbHelper;
+import com.hygeonix.AcreditaTech.database.ContratoBD;
 
 /** Todo el SQL de los catálogos de alcaldías (calcaldia) y oficios (coficio). */
 public class CatalogoDao {

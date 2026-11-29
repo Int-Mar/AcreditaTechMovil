@@ -4,8 +4,9 @@ import android.content.ContentValues;
 import android.database.sqlite.SQLiteDatabase;
 
 import com.hygeonix.AcreditaTech.modelo.Guia;
-import com.hygeonix.AcreditaTech.servicio.Cifrado;
-import com.hygeonix.AcreditaTech.servicio.Reglas;
+import com.hygeonix.AcreditaTech.util.Cifrado;
+import com.hygeonix.AcreditaTech.util.Reglas;
+import com.hygeonix.AcreditaTech.dao.GuiaDao;
 
 /**
  * Datos con los que nace la base de datos (solo corre una vez, desde

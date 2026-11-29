@@ -1,4 +1,4 @@
-package com.hygeonix.AcreditaTech.database;
+package com.hygeonix.AcreditaTech.dao;
 
 import android.content.ContentValues;
 import android.database.Cursor;
@@ -6,6 +6,8 @@ import android.database.sqlite.SQLiteDatabase;
 
 import com.hygeonix.AcreditaTech.database.ContratoBD.TablaConstancias;
 import com.hygeonix.AcreditaTech.modelo.PreConstancia;
+import com.hygeonix.AcreditaTech.database.AcreditaDbHelper;
+import com.hygeonix.AcreditaTech.database.ContratoBD;
 
 /** Todo el SQL de la tabla de Pre-Constancias (mpre_constancia). */
 public class ConstanciaDao {

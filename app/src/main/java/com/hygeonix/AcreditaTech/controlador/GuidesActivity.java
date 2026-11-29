@@ -6,7 +6,7 @@ import android.widget.Button;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.hygeonix.AcreditaTech.R;
-import com.hygeonix.AcreditaTech.servicio.Reglas;
+import com.hygeonix.AcreditaTech.util.Reglas;
 
 public class GuidesActivity extends AppCompatActivity {
 

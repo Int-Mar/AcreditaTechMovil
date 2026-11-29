@@ -1,9 +1,9 @@
-package com.hygeonix.AcreditaTech.servicio;
+package com.hygeonix.AcreditaTech.util;
 
 import com.hygeonix.AcreditaTech.R;
-import com.hygeonix.AcreditaTech.database.ConstanciaDao;
-import com.hygeonix.AcreditaTech.database.EvaluacionDao;
-import com.hygeonix.AcreditaTech.database.UsuarioDao;
+import com.hygeonix.AcreditaTech.dao.ConstanciaDao;
+import com.hygeonix.AcreditaTech.dao.EvaluacionDao;
+import com.hygeonix.AcreditaTech.dao.UsuarioDao;
 import com.hygeonix.AcreditaTech.modelo.ConstanciaResponse;
 import com.hygeonix.AcreditaTech.modelo.DatosConstancia;
 import com.hygeonix.AcreditaTech.modelo.Evaluacion;

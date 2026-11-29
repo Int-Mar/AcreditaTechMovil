@@ -1,4 +1,4 @@
-package com.hygeonix.AcreditaTech.servicio;
+package com.hygeonix.AcreditaTech.util;
 
 import java.util.HashMap;
 import java.util.Iterator;

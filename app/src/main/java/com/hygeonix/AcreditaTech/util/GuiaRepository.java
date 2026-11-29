@@ -1,4 +1,4 @@
-package com.hygeonix.AcreditaTech.repository;
+package com.hygeonix.AcreditaTech.util;
 
 import android.content.Context;
 import android.os.Handler;
@@ -8,9 +8,6 @@ import androidx.annotation.NonNull;
 
 import com.hygeonix.AcreditaTech.modelo.Guia;
 import com.hygeonix.AcreditaTech.modelo.GuiasResponse;
-import com.hygeonix.AcreditaTech.servicio.GuiaServicio;
-import com.hygeonix.AcreditaTech.servicio.Resultado;
-import com.hygeonix.AcreditaTech.util.SessionManager;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;

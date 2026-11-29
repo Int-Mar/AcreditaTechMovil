@@ -3,7 +3,6 @@ package com.hygeonix.AcreditaTech.util;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import com.hygeonix.AcreditaTech.servicio.AuthServicio;
 
 /** Guarda el token de sesión, el nombre y el oficio del trabajador en el teléfono. */
 public class SessionManager {

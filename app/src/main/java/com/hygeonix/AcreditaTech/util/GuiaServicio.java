@@ -1,9 +1,9 @@
-package com.hygeonix.AcreditaTech.servicio;
+package com.hygeonix.AcreditaTech.util;
 
 import com.hygeonix.AcreditaTech.R;
-import com.hygeonix.AcreditaTech.database.EvaluacionDao;
-import com.hygeonix.AcreditaTech.database.GuiaDao;
-import com.hygeonix.AcreditaTech.database.UsuarioDao;
+import com.hygeonix.AcreditaTech.dao.EvaluacionDao;
+import com.hygeonix.AcreditaTech.dao.GuiaDao;
+import com.hygeonix.AcreditaTech.dao.UsuarioDao;
 import com.hygeonix.AcreditaTech.modelo.Evaluacion;
 import com.hygeonix.AcreditaTech.modelo.Guia;
 import com.hygeonix.AcreditaTech.modelo.GuiasResponse;

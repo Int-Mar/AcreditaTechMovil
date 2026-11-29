@@ -1,4 +1,4 @@
-package com.hygeonix.AcreditaTech.database;
+package com.hygeonix.AcreditaTech.dao;
 
 import android.content.ContentValues;
 import android.database.Cursor;
@@ -9,6 +9,8 @@ import com.hygeonix.AcreditaTech.modelo.Guia;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.hygeonix.AcreditaTech.database.AcreditaDbHelper;
+import com.hygeonix.AcreditaTech.database.ContratoBD;
 
 /** Todo el SQL de la tabla de guías (ctutorial). */
 public class GuiaDao {
@@ -59,7 +61,7 @@ public class GuiaDao {
     }
 
     /** Los valores de una guía listos para insertarla (también los usa DatosIniciales). */
-    static ContentValues aValores(Guia guia) {
+    public static ContentValues aValores(Guia guia) {
         ContentValues valores = new ContentValues();
         valores.put(TablaGuias.ID_OFICIO, guia.getIdOficio());
         valores.put(TablaGuias.ID_TIPO, guia.getIdTipoEvaluacion());

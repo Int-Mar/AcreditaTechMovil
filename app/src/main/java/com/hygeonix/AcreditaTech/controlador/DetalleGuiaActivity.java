@@ -13,9 +13,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.hygeonix.AcreditaTech.R;
 import com.hygeonix.AcreditaTech.adaptador.GuiaAdapter;
 import com.hygeonix.AcreditaTech.modelo.Guia;
-import com.hygeonix.AcreditaTech.repository.GuiaRepository;
-import com.hygeonix.AcreditaTech.servicio.Reglas;
-import com.hygeonix.AcreditaTech.servicio.Resultado;
+import com.hygeonix.AcreditaTech.util.GuiaRepository;
+import com.hygeonix.AcreditaTech.util.Reglas;
+import com.hygeonix.AcreditaTech.util.Resultado;
 import com.hygeonix.AcreditaTech.util.Pantalla;
 
 import java.util.List;

@@ -9,7 +9,7 @@ package com.hygeonix.AcreditaTech.database;
  * que la app no ocupa (ficha de salud, preguntas, opciones, respuestas) no se
  * copió.
  *
- * Todo el SQL vive en este paquete (database). Las pantallas nunca lo ven.
+ * Aquí solo están los nombres de tablas y columnas; las consultas están en el paquete dao.
  */
 public final class ContratoBD {
 

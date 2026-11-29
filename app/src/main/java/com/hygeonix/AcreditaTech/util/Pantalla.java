@@ -10,7 +10,6 @@ import androidx.annotation.StringRes;
 
 import com.hygeonix.AcreditaTech.R;
 import com.hygeonix.AcreditaTech.controlador.LoginActivity;
-import com.hygeonix.AcreditaTech.servicio.Resultado;
 
 /** Ayudas comunes para las pantallas que llaman a los servicios. */
 public final class Pantalla {

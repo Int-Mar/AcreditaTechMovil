@@ -1,4 +1,4 @@
-package com.hygeonix.AcreditaTech.database;
+package com.hygeonix.AcreditaTech.dao;
 
 import android.content.ContentValues;
 import android.database.Cursor;
@@ -8,6 +8,8 @@ import com.hygeonix.AcreditaTech.database.ContratoBD.TablaAlcaldias;
 import com.hygeonix.AcreditaTech.database.ContratoBD.TablaOficios;
 import com.hygeonix.AcreditaTech.database.ContratoBD.TablaUsuarios;
 import com.hygeonix.AcreditaTech.modelo.Usuario;
+import com.hygeonix.AcreditaTech.database.AcreditaDbHelper;
+import com.hygeonix.AcreditaTech.database.ContratoBD;
 
 /** Todo el SQL de la tabla de usuarios (musuario). */
 public class UsuarioDao {

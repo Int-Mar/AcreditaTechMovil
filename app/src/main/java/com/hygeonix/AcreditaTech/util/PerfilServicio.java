@@ -1,13 +1,12 @@
-package com.hygeonix.AcreditaTech.servicio;
+package com.hygeonix.AcreditaTech.util;
 
 import android.content.Context;
 
 import com.hygeonix.AcreditaTech.R;
-import com.hygeonix.AcreditaTech.database.UsuarioDao;
+import com.hygeonix.AcreditaTech.dao.UsuarioDao;
 import com.hygeonix.AcreditaTech.modelo.EditarPerfilRequest;
 import com.hygeonix.AcreditaTech.modelo.PerfilResponse;
 import com.hygeonix.AcreditaTech.modelo.Usuario;
-import com.hygeonix.AcreditaTech.util.FotoPerfil;
 import com.hygeonix.AcreditaTech.validacion.Validaciones;
 
 import java.io.File;

@@ -1,4 +1,4 @@
-package com.hygeonix.AcreditaTech.database;
+package com.hygeonix.AcreditaTech.dao;
 
 import android.content.ContentValues;
 import android.database.Cursor;
@@ -11,6 +11,8 @@ import com.hygeonix.AcreditaTech.modelo.Evaluacion;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import com.hygeonix.AcreditaTech.database.AcreditaDbHelper;
+import com.hygeonix.AcreditaTech.database.ContratoBD;
 
 /** Todo el SQL de la tabla de evaluaciones (eevaluacion). */
 public class EvaluacionDao {

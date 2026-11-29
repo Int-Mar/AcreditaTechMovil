@@ -1,4 +1,4 @@
-package com.hygeonix.AcreditaTech.servicio;
+package com.hygeonix.AcreditaTech.util;
 
 /** Reglas del negocio de AcreditaTech (reglas.js del backend). */
 public final class Reglas {

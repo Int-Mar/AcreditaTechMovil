@@ -11,9 +11,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.hygeonix.AcreditaTech.R;
 import com.hygeonix.AcreditaTech.modelo.AvanceResponse;
 import com.hygeonix.AcreditaTech.modelo.PerfilResponse;
-import com.hygeonix.AcreditaTech.servicio.AvanceServicio;
-import com.hygeonix.AcreditaTech.servicio.PerfilServicio;
-import com.hygeonix.AcreditaTech.servicio.Resultado;
+import com.hygeonix.AcreditaTech.util.AvanceServicio;
+import com.hygeonix.AcreditaTech.util.PerfilServicio;
+import com.hygeonix.AcreditaTech.util.Resultado;
 import com.hygeonix.AcreditaTech.util.Pantalla;
 import com.hygeonix.AcreditaTech.util.SessionManager;
 

@@ -7,7 +7,7 @@ import android.os.Looper;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.hygeonix.AcreditaTech.R;
-import com.hygeonix.AcreditaTech.servicio.AuthServicio;
+import com.hygeonix.AcreditaTech.util.AuthServicio;
 import com.hygeonix.AcreditaTech.util.SessionManager;
 
 public class MainActivity extends AppCompatActivity {

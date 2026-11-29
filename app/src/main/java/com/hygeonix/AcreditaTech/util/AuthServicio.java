@@ -1,11 +1,11 @@
-package com.hygeonix.AcreditaTech.servicio;
+package com.hygeonix.AcreditaTech.util;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 
 import com.hygeonix.AcreditaTech.R;
-import com.hygeonix.AcreditaTech.database.CatalogoDao;
-import com.hygeonix.AcreditaTech.database.UsuarioDao;
+import com.hygeonix.AcreditaTech.dao.CatalogoDao;
+import com.hygeonix.AcreditaTech.dao.UsuarioDao;
 import com.hygeonix.AcreditaTech.modelo.Catalogo;
 import com.hygeonix.AcreditaTech.modelo.LoginRequest;
 import com.hygeonix.AcreditaTech.modelo.LoginResponse;
@@ -24,7 +24,7 @@ import java.util.Map;
  * Acceso: iniciar sesión, registro, catálogos y revisar la sesión.
  * Traducción de controladores/acceso_controlador.js y seguridad/sesion.js.
  *
- * Los usuarios se buscan en SQLite (database/UsuarioDao).
+ * Los usuarios se buscan en SQLite (dao/UsuarioDao).
  *
  * En el backend la sesión era un token JWT firmado. Aquí es un texto al azar que
  * se guarda junto con el id del usuario y la hora en que vence (8 horas). Las

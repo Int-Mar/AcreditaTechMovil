@@ -13,7 +13,7 @@ import android.database.sqlite.SQLiteOpenHelper;
  * prueba). Las siguientes veces solo la abre.
  *
  * Hay UNA sola instancia para toda la app (se inicia en AcreditaTechApp).
- * Solo los DAOs de este paquete la usan.
+ * Solo los DAOs (paquete dao) la usan.
  */
 public final class AcreditaDbHelper extends SQLiteOpenHelper {
 
@@ -30,7 +30,7 @@ public final class AcreditaDbHelper extends SQLiteOpenHelper {
     }
 
     /** La base ya iniciada. La usan los DAOs. */
-    static synchronized AcreditaDbHelper obtener() {
+    public static synchronized AcreditaDbHelper obtener() {
         if (instancia == null) {
             throw new IllegalStateException("Llama a AcreditaDbHelper.iniciar() en AcreditaTechApp");
         }

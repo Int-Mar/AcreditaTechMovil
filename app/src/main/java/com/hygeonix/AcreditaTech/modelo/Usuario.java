@@ -1,7 +1,7 @@
 package com.hygeonix.AcreditaTech.modelo;
 
 /**
- * Un usuario (tabla musuario). Se guarda en SQLite (database/UsuarioDao).
+ * Un usuario (tabla musuario). Se guarda en SQLite (dao/UsuarioDao).
  *
  * PerfilServicio.verPerfil regresa una copia SIN la contraseña, igual que el
  * SELECT del backend, que nunca la mandaba.
