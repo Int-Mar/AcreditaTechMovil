@@ -52,6 +52,8 @@ public final class AcreditaDbHelper extends SQLiteOpenHelper {
     public void onCreate(SQLiteDatabase bd) {
         bd.execSQL(ContratoBD.TablaAlcaldias.CREAR);
         bd.execSQL(ContratoBD.TablaOficios.CREAR);
+        bd.execSQL(ContratoBD.TablaTiposUsuario.CREAR);
+        bd.execSQL(ContratoBD.TablaTiposEvaluacion.CREAR);
         bd.execSQL(ContratoBD.TablaUsuarios.CREAR);
         bd.execSQL(ContratoBD.TablaEvaluaciones.CREAR);
         bd.execSQL(ContratoBD.TablaGuias.CREAR);
@@ -70,6 +72,8 @@ public final class AcreditaDbHelper extends SQLiteOpenHelper {
         bd.execSQL("DROP TABLE IF EXISTS " + ContratoBD.TablaGuias.TABLA);
         bd.execSQL("DROP TABLE IF EXISTS " + ContratoBD.TablaEvaluaciones.TABLA);
         bd.execSQL("DROP TABLE IF EXISTS " + ContratoBD.TablaUsuarios.TABLA);
+        bd.execSQL("DROP TABLE IF EXISTS " + ContratoBD.TablaTiposEvaluacion.TABLA);
+        bd.execSQL("DROP TABLE IF EXISTS " + ContratoBD.TablaTiposUsuario.TABLA);
         bd.execSQL("DROP TABLE IF EXISTS " + ContratoBD.TablaOficios.TABLA);
         bd.execSQL("DROP TABLE IF EXISTS " + ContratoBD.TablaAlcaldias.TABLA);
         onCreate(bd);

@@ -58,6 +58,16 @@ final class DatosIniciales {
                 CARPINTERIA, "Carpintería");
         insertarCatalogo(bd, ContratoBD.TablaOficios.TABLA, ContratoBD.TablaOficios.ID, ContratoBD.TablaOficios.NOMBRE,
                 4, "Albañilería");
+
+        insertarCatalogo(bd, ContratoBD.TablaTiposUsuario.TABLA, ContratoBD.TablaTiposUsuario.ID, ContratoBD.TablaTiposUsuario.TIPO,
+                Reglas.ROL_TRABAJADOR, "Trabajador");
+        insertarCatalogo(bd, ContratoBD.TablaTiposUsuario.TABLA, ContratoBD.TablaTiposUsuario.ID, ContratoBD.TablaTiposUsuario.TIPO,
+                Reglas.ROL_ADMINISTRADOR, "Administrador");
+
+        insertarCatalogo(bd, ContratoBD.TablaTiposEvaluacion.TABLA, ContratoBD.TablaTiposEvaluacion.ID, ContratoBD.TablaTiposEvaluacion.NOMBRE,
+                Reglas.TIPO_TECNICA, "Evaluación Técnica");
+        insertarCatalogo(bd, ContratoBD.TablaTiposEvaluacion.TABLA, ContratoBD.TablaTiposEvaluacion.ID, ContratoBD.TablaTiposEvaluacion.NOMBRE,
+                Reglas.TIPO_SALUD, "Salud Ocupacional");
     }
 
     private static void insertarCatalogo(SQLiteDatabase bd, String tabla, String columnaId,

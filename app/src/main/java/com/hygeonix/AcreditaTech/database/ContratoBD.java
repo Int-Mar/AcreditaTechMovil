@@ -3,8 +3,11 @@ package com.hygeonix.AcreditaTech.database;
 /**
  * Nombres de las tablas y columnas de la base de datos SQLite de la app, y las
  * sentencias para crearlas. Son los mismos nombres que la base original del
- * proyecto (PostgreSQL: calcaldia, coficio, musuario, eevaluacion, ctutorial,
- * mpre_constancia), para que sea fácil compararlas.
+ * proyecto (PostgreSQL: calcaldia, coficio, ctipo_usuario, ctipo_evaluacion,
+ * musuario, eevaluacion, ctutorial, mpre_constancia), para que sea fácil
+ * compararlas. Solo están las tablas y columnas que la app usa; lo de la web
+ * que la app no ocupa (ficha de salud, preguntas, opciones, respuestas) no se
+ * copió.
  *
  * Todo el SQL vive en este paquete (database). Las pantallas nunca lo ven.
  */
@@ -38,6 +41,32 @@ public final class ContratoBD {
         private TablaOficios() { }
     }
 
+    /** Catálogo de tipos de usuario: 1 Trabajador, 2 Administrador. */
+    public static final class TablaTiposUsuario {
+        public static final String TABLA = "ctipo_usuario";
+        public static final String ID = "id_tipo_usuario";
+        public static final String TIPO = "tipo";
+
+        static final String CREAR = "CREATE TABLE " + TABLA + " ("
+                + ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + TIPO + " TEXT NOT NULL)";
+
+        private TablaTiposUsuario() { }
+    }
+
+    /** Catálogo de tipos de evaluación: 1 Evaluación Técnica, 2 Salud Ocupacional. */
+    public static final class TablaTiposEvaluacion {
+        public static final String TABLA = "ctipo_evaluacion";
+        public static final String ID = "id_tipo_evaluacion";
+        public static final String NOMBRE = "nombre";
+
+        static final String CREAR = "CREATE TABLE " + TABLA + " ("
+                + ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + NOMBRE + " TEXT NOT NULL)";
+
+        private TablaTiposEvaluacion() { }
+    }
+
     /** Usuarios (trabajadores y administradores). */
     public static final class TablaUsuarios {
         public static final String TABLA = "musuario";
@@ -56,7 +85,7 @@ public final class ContratoBD {
 
         static final String CREAR = "CREATE TABLE " + TABLA + " ("
                 + ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
-                + ID_TIPO_USUARIO + " INTEGER NOT NULL, "
+                + ID_TIPO_USUARIO + " INTEGER NOT NULL REFERENCES " + TablaTiposUsuario.TABLA + "(" + TablaTiposUsuario.ID + "), "
                 + ID_ALCALDIA + " INTEGER NOT NULL REFERENCES " + TablaAlcaldias.TABLA + "(" + TablaAlcaldias.ID + "), "
                 + ID_OFICIO + " INTEGER NOT NULL REFERENCES " + TablaOficios.TABLA + "(" + TablaOficios.ID + "), "
                 + NOMBRE + " TEXT NOT NULL, "
@@ -86,7 +115,7 @@ public final class ContratoBD {
         static final String CREAR = "CREATE TABLE " + TABLA + " ("
                 + ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + ID_USUARIO + " INTEGER NOT NULL REFERENCES " + TablaUsuarios.TABLA + "(" + TablaUsuarios.ID + ") ON DELETE CASCADE, "
-                + TIPO + " INTEGER NOT NULL, "
+                + TIPO + " INTEGER NOT NULL REFERENCES " + TablaTiposEvaluacion.TABLA + "(" + TablaTiposEvaluacion.ID + "), "
                 + CALIFICACION + " REAL NOT NULL DEFAULT 0, "
                 + ESTADO + " TEXT NOT NULL DEFAULT 'Pendiente', "
                 + INTENTOS + " INTEGER NOT NULL DEFAULT 0, "
@@ -110,7 +139,7 @@ public final class ContratoBD {
 
         static final String CREAR = "CREATE TABLE " + TABLA + " ("
                 + ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
-                + ID_TIPO + " INTEGER NOT NULL, "
+                + ID_TIPO + " INTEGER NOT NULL REFERENCES " + TablaTiposEvaluacion.TABLA + "(" + TablaTiposEvaluacion.ID + "), "
                 + ID_OFICIO + " INTEGER NOT NULL REFERENCES " + TablaOficios.TABLA + "(" + TablaOficios.ID + "), "
                 + CODIGO + " TEXT NOT NULL, "
                 + CODIGO_TEMA + " TEXT NOT NULL, "
