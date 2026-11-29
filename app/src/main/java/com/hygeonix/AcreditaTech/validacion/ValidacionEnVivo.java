@@ -16,6 +16,8 @@ public final class ValidacionEnVivo {
     private boolean tocado = false;
     private boolean activo = true;
 
+    // Conecta un campo de texto con su mensaje de error y con la regla que lo revisa. Cada vez que el usuario
+    // escribe, o cuando sale del campo, revisa lo escrito y muestra u oculta el error.
     public ValidacionEnVivo(EditText campo, TextView error, Function<String, Integer> regla) {
         this.campo = campo;
         this.error = error;
@@ -40,11 +42,15 @@ public final class ValidacionEnVivo {
         });
     }
 
+    // Revisa el campo aunque el usuario no lo haya tocado y dice si está bien. Se usa al presionar el botón
+    // de guardar o enviar.
     public boolean validar() {
         tocado = true;
         return revisar();
     }
 
+    // Escribe un texto en el campo sin que se revise ni salga el error, por ejemplo al cargar los datos
+    // guardados.
     public void ponerTexto(String texto) {
         activo = false;
         campo.setText(texto);
@@ -53,11 +59,14 @@ public final class ValidacionEnVivo {
         ocultar();
     }
 
+    // Borra y esconde el mensaje de error.
     public void ocultar() {
         error.setText("");
         error.setVisibility(View.GONE);
     }
 
+    // Revisa lo que tiene escrito el campo con su regla. Si está bien, o el usuario todavía no lo toca,
+    // esconde el error. Si está mal, muestra el mensaje que corresponde.
     private boolean revisar() {
         Integer mensaje = regla.apply(campo.getText().toString());
         if (mensaje == null || !tocado) {

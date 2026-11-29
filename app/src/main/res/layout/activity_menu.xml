@@ -48,7 +48,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/user_panel_subtitle"
-                android:textColor="#78909C"
+                android:textColor="@color/gris_azulado"
                 android:textSize="14sp"
                 android:layout_marginBottom="16dp" />
 
@@ -72,7 +72,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/avance_cargando"
-                        android:textColor="#000000"
+                        android:textColor="@color/negro"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -91,7 +91,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:textColor="#78909C"
+                        android:textColor="@color/gris_azulado"
                         android:textSize="13sp" />
 
                     <TextView
@@ -99,14 +99,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:textColor="#000000"
+                        android:textColor="@color/negro"
                         android:textSize="13sp" />
 
                     <TextView
                         android:id="@+id/txtEstadoSalud"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="#000000"
+                        android:textColor="@color/negro"
                         android:textSize="13sp" />
 
                 </LinearLayout>
@@ -131,7 +131,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/test_tecnico_title"
-                        android:textColor="#000000"
+                        android:textColor="@color/negro"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -139,7 +139,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/test_visualize_desc"
-                        android:textColor="#78909C"
+                        android:textColor="@color/gris_azulado"
                         android:textSize="13sp"
                         android:layout_marginBottom="12dp" />
 
@@ -176,7 +176,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/test_ocupacional_title"
-                        android:textColor="#000000"
+                        android:textColor="@color/negro"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -184,7 +184,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/test_visualize_desc"
-                        android:textColor="#78909C"
+                        android:textColor="@color/gris_azulado"
                         android:textSize="13sp"
                         android:layout_marginBottom="12dp" />
 

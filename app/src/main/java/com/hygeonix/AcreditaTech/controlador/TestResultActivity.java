@@ -31,6 +31,8 @@ public class TestResultActivity extends AppCompatActivity {
     private TextView txtFeedbackMensaje;
     private View cajaPuntaje;
 
+    // Al abrir la pantalla de resultados, revisa de qué prueba se trata y pone el título que toca. Mientras
+    // tanto muestra que está cargando. Si le mandaron el avance, lo muestra de una vez; si no, lo pide.
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -71,6 +73,8 @@ public class TestResultActivity extends AppCompatActivity {
         }
     }
 
+    // Pide el avance del usuario. Si la sesión venció, lo manda a iniciar sesión; si hubo un error, lo
+    // muestra; si salió bien, lo enseña.
     private void cargar() {
         Resultado<AvanceResponse> resultado =
                 AvanceServicio.verAvance(new SessionManager(this).getToken());
@@ -82,6 +86,9 @@ public class TestResultActivity extends AppCompatActivity {
         mostrar(resultado.datos);
     }
 
+    // Llena la pantalla según la prueba. En la técnica muestra los puntos, el estado y los intentos. En la de
+    // salud muestra si está apto y los intentos. En la general muestra el porcentaje y qué le falta. En todos
+    // los casos pone el mensaje y el color que corresponden.
     private void mostrar(AvanceResponse avance) {
         AvanceResponse.Prueba tecnica = avance.getTecnica();
         AvanceResponse.Prueba salud = avance.getSalud();
@@ -119,6 +126,8 @@ public class TestResultActivity extends AppCompatActivity {
         }
     }
 
+    // Pinta el recuadro del resultado y pone su mensaje: amarillo si todavía no hace la prueba, verde si la
+    // aprobó y rojo si no la aprobó.
     private void retroalimentacion(boolean aprobada, boolean sinHacer,
                                    String mensajeBien, String mensajeMal) {
         if (sinHacer) {
@@ -136,10 +145,12 @@ public class TestResultActivity extends AppCompatActivity {
         }
     }
 
+    // Dice si una prueba todavía no se ha hecho.
     private static boolean pendiente(AvanceResponse.Prueba p) {
         return p.getEstado() == null || "Pendiente".equals(p.getEstado());
     }
 
+    // Regresa el estado de una prueba; si no tiene, regresa la palabra pendiente.
     private String textoEstado(AvanceResponse.Prueba p) {
         return p.getEstado() != null ? p.getEstado() : getString(R.string.estado_pendiente);
     }

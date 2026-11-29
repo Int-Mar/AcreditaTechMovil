@@ -12,6 +12,8 @@ import com.hygeonix.AcreditaTech.util.SessionManager;
 
 public class MainActivity extends AppCompatActivity {
 
+    // Muestra la pantalla de bienvenida por dos segundos. Luego revisa si hay una sesión activa: si la hay,
+    // abre el menú; si no, borra lo que quedara guardado y abre los términos y condiciones.
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

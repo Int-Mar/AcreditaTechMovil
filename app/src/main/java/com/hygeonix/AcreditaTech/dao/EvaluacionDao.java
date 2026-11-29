@@ -24,19 +24,26 @@ public class EvaluacionDao {
 
     private final AcreditaDbHelper baseDatos = AcreditaDbHelper.obtener();
 
+    // Trae todas las evaluaciones del usuario, de la más nueva a la más vieja. Las revisa una por una, las
+    // guarda en una lista y al final cierra la lectura.
     public List<Evaluacion> listarDeUsuario(int idUsuario) {
         List<Evaluacion> evaluaciones = new ArrayList<>();
         SQLiteDatabase bd = baseDatos.getReadableDatabase();
-        try (Cursor fila = bd.query(TablaEvaluaciones.TABLA, COLUMNAS,
+        Cursor fila = bd.query(TablaEvaluaciones.TABLA, COLUMNAS,
                 TablaEvaluaciones.ID_USUARIO + " = ?", new String[]{String.valueOf(idUsuario)},
-                null, null, TablaEvaluaciones.ID + " DESC")) {
+                null, null, TablaEvaluaciones.ID + " DESC");
+        try {
             while (fila.moveToNext()) {
                 evaluaciones.add(leer(fila));
             }
+        } finally {
+            fila.close();
         }
         return evaluaciones;
     }
 
+    // Regresa a cero todas las evaluaciones del usuario: sin calificación, como pendientes, sin intentos y
+    // sin temas débiles.
     public void reiniciarDeUsuario(int idUsuario, String estadoPendiente) {
         ContentValues valores = new ContentValues();
         valores.put(TablaEvaluaciones.CALIFICACION, 0);
@@ -47,6 +54,8 @@ public class EvaluacionDao {
                 TablaEvaluaciones.ID_USUARIO + " = ?", new String[]{String.valueOf(idUsuario)});
     }
 
+    // Convierte la fila que se está leyendo en una evaluación. Los temas débiles vienen juntos separados por
+    // comas, así que los separa en una lista.
     private static Evaluacion leer(Cursor fila) {
         Evaluacion evaluacion = new Evaluacion(
                 Cursores.entero(fila, TablaEvaluaciones.ID_USUARIO),

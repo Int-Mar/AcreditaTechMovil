@@ -27,6 +27,7 @@ public final class AuthServicio {
         final int idTipoUsuario;
         final long vence;
 
+        // Crea una sesión guardando quién es el usuario, qué tipo de usuario es y hasta cuándo dura.
         Sesion(int idUsuario, int idTipoUsuario, long vence) {
             this.idUsuario = idUsuario;
             this.idTipoUsuario = idTipoUsuario;
@@ -38,6 +39,7 @@ public final class AuthServicio {
         public final List<Catalogo> alcaldias;
         public final List<Catalogo> oficios;
 
+        // Junta en un solo paquete la lista de alcaldías y la lista de oficios.
         Catalogos(List<Catalogo> alcaldias, List<Catalogo> oficios) {
             this.alcaldias = alcaldias;
             this.oficios = oficios;
@@ -50,8 +52,12 @@ public final class AuthServicio {
 
     private static final LimiteIntentos LIMITE_LOGIN = new LimiteIntentos(15 * 60 * 1000, 10);
 
+    // Este constructor es privado para que nadie cree objetos de esta clase, porque solo se usan sus métodos
+    // directamente.
     private AuthServicio() { }
 
+    // Al abrir la app, lee las sesiones que se guardaron en el teléfono y las vuelve a cargar en memoria. Si
+    // alguna está dañada, la borra.
     public static synchronized void iniciar(Context contexto) {
         sesionesGuardadas = contexto.getApplicationContext()
                 .getSharedPreferences(ARCHIVO_SESIONES, Context.MODE_PRIVATE);
@@ -68,6 +74,8 @@ public final class AuthServicio {
         }
     }
 
+    // Guarda una sesión nueva en memoria y también en el teléfono, para que siga activa aunque se cierre la
+    // app.
     private static void guardarSesion(String token, Sesion sesion) {
         SESIONES.put(token, sesion);
         if (sesionesGuardadas != null) {
@@ -77,11 +85,15 @@ public final class AuthServicio {
         }
     }
 
+    // Quita una sesión de la memoria y del teléfono.
     private static void borrarSesion(String token) {
         SESIONES.remove(token);
         if (sesionesGuardadas != null) sesionesGuardadas.edit().remove(token).apply();
     }
 
+    // Revisa que el correo y la contraseña vengan escritos y que no se haya intentado entrar demasiadas
+    // veces. Luego busca al usuario por su correo y compara la contraseña. Si todo está bien, crea una llave
+    // de sesión al azar, la guarda y la regresa; si no, regresa un mensaje de error.
     public static synchronized Resultado<LoginResponse> iniciarSesion(LoginRequest datos) {
         if (datos == null || !Validaciones.esTexto(datos.getCorreo()) || !Validaciones.esTexto(datos.getContrasena())
                 || datos.getCorreo().trim().isEmpty() || datos.getContrasena().isEmpty()) {
@@ -111,6 +123,8 @@ public final class AuthServicio {
         return Resultado.ok(respuesta, R.string.srv_sesion_iniciada);
     }
 
+    // Revisa si la llave de sesión existe y todavía no se vence. Si está bien, regresa el número del usuario;
+    // si se venció la borra, y si no existe regresa vacío.
     public static synchronized Integer requiereSesion(String token) {
         if (token == null) return null;
         Sesion sesion = SESIONES.get(token);
@@ -122,24 +136,33 @@ public final class AuthServicio {
         return sesion.idUsuario;
     }
 
+    // Dice si la persona con esta sesión es administrador.
     public static synchronized boolean esAdministrador(String token) {
         if (requiereSesion(token) == null) return false;
         return SESIONES.get(token).idTipoUsuario == Reglas.ROL_ADMINISTRADOR;
     }
 
+    // Dice si la sesión sigue activa.
     public static boolean sesionActiva(String token) {
         return requiereSesion(token) != null;
     }
 
+    // Cierra la sesión borrándola de la memoria y del teléfono.
     public static synchronized void cerrarSesion(String token) {
         if (token != null) borrarSesion(token);
     }
 
+    // Trae de la base de datos la lista de alcaldías y la de oficios para llenar las opciones del registro.
     public static Resultado<Catalogos> obtenerCatalogos() {
         CatalogoDao catalogos = new CatalogoDao();
         return Resultado.ok(new Catalogos(catalogos.listarAlcaldias(), catalogos.listarOficios()));
     }
 
+    // Registra a un usuario nuevo. Primero revisa que todos los datos vengan llenos, que haya aceptado los
+    // términos y que el nombre, teléfono, correo, contraseña y CURP estén bien escritos. Luego revisa que la
+    // alcaldía y el oficio existan y que el correo, el teléfono y la CURP no estén usados por alguien más. Si
+    // todo está bien, guarda al usuario con su contraseña protegida y la fecha de hoy, y regresa su número
+    // nuevo.
     public static synchronized Resultado<Integer> registrar(RegistroRequest datos) {
         if (datos == null || !Validaciones.esTexto(datos.getNombre()) || !Validaciones.esTexto(datos.getCorreo())
                 || !Validaciones.esTexto(datos.getContrasena()) || !Validaciones.esTexto(datos.getTelefono())

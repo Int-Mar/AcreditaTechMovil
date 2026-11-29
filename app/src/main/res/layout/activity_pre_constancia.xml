@@ -44,7 +44,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/constancia_title"
-            android:textColor="#B0BEC5"
+            android:textColor="@color/gris_azulado_claro"
             android:textSize="14sp"
             android:fontFamily="sans-serif" />
     </LinearLayout>
@@ -90,7 +90,7 @@
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
                         android:text="@string/constancia_title"
-                        android:textColor="#1D3E5B"
+                        android:textColor="@color/btn_general"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         android:fontFamily="sans-serif-medium" />
@@ -116,7 +116,7 @@
                             android:layout_marginStart="4dp"
                             android:fontFamily="serif"
                             android:text="@string/app_name"
-                            android:textColor="#1D3E5B"
+                            android:textColor="@color/btn_general"
                             android:textSize="14sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -135,9 +135,9 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_circle_avatar"
-                        android:backgroundTint="#E0E0E0"
+                        android:backgroundTint="@color/gris_claro"
                         android:src="@drawable/perfil"
-                        app:tint="#253A49"
+                        app:tint="@color/azul_oscuro"
                         android:padding="12dp"
                         android:contentDescription="@string/constancia_avatar_desc" />
 
@@ -151,7 +151,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/constancia_otorga"
-                            android:textColor="#555555"
+                            android:textColor="@color/gris_oscuro"
                             android:textSize="12sp"
                             android:fontFamily="sans-serif" />
 
@@ -173,7 +173,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/constancia_linea_vacia"
-                    android:textColor="#333333"
+                    android:textColor="@color/texto_oscuro"
                     android:textSize="13sp"
                     android:layout_marginBottom="12dp"
                     android:gravity="center" />
@@ -183,7 +183,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/constancia_linea_vacia"
-                    android:textColor="#333333"
+                    android:textColor="@color/texto_oscuro"
                     android:textSize="13sp"
                     android:layout_marginBottom="12dp"
                     android:gravity="center" />
@@ -193,7 +193,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/constancia_linea_vacia"
-                    android:textColor="#333333"
+                    android:textColor="@color/texto_oscuro"
                     android:textSize="13sp"
                     android:layout_marginBottom="12dp"
                     android:gravity="center" />
@@ -203,7 +203,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/constancia_linea_vacia"
-                    android:textColor="#333333"
+                    android:textColor="@color/texto_oscuro"
                     android:textSize="13sp"
                     android:layout_marginBottom="12dp"
                     android:gravity="center" />
@@ -213,7 +213,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/constancia_linea_vacia"
-                    android:textColor="#333333"
+                    android:textColor="@color/texto_oscuro"
                     android:textSize="13sp"
                     android:layout_marginBottom="12dp"
                     android:gravity="center" />
@@ -223,7 +223,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/constancia_linea_vacia"
-                    android:textColor="#333333"
+                    android:textColor="@color/texto_oscuro"
                     android:textSize="13sp"
                     android:gravity="center" />
 
@@ -239,7 +239,7 @@
         android:layout_marginStart="24dp"
         android:layout_marginEnd="24dp"
         android:layout_marginBottom="12dp"
-        android:backgroundTint="#1D3E5B"
+        android:backgroundTint="@color/btn_general"
         android:text="@string/btn_descargar_constancia"
         android:textAllCaps="false"
         android:textColor="@android:color/white"
@@ -260,4 +260,4 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

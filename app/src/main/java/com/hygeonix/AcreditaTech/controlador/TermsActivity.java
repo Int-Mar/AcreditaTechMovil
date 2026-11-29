@@ -9,6 +9,8 @@ import com.hygeonix.AcreditaTech.R;
 
 public class TermsActivity extends AppCompatActivity {
 
+    // Muestra los términos y condiciones. Al presionar aceptar, abre la pantalla de inicio de sesión y cierra
+    // esta.
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

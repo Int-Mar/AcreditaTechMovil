@@ -30,8 +30,12 @@ public final class ConstanciaPdf {
     private static final int GRIS = Color.parseColor("#5D6163");
     private static final int FONDO_TARJETA = Color.parseColor("#F4F7FA");
 
+    // Este constructor es privado para que nadie cree objetos de esta clase, porque solo se usan sus métodos
+    // directamente.
     private ConstanciaPdf() { }
 
+    // Crea un documento PDF de una sola hoja acostada, dibuja en ella la constancia y la guarda en el archivo
+    // que se le da. Al final cierra el documento.
     public static void crear(Context contexto, DatosConstancia datos, OutputStream salida) throws IOException {
         PdfDocument documento = new PdfDocument();
         try {
@@ -45,6 +49,9 @@ public final class ConstanciaPdf {
         }
     }
 
+    // Dibuja toda la constancia: pinta la franja azul de la izquierda con la línea naranja, el logo, el
+    // nombre de la app y la vigencia. Del lado derecho escribe el título, el nombre del trabajador, su CURP,
+    // cuatro recuadros con oficio, alcaldía, folio y fechas, y abajo la firma y el aviso.
     private static void dibujar(Context contexto, Canvas lienzo, DatosConstancia datos) {
         Paint pincel = new Paint(Paint.ANTI_ALIAS_FLAG);
 
@@ -94,6 +101,8 @@ public final class ConstanciaPdf {
         texto(lienzo, pincel, contexto.getString(R.string.constancia_aviso), x, 520, 9, GRIS, false);
     }
 
+    // Dibuja un recuadro gris claro con una rayita naranja arriba, un título pequeño y debajo el dato en
+    // letras grandes.
     private static void tarjeta(Canvas lienzo, Paint pincel, String etiqueta, String valor,
                                 int x, int y, int ancho) {
         pincel.setColor(FONDO_TARJETA);
@@ -105,6 +114,7 @@ public final class ConstanciaPdf {
         texto(lienzo, pincel, v, x + 12, y + 48, tamanoQueCabe(pincel, v, ancho - 24, 14), AZUL_OSC, true);
     }
 
+    // Escribe un texto en la hoja en el lugar, tamaño y color que se le piden, con o sin negritas.
     private static void texto(Canvas lienzo, Paint pincel, String texto, float x, float y,
                               float tamano, int color, boolean negrita) {
         pincel.setColor(color);
@@ -113,6 +123,8 @@ public final class ConstanciaPdf {
         lienzo.drawText(texto != null ? texto : "", x, y, pincel);
     }
 
+    // Va haciendo la letra más chica poco a poco hasta que el texto quepa en el ancho que hay, sin bajar de
+    // un tamaño mínimo.
     private static float tamanoQueCabe(Paint pincel, String texto, float ancho, float tamano) {
         pincel.setTypeface(Typeface.DEFAULT_BOLD);
         pincel.setTextSize(tamano);
@@ -123,6 +135,7 @@ public final class ConstanciaPdf {
         return tamano;
     }
 
+    // Cambia una fecha de año-mes-día a día/mes/año para que se lea mejor.
     private static String fecha(String iso) {
         if (iso == null || iso.length() < 10) return iso == null ? "" : iso;
         return iso.substring(8, 10) + "/" + iso.substring(5, 7) + "/" + iso.substring(0, 4);

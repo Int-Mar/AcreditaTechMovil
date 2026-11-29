@@ -19,16 +19,18 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-
 public final class FotoPerfil {
 
     private static final int LADO_MAXIMO = 512;
     private static final int CALIDAD_JPG = 85;
 
+    // Este constructor es privado para que nadie cree objetos de esta clase, porque solo se usan sus métodos
+    // directamente.
     private FotoPerfil() { }
 
-
-
+    // Prepara la foto que eligió o tomó el usuario. Primero ve qué tan grande es sin abrirla toda, luego la
+    // abre más chica para no gastar memoria, la endereza si salió girada, le recorta un cuadrado del centro,
+    // la deja de máximo 512 de lado y la convierte a JPG. Si algo falla, regresa vacío.
     public static byte[] preparar(ContentResolver resolver, Uri uri) {
         try {
             BitmapFactory.Options medidas = new BitmapFactory.Options();
@@ -71,10 +73,8 @@ public final class FotoPerfil {
         }
     }
 
-
-
-
-
+    // Guarda la foto dentro de una carpeta de fotos de la app; si la carpeta no existe, la crea. Regresa el
+    // archivo guardado.
     public static File guardar(Context contexto, String nombreArchivo, byte[] foto) throws IOException {
         File carpeta = new File(contexto.getFilesDir(), "fotos");
         if (!carpeta.exists() && !carpeta.mkdirs()) {
@@ -85,16 +85,15 @@ public final class FotoPerfil {
         return archivo;
     }
 
-
-
+    // Escribe los datos de la foto dentro del archivo.
     public static void escribir(File archivo, byte[] bytes) throws IOException {
         try (FileOutputStream salida = new FileOutputStream(archivo)) {
             salida.write(bytes);
         }
     }
 
-
-
+    // Lee una foto guardada en el teléfono y la regresa como datos. Si no existe, está vacía, pesa más de 5
+    // megas o hay un error, regresa vacío.
     public static byte[] leerArchivo(String ruta) {
         if (ruta == null || ruta.isEmpty()) return null;
         File archivo = new File(ruta);
@@ -113,7 +112,8 @@ public final class FotoPerfil {
         }
     }
 
-
+    // Pone la foto en el círculo del perfil. Si la foto está vacía o no se puede abrir, no hace nada y avisa
+    // que no se pudo.
     public static boolean mostrar(ImageView avatar, byte[] foto) {
         if (foto == null || foto.length == 0) return false;
         Bitmap bitmap = BitmapFactory.decodeByteArray(foto, 0, foto.length);
@@ -125,6 +125,7 @@ public final class FotoPerfil {
         return true;
     }
 
+    // Revisa la información que guarda la cámara dentro de la foto para saber cuántos grados está girada.
     private static int gradosDeRotacion(ContentResolver resolver, Uri uri) {
         try (InputStream entrada = resolver.openInputStream(uri)) {
             if (entrada == null) return 0;

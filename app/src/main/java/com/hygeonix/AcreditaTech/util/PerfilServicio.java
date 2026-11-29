@@ -14,8 +14,11 @@ import java.io.IOException;
 
 public final class PerfilServicio {
 
+    // Este constructor es privado para que nadie cree objetos de esta clase, porque solo se usan sus métodos
+    // directamente.
     private PerfilServicio() { }
 
+    // Revisa la sesión, busca al usuario y regresa sus datos sin la contraseña.
     public static Resultado<PerfilResponse> verPerfil(String token) {
         Integer idUsuario = AuthServicio.requiereSesion(token);
         if (idUsuario == null) return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
@@ -27,6 +30,9 @@ public final class PerfilServicio {
         return Resultado.ok(new PerfilResponse(usuario.copiaSinContrasena()));
     }
 
+    // Cambia el nombre y el teléfono del usuario. Revisa la sesión, que los datos vengan llenos y bien
+    // escritos, que el usuario exista y que el teléfono no lo use otra persona. Si todo está bien, guarda los
+    // cambios.
     public static synchronized Resultado<Void> editarPerfil(String token, EditarPerfilRequest datos) {
         Integer idUsuario = AuthServicio.requiereSesion(token);
         if (idUsuario == null) return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
@@ -60,6 +66,9 @@ public final class PerfilServicio {
         return Resultado.ok(null, R.string.srv_perfil_actualizado);
     }
 
+    // Guarda la foto de perfil. Revisa la sesión, que sí venga una foto, que sea JPG o PNG de verdad y que no
+    // pese demasiado. Luego la guarda en el teléfono con el número del usuario en el nombre y anota dónde
+    // quedó.
     public static synchronized Resultado<String> subirFoto(Context contexto, String token,
                                                            byte[] foto, String tipo) {
         Integer idUsuario = AuthServicio.requiereSesion(token);

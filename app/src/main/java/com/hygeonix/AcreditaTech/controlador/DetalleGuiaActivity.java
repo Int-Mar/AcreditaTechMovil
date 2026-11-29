@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -28,6 +29,8 @@ public class DetalleGuiaActivity extends AppCompatActivity {
     private RecyclerView listaGuias;
     private GuiaAdapter adaptador;
 
+    // Al abrir la lista de guías, revisa si se pidieron las técnicas o las de salud y pone el título que
+    // toca. Prepara la lista con qué hacer al tocar una guía y al tocar su estrella, y luego carga las guías.
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -47,7 +50,7 @@ public class DetalleGuiaActivity extends AppCompatActivity {
         txtEstado = findViewById(R.id.txtGuiasEstado);
         listaGuias = findViewById(R.id.recyclerGuias);
 
-        adaptador = new GuiaAdapter(this::abrirGuia);
+        adaptador = new GuiaAdapter(this::abrirGuia, guia -> cambiarFavorita(guia, tipo));
         listaGuias.setLayoutManager(new LinearLayoutManager(this));
         listaGuias.setHasFixedSize(true);
         listaGuias.setAdapter(adaptador);
@@ -55,6 +58,8 @@ public class DetalleGuiaActivity extends AppCompatActivity {
         cargarGuias(tipo);
     }
 
+    // Pide las guías del tipo elegido. Si no hay, muestra un aviso; si llegaron, las pone en la lista. Si la
+    // sesión venció, manda a iniciar sesión, y si hubo otro error lo muestra.
     private void cargarGuias(int tipo) {
         new GuiaRepository(this).obtenerGuias(tipo, new GuiaRepository.Respuesta() {
             @Override
@@ -78,12 +83,24 @@ public class DetalleGuiaActivity extends AppCompatActivity {
         });
     }
 
+    // Muestra un aviso de agregada o quitada de favoritas, cambia la guía y al terminar vuelve a cargar la
+    // lista para que se vea la estrella nueva.
+    private void cambiarFavorita(@NonNull Guia guia, int tipo) {
+        Toast.makeText(this, guia.isFavorita() ? R.string.guia_quitada_favoritas : R.string.guia_agregada_favoritas,
+                Toast.LENGTH_SHORT).show();
+        new GuiaRepository(this).cambiarFavorita(guia, () -> {
+            if (!isFinishing() && !isDestroyed()) cargarGuias(tipo);
+        });
+    }
+
+    // Abre la pantalla con el detalle completo de la guía que se tocó, mandándole la guía.
     private void abrirGuia(@NonNull Guia guia) {
         Intent intent = new Intent(this, GuiaDetalleActivity.class);
         intent.putExtra(GuiaDetalleActivity.EXTRA_GUIA, guia);
         startActivity(intent);
     }
 
+    // Esconde la lista y en su lugar muestra un mensaje.
     private void mostrarMensaje(String mensaje) {
         listaGuias.setVisibility(View.GONE);
         txtEstado.setText(mensaje);

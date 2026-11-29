@@ -19,15 +19,21 @@ public class ConstanciaDao {
 
     private final AcreditaDbHelper baseDatos = AcreditaDbHelper.obtener();
 
+    // Busca la constancia más reciente del usuario. Si la encuentra, la regresa; si no, regresa vacío. Al
+    // final cierra la lectura.
     public PreConstancia buscarDeUsuario(int idUsuario) {
         SQLiteDatabase bd = baseDatos.getReadableDatabase();
-        try (Cursor fila = bd.query(TablaConstancias.TABLA, COLUMNAS,
+        Cursor fila = bd.query(TablaConstancias.TABLA, COLUMNAS,
                 TablaConstancias.ID_USUARIO + " = ?", new String[]{String.valueOf(idUsuario)},
-                null, null, TablaConstancias.ID + " DESC", "1")) {
+                null, null, TablaConstancias.ID + " DESC", "1");
+        try {
             return fila.moveToFirst() ? leer(fila) : null;
+        } finally {
+            fila.close();
         }
     }
 
+    // Guarda una constancia nueva en la base de datos con todos sus datos y regresa su número nuevo.
     public long insertar(PreConstancia constancia) {
         ContentValues valores = new ContentValues();
         valores.put(TablaConstancias.ID_EVALUACION, constancia.getIdEvaluacion());
@@ -39,11 +45,13 @@ public class ConstanciaDao {
         return baseDatos.getWritableDatabase().insert(TablaConstancias.TABLA, null, valores);
     }
 
-    public void borrarDeUsuario(int idUsuario) {
-        baseDatos.getWritableDatabase().delete(TablaConstancias.TABLA,
+    // Borra de la base de datos las constancias del usuario y regresa cuántas borró.
+    public int borrarDeUsuario(int idUsuario) {
+        return baseDatos.getWritableDatabase().delete(TablaConstancias.TABLA,
                 TablaConstancias.ID_USUARIO + " = ?", new String[]{String.valueOf(idUsuario)});
     }
 
+    // Convierte la fila que se está leyendo en una constancia con todos sus datos.
     private static PreConstancia leer(Cursor fila) {
         PreConstancia constancia = new PreConstancia(
                 Cursores.entero(fila, TablaConstancias.ID_EVALUACION),

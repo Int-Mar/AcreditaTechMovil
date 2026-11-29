@@ -222,4 +222,14 @@
     <string name="registro_falta_terminos">You must accept the Terms and Conditions</string>
     <string name="login_ir_registro">Don\'t have an account? Sign up</string>
     <string name="registro_ir_login">Already have an account? Log in</string>
+    <string name="buscar_guias_hint">Search guides by title</string>
+    <string name="buscar_limpiar">Clear search</string>
+    <string name="buscar_sin_resultados">No guides match that title</string>
+    <string name="guia_marcar_favorita">Add to favorites</string>
+    <string name="guia_quitar_favorita">Remove from favorites</string>
+    <string name="guia_agregada_favoritas">Added to favorites</string>
+    <string name="guia_quitada_favoritas">Removed from favorites</string>
+    <string name="filtro_favoritas_ver">Show only favorites</string>
+    <string name="filtro_favoritas_quitar">Show all guides</string>
+    <string name="favoritas_vacias">You have no favorite guides yet. Tap the star on a guide to add it.</string>
 </resources>

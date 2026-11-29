@@ -6,7 +6,7 @@
     <item android:id="@android:id/background">
         <shape android:shape="rectangle">
             <corners android:radius="4dp" />
-            <solid android:color="#D6DEE5" />
+            <solid android:color="@color/gris_progreso" />
         </shape>
     </item>
     <!-- Avance -->
@@ -14,7 +14,7 @@
         <clip>
             <shape android:shape="rectangle">
                 <corners android:radius="4dp" />
-                <solid android:color="#1D3E5B" />
+                <solid android:color="@color/btn_general" />
             </shape>
         </clip>
     </item>

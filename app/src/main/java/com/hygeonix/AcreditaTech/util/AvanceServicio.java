@@ -11,8 +11,13 @@ import java.util.List;
 
 public final class AvanceServicio {
 
+    // Este constructor es privado para que nadie cree objetos de esta clase, porque solo se usan sus métodos
+    // directamente.
     private AvanceServicio() { }
 
+    // Revisa la sesión y busca al usuario y sus evaluaciones. Con eso calcula su avance: cada prueba aprobada
+    // vale la mitad. Si su constancia no está vencida, actualiza su estatus a completado o en proceso según
+    // el avance. Oculta la calificación de salud y regresa el resumen.
     public static Resultado<AvanceResponse> verAvance(String token) {
         Integer idUsuario = AuthServicio.requiereSesion(token);
         if (idUsuario == null) return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
@@ -46,11 +51,14 @@ public final class AvanceServicio {
         return Resultado.ok(respuesta);
     }
 
+    // Busca en la lista la evaluación del tipo que se pide; si no la encuentra, regresa vacío.
     static Evaluacion buscarEvaluacion(List<Evaluacion> evaluaciones, int tipo) {
         for (Evaluacion e : evaluaciones) if (e.getTipoEvaluacion() == tipo) return e;
         return null;
     }
 
+    // Hace un resumen de una prueba: calificación, estado, si está aprobada y cuántos intentos lleva. Si el
+    // usuario todavía no la hace, la marca como pendiente con cero.
     private static AvanceResponse.Prueba resumirPrueba(Evaluacion evaluacion) {
         if (evaluacion == null) {
             return new AvanceResponse.Prueba(0.0, Reglas.PENDIENTE, false, 0);
