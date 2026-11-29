@@ -16,7 +16,7 @@ public class GuiaDao {
 
     private static final String[] COLUMNAS = {
             TablaGuias.ID, TablaGuias.ID_OFICIO, TablaGuias.ID_TIPO, TablaGuias.CODIGO, TablaGuias.CODIGO_TEMA,
-            TablaGuias.TEMA, TablaGuias.TITULO, TablaGuias.CONTENIDO, TablaGuias.INFOGRAFIA
+            TablaGuias.TEMA, TablaGuias.TITULO, TablaGuias.CONTENIDO, TablaGuias.INFOGRAFIA, TablaGuias.FAVORITA
     };
 
     private final AcreditaDbHelper baseDatos = AcreditaDbHelper.obtener();
@@ -32,16 +32,57 @@ public class GuiaDao {
 
         List<Guia> guias = new ArrayList<>();
         SQLiteDatabase bd = baseDatos.getReadableDatabase();
-        try (Cursor fila = bd.query(TablaGuias.TABLA, COLUMNAS, filtro, valores, null, null, orden)) {
+        Cursor fila = bd.query(TablaGuias.TABLA, COLUMNAS, filtro, valores, null, null, orden);
+        try {
             while (fila.moveToNext()) {
                 guias.add(leer(fila));
             }
+        } finally {
+            fila.close();
         }
         return guias;
     }
 
+    public List<Guia> buscarPorTitulo(int idOficio, String texto) {
+        String filtro = TablaGuias.ID_OFICIO + " = ? AND LOWER(" + TablaGuias.TITULO + ") LIKE LOWER(?) ESCAPE '\\'";
+        String[] valores = {String.valueOf(idOficio), "%" + escaparLike(texto.trim()) + "%"};
+        String orden = TablaGuias.FAVORITA + " DESC, " + TablaGuias.TITULO + " ASC";
+
+        List<Guia> guias = new ArrayList<>();
+        SQLiteDatabase bd = baseDatos.getReadableDatabase();
+        Cursor fila = bd.query(TablaGuias.TABLA, COLUMNAS, filtro, valores, null, null, orden);
+        try {
+            while (fila.moveToNext()) {
+                guias.add(leer(fila));
+            }
+        } finally {
+            fila.close();
+        }
+        return guias;
+    }
+
+    public boolean marcarFavorita(int idGuia) {
+        return cambiarFavorita(idGuia, true);
+    }
+
+    public boolean quitarFavorita(int idGuia) {
+        return cambiarFavorita(idGuia, false);
+    }
+
+    private boolean cambiarFavorita(int idGuia, boolean favorita) {
+        ContentValues valores = new ContentValues();
+        valores.put(TablaGuias.FAVORITA, favorita ? 1 : 0);
+        int filas = baseDatos.getWritableDatabase().update(TablaGuias.TABLA, valores,
+                TablaGuias.ID + " = ?", new String[]{String.valueOf(idGuia)});
+        return filas > 0;
+    }
+
+    private static String escaparLike(String texto) {
+        return texto.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+    }
+
     private static Guia leer(Cursor fila) {
-        return new Guia(
+        Guia guia = new Guia(
                 Cursores.entero(fila, TablaGuias.ID),
                 Cursores.entero(fila, TablaGuias.ID_OFICIO),
                 Cursores.entero(fila, TablaGuias.ID_TIPO),
@@ -51,6 +92,8 @@ public class GuiaDao {
                 Cursores.texto(fila, TablaGuias.TITULO),
                 Cursores.texto(fila, TablaGuias.CONTENIDO),
                 Cursores.texto(fila, TablaGuias.INFOGRAFIA));
+        guia.setFavorita(Cursores.entero(fila, TablaGuias.FAVORITA) == 1);
+        return guia;
     }
 
     public static ContentValues aValores(Guia guia) {

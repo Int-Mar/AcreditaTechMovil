@@ -36,6 +36,30 @@ public final class GuiaServicio {
         return Resultado.ok(new GuiasResponse(guias));
     }
 
+    public static Resultado<GuiasResponse> buscarGuias(String token, String texto) {
+        Integer idUsuario = AuthServicio.requiereSesion(token);
+        if (idUsuario == null) return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
+
+        Usuario usuario = new UsuarioDao().buscarPorId(idUsuario);
+        if (usuario == null) {
+            return Resultado.error(Resultado.NO_ENCONTRADO, R.string.srv_usuario_no_encontrado);
+        }
+
+        String busqueda = texto == null ? "" : texto.trim();
+        if (busqueda.length() > 50) busqueda = busqueda.substring(0, 50);
+        return Resultado.ok(new GuiasResponse(new GuiaDao().buscarPorTitulo(usuario.getIdOficio(), busqueda)));
+    }
+
+    public static Resultado<Void> cambiarFavorita(String token, int idGuia, boolean favorita) {
+        if (AuthServicio.requiereSesion(token) == null) {
+            return Resultado.error(Resultado.SIN_SESION, R.string.srv_inicia_sesion);
+        }
+        GuiaDao guias = new GuiaDao();
+        boolean cambio = favorita ? guias.marcarFavorita(idGuia) : guias.quitarFavorita(idGuia);
+        if (!cambio) return Resultado.error(Resultado.NO_ENCONTRADO, R.string.error_interno);
+        return Resultado.ok(null);
+    }
+
     private static List<Guia> soloTemasDebiles(List<Guia> guias, int idUsuario) {
         Set<String> temasDebiles = new HashSet<>();
         for (Evaluacion e : new EvaluacionDao().listarDeUsuario(idUsuario)) {

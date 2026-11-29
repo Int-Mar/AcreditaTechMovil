@@ -35,20 +35,26 @@ public class CatalogoDao {
     private List<Catalogo> listar(String tabla, String columnaId, String columnaNombre) {
         List<Catalogo> lista = new ArrayList<>();
         SQLiteDatabase bd = baseDatos.getReadableDatabase();
-        try (Cursor fila = bd.query(tabla, new String[]{columnaId, columnaNombre},
-                null, null, null, null, columnaNombre + " ASC")) {
+        Cursor fila = bd.query(tabla, new String[]{columnaId, columnaNombre},
+                null, null, null, null, columnaNombre + " ASC");
+        try {
             while (fila.moveToNext()) {
                 lista.add(new Catalogo(Cursores.entero(fila, columnaId), Cursores.texto(fila, columnaNombre)));
             }
+        } finally {
+            fila.close();
         }
         return lista;
     }
 
     private boolean existe(String tabla, String columnaId, int id) {
         SQLiteDatabase bd = baseDatos.getReadableDatabase();
-        try (Cursor fila = bd.query(tabla, new String[]{columnaId}, columnaId + " = ?",
-                new String[]{String.valueOf(id)}, null, null, null, "1")) {
+        Cursor fila = bd.query(tabla, new String[]{columnaId}, columnaId + " = ?",
+                new String[]{String.valueOf(id)}, null, null, null, "1");
+        try {
             return fila.moveToFirst();
+        } finally {
+            fila.close();
         }
     }
 }

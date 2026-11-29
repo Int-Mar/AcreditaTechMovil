@@ -7,7 +7,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 public final class AcreditaDbHelper extends SQLiteOpenHelper {
 
     private static final String NOMBRE_BD = "acreditatech.db";
-    private static final int VERSION_BD = 1;
+    private static final int VERSION_BD = 2;
 
     private static AcreditaDbHelper instancia;
 
@@ -50,14 +50,10 @@ public final class AcreditaDbHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase bd, int versionVieja, int versionNueva) {
-        bd.execSQL("DROP TABLE IF EXISTS " + ContratoBD.TablaConstancias.TABLA);
-        bd.execSQL("DROP TABLE IF EXISTS " + ContratoBD.TablaGuias.TABLA);
-        bd.execSQL("DROP TABLE IF EXISTS " + ContratoBD.TablaEvaluaciones.TABLA);
-        bd.execSQL("DROP TABLE IF EXISTS " + ContratoBD.TablaUsuarios.TABLA);
-        bd.execSQL("DROP TABLE IF EXISTS " + ContratoBD.TablaTiposEvaluacion.TABLA);
-        bd.execSQL("DROP TABLE IF EXISTS " + ContratoBD.TablaTiposUsuario.TABLA);
-        bd.execSQL("DROP TABLE IF EXISTS " + ContratoBD.TablaOficios.TABLA);
-        bd.execSQL("DROP TABLE IF EXISTS " + ContratoBD.TablaAlcaldias.TABLA);
-        onCreate(bd);
+        // Versión 1: tablas iniciales, se crean en onCreate.
+        // Versión 2: agrega la columna favorita a ctutorial (guías) con ALTER TABLE; no borra datos.
+        if (versionVieja < 2) {
+            bd.execSQL(ContratoBD.TablaGuias.AGREGAR_FAVORITA);
+        }
     }
 }

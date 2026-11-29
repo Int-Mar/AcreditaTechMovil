@@ -43,4 +43,27 @@ public class GuiaRepository {
             });
         });
     }
+
+    public void buscarGuias(String texto, Respuesta respuesta) {
+        String token = sesion.getToken();
+        HILO_FONDO.execute(() -> {
+            Resultado<GuiasResponse> resultado = GuiaServicio.buscarGuias(token, texto);
+            hiloPrincipal.post(() -> {
+                if (resultado.esExito() && resultado.datos != null) {
+                    respuesta.alTerminar(resultado.datos.getGuias());
+                } else {
+                    respuesta.alFallar(resultado);
+                }
+            });
+        });
+    }
+
+    public void cambiarFavorita(Guia guia, Runnable alTerminar) {
+        String token = sesion.getToken();
+        boolean nuevaFavorita = !guia.isFavorita();
+        HILO_FONDO.execute(() -> {
+            GuiaServicio.cambiarFavorita(token, guia.getIdGuia(), nuevaFavorita);
+            hiloPrincipal.post(alTerminar);
+        });
+    }
 }

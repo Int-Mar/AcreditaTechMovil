@@ -21,10 +21,13 @@ public class ConstanciaDao {
 
     public PreConstancia buscarDeUsuario(int idUsuario) {
         SQLiteDatabase bd = baseDatos.getReadableDatabase();
-        try (Cursor fila = bd.query(TablaConstancias.TABLA, COLUMNAS,
+        Cursor fila = bd.query(TablaConstancias.TABLA, COLUMNAS,
                 TablaConstancias.ID_USUARIO + " = ?", new String[]{String.valueOf(idUsuario)},
-                null, null, TablaConstancias.ID + " DESC", "1")) {
+                null, null, TablaConstancias.ID + " DESC", "1");
+        try {
             return fila.moveToFirst() ? leer(fila) : null;
+        } finally {
+            fila.close();
         }
     }
 

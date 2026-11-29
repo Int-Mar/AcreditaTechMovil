@@ -19,10 +19,12 @@ public class GuiaAdapter extends ListAdapter<Guia, GuiaViewHolder> {
     }
 
     private final AlTocarGuia alTocarGuia;
+    private final AlTocarGuia alTocarEstrella;
 
-    public GuiaAdapter(@NonNull AlTocarGuia alTocarGuia) {
+    public GuiaAdapter(@NonNull AlTocarGuia alTocarGuia, @NonNull AlTocarGuia alTocarEstrella) {
         super(COMPARADOR);
         this.alTocarGuia = alTocarGuia;
+        this.alTocarEstrella = alTocarEstrella;
     }
 
     private static final DiffUtil.ItemCallback<Guia> COMPARADOR = new DiffUtil.ItemCallback<Guia>() {
@@ -46,6 +48,12 @@ public class GuiaAdapter extends ListAdapter<Guia, GuiaViewHolder> {
             int posicion = tarjeta.getBindingAdapterPosition();
             if (posicion != RecyclerView.NO_POSITION) {
                 alTocarGuia.alTocar(getItem(posicion));
+            }
+        });
+        tarjeta.botonFavorita().setOnClickListener(v -> {
+            int posicion = tarjeta.getBindingAdapterPosition();
+            if (posicion != RecyclerView.NO_POSITION) {
+                alTocarEstrella.alTocar(getItem(posicion));
             }
         });
         return tarjeta;

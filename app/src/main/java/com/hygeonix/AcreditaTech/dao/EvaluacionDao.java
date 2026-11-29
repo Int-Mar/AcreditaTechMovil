@@ -27,12 +27,15 @@ public class EvaluacionDao {
     public List<Evaluacion> listarDeUsuario(int idUsuario) {
         List<Evaluacion> evaluaciones = new ArrayList<>();
         SQLiteDatabase bd = baseDatos.getReadableDatabase();
-        try (Cursor fila = bd.query(TablaEvaluaciones.TABLA, COLUMNAS,
+        Cursor fila = bd.query(TablaEvaluaciones.TABLA, COLUMNAS,
                 TablaEvaluaciones.ID_USUARIO + " = ?", new String[]{String.valueOf(idUsuario)},
-                null, null, TablaEvaluaciones.ID + " DESC")) {
+                null, null, TablaEvaluaciones.ID + " DESC");
+        try {
             while (fila.moveToNext()) {
                 evaluaciones.add(leer(fila));
             }
+        } finally {
+            fila.close();
         }
         return evaluaciones;
     }

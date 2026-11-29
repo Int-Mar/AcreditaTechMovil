@@ -18,6 +18,7 @@ public class Guia implements Parcelable {
     private String titulo;
     private String contenido;
     private String infografia;
+    private boolean favorita;
 
     public Guia() { }
 
@@ -61,6 +62,9 @@ public class Guia implements Parcelable {
     public String getInfografia() { return infografia; }
     public void setInfografia(String infografia) { this.infografia = infografia; }
 
+    public boolean isFavorita() { return favorita; }
+    public void setFavorita(boolean favorita) { this.favorita = favorita; }
+
     protected Guia(Parcel paquete) {
         idGuia = paquete.readInt();
         idOficio = paquete.readInt();
@@ -71,6 +75,7 @@ public class Guia implements Parcelable {
         titulo = paquete.readString();
         contenido = paquete.readString();
         infografia = paquete.readString();
+        favorita = paquete.readByte() != 0;
     }
 
     @Override
@@ -84,6 +89,7 @@ public class Guia implements Parcelable {
         paquete.writeString(titulo);
         paquete.writeString(contenido);
         paquete.writeString(infografia);
+        paquete.writeByte((byte) (favorita ? 1 : 0));
     }
 
     @Override
@@ -116,12 +122,13 @@ public class Guia implements Parcelable {
                 && Objects.equals(tema, g.tema)
                 && Objects.equals(titulo, g.titulo)
                 && Objects.equals(contenido, g.contenido)
-                && Objects.equals(infografia, g.infografia);
+                && Objects.equals(infografia, g.infografia)
+                && favorita == g.favorita;
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(idGuia, idOficio, idTipoEvaluacion, codigo, codigoTema,
-                tema, titulo, contenido, infografia);
+                tema, titulo, contenido, infografia, favorita);
     }
 }

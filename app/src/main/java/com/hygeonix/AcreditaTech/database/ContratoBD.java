@@ -117,6 +117,7 @@ public final class ContratoBD {
         public static final String TITULO = "titulo";
         public static final String CONTENIDO = "contenido_multimedia";
         public static final String INFOGRAFIA = "infografia_sugerida";
+        public static final String FAVORITA = "favorita";
 
         static final String CREAR = "CREATE TABLE " + TABLA + " ("
                 + ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
@@ -128,7 +129,11 @@ public final class ContratoBD {
                 + TITULO + " TEXT NOT NULL, "
                 + CONTENIDO + " TEXT NOT NULL, "
                 + INFOGRAFIA + " TEXT, "
+                + FAVORITA + " INTEGER NOT NULL DEFAULT 0, "
                 + "UNIQUE (" + ID_OFICIO + ", " + CODIGO + "))";
+
+        static final String AGREGAR_FAVORITA = "ALTER TABLE " + TABLA
+                + " ADD COLUMN " + FAVORITA + " INTEGER NOT NULL DEFAULT 0";
 
         private TablaGuias() { }
     }

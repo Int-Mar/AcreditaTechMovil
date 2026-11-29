@@ -24,27 +24,46 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="#386B90"
-            android:orientation="vertical"
-            android:paddingHorizontal="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="8dp"
             android:paddingVertical="12dp">
 
-            <TextView
-                android:id="@+id/txtGuiaNumero"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:textColor="#DDE7EF"
-                android:textSize="12sp"
-                tools:text="Guía 1 de 5 · E-T1" />
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/txtGuiaTema"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-medium"
-                android:textColor="@android:color/white"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                tools:text="@string/titulo_guia" />
+                <TextView
+                    android:id="@+id/txtGuiaNumero"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#DDE7EF"
+                    android:textSize="12sp"
+                    tools:text="Guía 1 de 5 · E-T1" />
+
+                <TextView
+                    android:id="@+id/txtGuiaTema"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@android:color/white"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    tools:text="@string/titulo_guia" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btnGuiaFavorita"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/guia_marcar_favorita"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_estrella_vacia" />
         </LinearLayout>
 
         <!-- Cuerpo de la tarjeta -->

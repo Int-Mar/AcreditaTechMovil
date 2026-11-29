@@ -13,23 +13,17 @@ import com.hygeonix.AcreditaTech.database.ContratoBD;
 
 public class UsuarioDao {
 
-    private static final String SELECT_USUARIO = "SELECT u." + TablaUsuarios.ID
-            + ", u." + TablaUsuarios.ID_TIPO_USUARIO
-            + ", u." + TablaUsuarios.NOMBRE
-            + ", u." + TablaUsuarios.CORREO
-            + ", u." + TablaUsuarios.CONTRASENA
-            + ", u." + TablaUsuarios.TELEFONO
-            + ", u." + TablaUsuarios.CURP
-            + ", u." + TablaUsuarios.RUTA_FOTO
-            + ", u." + TablaUsuarios.ESTATUS
-            + ", u." + TablaUsuarios.FECHA_REGISTRO
-            + ", u." + TablaUsuarios.ID_ALCALDIA
-            + ", a." + TablaAlcaldias.NOMBRE
-            + ", u." + TablaUsuarios.ID_OFICIO
-            + ", o." + TablaOficios.NOMBRE
-            + " FROM " + TablaUsuarios.TABLA + " u"
+    private static final String TABLAS_USUARIO = TablaUsuarios.TABLA + " u"
             + " JOIN " + TablaAlcaldias.TABLA + " a ON a." + TablaAlcaldias.ID + " = u." + TablaUsuarios.ID_ALCALDIA
             + " JOIN " + TablaOficios.TABLA + " o ON o." + TablaOficios.ID + " = u." + TablaUsuarios.ID_OFICIO;
+
+    private static final String[] COLUMNAS_USUARIO = {
+            "u." + TablaUsuarios.ID, "u." + TablaUsuarios.ID_TIPO_USUARIO, "u." + TablaUsuarios.NOMBRE,
+            "u." + TablaUsuarios.CORREO, "u." + TablaUsuarios.CONTRASENA, "u." + TablaUsuarios.TELEFONO,
+            "u." + TablaUsuarios.CURP, "u." + TablaUsuarios.RUTA_FOTO, "u." + TablaUsuarios.ESTATUS,
+            "u." + TablaUsuarios.FECHA_REGISTRO, "u." + TablaUsuarios.ID_ALCALDIA, "a." + TablaAlcaldias.NOMBRE,
+            "u." + TablaUsuarios.ID_OFICIO, "o." + TablaOficios.NOMBRE
+    };
 
     private final AcreditaDbHelper baseDatos = AcreditaDbHelper.obtener();
 
@@ -69,8 +63,11 @@ public class UsuarioDao {
         String filtro = TablaUsuarios.TELEFONO + " = ? AND " + TablaUsuarios.ID + " <> ?";
         String[] valores = {telefono, String.valueOf(idUsuario)};
         SQLiteDatabase bd = baseDatos.getReadableDatabase();
-        try (Cursor fila = bd.query(TablaUsuarios.TABLA, columnas, filtro, valores, null, null, null, "1")) {
+        Cursor fila = bd.query(TablaUsuarios.TABLA, columnas, filtro, valores, null, null, null, "1");
+        try {
             return fila.moveToFirst();
+        } finally {
+            fila.close();
         }
     }
 
@@ -100,10 +97,13 @@ public class UsuarioDao {
     }
 
     private Usuario buscarUno(String filtro, String valor) {
-        String sql = SELECT_USUARIO + " WHERE " + filtro + " LIMIT 1";
         SQLiteDatabase bd = baseDatos.getReadableDatabase();
-        try (Cursor fila = bd.rawQuery(sql, new String[]{valor})) {
+        Cursor fila = bd.query(TABLAS_USUARIO, COLUMNAS_USUARIO, filtro, new String[]{valor},
+                null, null, null, "1");
+        try {
             return fila.moveToFirst() ? leer(fila) : null;
+        } finally {
+            fila.close();
         }
     }
 

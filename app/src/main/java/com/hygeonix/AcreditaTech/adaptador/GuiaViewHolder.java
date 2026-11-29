@@ -2,6 +2,7 @@ package com.hygeonix.AcreditaTech.adaptador;
 
 import android.content.Context;
 import android.view.View;
+import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -16,6 +17,7 @@ public class GuiaViewHolder extends RecyclerView.ViewHolder {
     private final TextView txtTema;
     private final TextView txtTitulo;
     private final TextView txtContenido;
+    private final ImageButton btnFavorita;
 
     public GuiaViewHolder(@NonNull View vista) {
         super(vista);
@@ -23,6 +25,11 @@ public class GuiaViewHolder extends RecyclerView.ViewHolder {
         txtTema = vista.findViewById(R.id.txtGuiaTema);
         txtTitulo = vista.findViewById(R.id.txtGuiaTitulo);
         txtContenido = vista.findViewById(R.id.txtGuiaContenido);
+        btnFavorita = vista.findViewById(R.id.btnGuiaFavorita);
+    }
+
+    public ImageButton botonFavorita() {
+        return btnFavorita;
     }
 
     public void mostrar(Guia guia, int posicion, int total) {
@@ -37,6 +44,10 @@ public class GuiaViewHolder extends RecyclerView.ViewHolder {
 
         mostrarSiHay(txtTitulo, guia.getTitulo());
         mostrarSiHay(txtContenido, guia.getContenido());
+
+        btnFavorita.setImageResource(guia.isFavorita() ? R.drawable.ic_estrella_llena : R.drawable.ic_estrella_vacia);
+        btnFavorita.setContentDescription(contexto.getString(
+                guia.isFavorita() ? R.string.guia_quitar_favorita : R.string.guia_marcar_favorita));
     }
 
     private static boolean tieneTexto(String texto) {

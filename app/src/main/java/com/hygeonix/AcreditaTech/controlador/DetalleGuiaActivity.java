@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -47,7 +48,7 @@ public class DetalleGuiaActivity extends AppCompatActivity {
         txtEstado = findViewById(R.id.txtGuiasEstado);
         listaGuias = findViewById(R.id.recyclerGuias);
 
-        adaptador = new GuiaAdapter(this::abrirGuia);
+        adaptador = new GuiaAdapter(this::abrirGuia, guia -> cambiarFavorita(guia, tipo));
         listaGuias.setLayoutManager(new LinearLayoutManager(this));
         listaGuias.setHasFixedSize(true);
         listaGuias.setAdapter(adaptador);
@@ -75,6 +76,14 @@ public class DetalleGuiaActivity extends AppCompatActivity {
                 if (Pantalla.sesionExpirada(DetalleGuiaActivity.this, resultado)) return;
                 mostrarMensaje(Pantalla.mensaje(DetalleGuiaActivity.this, resultado, R.string.error_interno));
             }
+        });
+    }
+
+    private void cambiarFavorita(@NonNull Guia guia, int tipo) {
+        Toast.makeText(this, guia.isFavorita() ? R.string.guia_quitada_favoritas : R.string.guia_agregada_favoritas,
+                Toast.LENGTH_SHORT).show();
+        new GuiaRepository(this).cambiarFavorita(guia, () -> {
+            if (!isFinishing() && !isDestroyed()) cargarGuias(tipo);
         });
     }
 
