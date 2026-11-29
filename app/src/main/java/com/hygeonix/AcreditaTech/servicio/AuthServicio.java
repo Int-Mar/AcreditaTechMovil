@@ -1,5 +1,8 @@
 package com.hygeonix.AcreditaTech.servicio;
 
+import android.content.Context;
+import android.content.SharedPreferences;
+
 import com.hygeonix.AcreditaTech.R;
 import com.hygeonix.AcreditaTech.database.CatalogoDao;
 import com.hygeonix.AcreditaTech.database.UsuarioDao;
@@ -24,7 +27,9 @@ import java.util.Map;
  * Los usuarios se buscan en SQLite (database/UsuarioDao).
  *
  * En el backend la sesión era un token JWT firmado. Aquí es un texto al azar que
- * se guarda en memoria junto con el id del usuario y la hora en que vence (8 horas).
+ * se guarda junto con el id del usuario y la hora en que vence (8 horas). Las
+ * sesiones también se guardan en el teléfono, así que siguen abiertas aunque se
+ * cierre la app.
  */
 public final class AuthServicio {
 
@@ -53,10 +58,45 @@ public final class AuthServicio {
     }
 
     private static final Map<String, Sesion> SESIONES = new HashMap<>();
+    private static final String ARCHIVO_SESIONES = "acredita_sesiones";
+    private static SharedPreferences sesionesGuardadas;
 
     private static final LimiteIntentos LIMITE_LOGIN = new LimiteIntentos(15 * 60 * 1000, 10);
 
     private AuthServicio() { }
+
+    /** Carga las sesiones guardadas en el teléfono. Se llama una vez al abrir la app. */
+    public static synchronized void iniciar(Context contexto) {
+        sesionesGuardadas = contexto.getApplicationContext()
+                .getSharedPreferences(ARCHIVO_SESIONES, Context.MODE_PRIVATE);
+        SESIONES.clear();
+        for (Map.Entry<String, ?> guardada : sesionesGuardadas.getAll().entrySet()) {
+            String[] partes = String.valueOf(guardada.getValue()).split("\\|");
+            if (partes.length != 3) continue;
+            try {
+                SESIONES.put(guardada.getKey(), new Sesion(Integer.parseInt(partes[0]),
+                        Integer.parseInt(partes[1]), Long.parseLong(partes[2])));
+            } catch (NumberFormatException e) {
+                sesionesGuardadas.edit().remove(guardada.getKey()).apply();
+            }
+        }
+    }
+
+    /** Guarda una sesión nueva en memoria y en el teléfono. */
+    private static void guardarSesion(String token, Sesion sesion) {
+        SESIONES.put(token, sesion);
+        if (sesionesGuardadas != null) {
+            sesionesGuardadas.edit()
+                    .putString(token, sesion.idUsuario + "|" + sesion.idTipoUsuario + "|" + sesion.vence)
+                    .apply();
+        }
+    }
+
+    /** Borra una sesión de memoria y del teléfono. */
+    private static void borrarSesion(String token) {
+        SESIONES.remove(token);
+        if (sesionesGuardadas != null) sesionesGuardadas.edit().remove(token).apply();
+    }
 
     public static synchronized Resultado<LoginResponse> iniciarSesion(LoginRequest datos) {
         if (datos == null || !Validaciones.esTexto(datos.getCorreo()) || !Validaciones.esTexto(datos.getContrasena())
@@ -80,7 +120,7 @@ public final class AuthServicio {
         }
 
         String token = Cifrado.azarHex(32);
-        SESIONES.put(token, new Sesion(usuario.getIdUsuario(), usuario.getIdTipoUsuario(),
+        guardarSesion(token, new Sesion(usuario.getIdUsuario(), usuario.getIdTipoUsuario(),
                 System.currentTimeMillis() + Reglas.DURACION_SESION_MS));
 
         LoginResponse respuesta = new LoginResponse(token, usuario.getIdTipoUsuario());
@@ -93,7 +133,7 @@ public final class AuthServicio {
         Sesion sesion = SESIONES.get(token);
         if (sesion == null) return null;
         if (System.currentTimeMillis() > sesion.vence) {
-            SESIONES.remove(token);
+            borrarSesion(token);
             return null;
         }
         return sesion.idUsuario;
@@ -110,7 +150,7 @@ public final class AuthServicio {
     }
 
     public static synchronized void cerrarSesion(String token) {
-        if (token != null) SESIONES.remove(token);
+        if (token != null) borrarSesion(token);
     }
 
     public static Resultado<Catalogos> obtenerCatalogos() {

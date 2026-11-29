@@ -199,4 +199,27 @@
     <string name="srv_sin_constancia_renovar">You do not have a Pre-Certificate to renew</string>
     <string name="srv_constancia_vigente">Your Pre-Certificate is still valid</string>
     <string name="srv_renovada">Your assessments were reset. Take them again to renew your Pre-Certificate</string>
+    <string name="val_contrasena_regla">Password needs an uppercase letter, a lowercase letter, a number and a symbol</string>
+    <string name="val_curp_vacia">Enter your CURP</string>
+    <string name="val_curp_longitud">CURP must have 18 characters</string>
+    <string name="val_curp_formato">CURP format is not valid</string>
+    <string name="registro_titulo">Sign up</string>
+    <string name="registro_nombre">Full name</string>
+    <string name="registro_nombre_hint">example: Juan Pérez</string>
+    <string name="registro_telefono">Contact phone</string>
+    <string name="registro_telefono_hint">10 digits, starts with 55</string>
+    <string name="registro_curp">CURP</string>
+    <string name="registro_curp_hint">18 characters</string>
+    <string name="registro_contrasena_hint">8 to 20, with A-z, 0-9 and a symbol</string>
+    <string name="registro_alcaldia">Work borough</string>
+    <string name="registro_elige_alcaldia">Choose your borough</string>
+    <string name="registro_oficio">Trade</string>
+    <string name="registro_elige_oficio">Choose your trade</string>
+    <string name="registro_terminos">I accept the Terms and Conditions</string>
+    <string name="registro_boton">Sign up</string>
+    <string name="registro_falta_alcaldia">Choose your borough</string>
+    <string name="registro_falta_oficio">Choose your trade</string>
+    <string name="registro_falta_terminos">You must accept the Terms and Conditions</string>
+    <string name="login_ir_registro">Don\'t have an account? Sign up</string>
+    <string name="registro_ir_login">Already have an account? Log in</string>
 </resources>

@@ -26,6 +26,9 @@ import java.util.Locale;
 
 public class LoginActivity extends AppCompatActivity {
 
+    /** Extra con el correo recién registrado, para dejarlo escrito. */
+    public static final String EXTRA_CORREO = "correo";
+
     private EditText etEmail;
     private EditText etPassword;
     private SessionManager sesion;
@@ -48,6 +51,18 @@ public class LoginActivity extends AppCompatActivity {
         validaContrasena = new ValidacionEnVivo(etPassword, tvErrorContrasena, Validador::contrasena);
 
         btnLogin.setOnClickListener(v -> iniciarSesion());
+
+        String correoRegistrado = getIntent().getStringExtra(EXTRA_CORREO);
+        if (correoRegistrado != null) {
+            validaCorreo.ponerTexto(correoRegistrado);
+            etPassword.requestFocus();
+        }
+
+        TextView tvIrRegistro = findViewById(R.id.tvIrRegistro);
+        tvIrRegistro.setOnClickListener(v -> {
+            startActivity(new Intent(this, RegistroActivity.class));
+            finish();
+        });
     }
 
     private void iniciarSesion() {

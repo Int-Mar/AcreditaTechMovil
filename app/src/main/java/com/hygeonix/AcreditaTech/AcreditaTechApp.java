@@ -8,6 +8,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.hygeonix.AcreditaTech.database.AcreditaDbHelper;
+import com.hygeonix.AcreditaTech.servicio.AuthServicio;
 import com.hygeonix.AcreditaTech.util.BarrasSistema;
 import com.hygeonix.AcreditaTech.util.TemaManager;
 
@@ -18,6 +19,7 @@ public class AcreditaTechApp extends Application {
     public void onCreate() {
         super.onCreate();
         AcreditaDbHelper.iniciar(this);
+        AuthServicio.iniciar(this);
 
         TemaManager.aplicarTemaGuardado(this);
 

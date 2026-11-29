@@ -34,6 +34,7 @@
         <!-- Pantallas de Autenticación y Flujo Inicial -->
         <activity android:name=".controlador.TermsActivity" android:exported="false" />
         <activity android:name=".controlador.LoginActivity" android:exported="false" />
+        <activity android:name=".controlador.RegistroActivity" android:exported="false" />
 
         <!-- Pantallas Principales de la Barra de Navegación -->
         <activity android:name=".controlador.MenuActivity" android:exported="false" />

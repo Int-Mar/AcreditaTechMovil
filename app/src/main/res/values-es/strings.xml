@@ -197,4 +197,27 @@
     <string name="srv_sin_constancia_renovar">No tienes una Pre-Constancia para renovar</string>
     <string name="srv_constancia_vigente">Tu Pre-Constancia sigue vigente</string>
     <string name="srv_renovada">Tus evaluaciones se reiniciaron. Vuelve a presentarlas para renovar tu Pre-Constancia</string>
+    <string name="val_contrasena_regla">La contraseña necesita una mayúscula, una minúscula, un número y un símbolo</string>
+    <string name="val_curp_vacia">Escribe tu CURP</string>
+    <string name="val_curp_longitud">La CURP debe tener 18 caracteres</string>
+    <string name="val_curp_formato">El formato de la CURP no es válido</string>
+    <string name="registro_titulo">Registrarse</string>
+    <string name="registro_nombre">Nombre completo</string>
+    <string name="registro_nombre_hint">ejemplo: Juan Pérez</string>
+    <string name="registro_telefono">Teléfono de contacto</string>
+    <string name="registro_telefono_hint">10 dígitos, empieza con 55</string>
+    <string name="registro_curp">CURP</string>
+    <string name="registro_curp_hint">18 caracteres</string>
+    <string name="registro_contrasena_hint">8 a 20, con A-z, 0-9 y un símbolo</string>
+    <string name="registro_alcaldia">Alcaldía de trabajo</string>
+    <string name="registro_elige_alcaldia">Selecciona tu alcaldía</string>
+    <string name="registro_oficio">Oficio</string>
+    <string name="registro_elige_oficio">Selecciona tu oficio</string>
+    <string name="registro_terminos">Acepto los Términos y Condiciones</string>
+    <string name="registro_boton">Registrarme</string>
+    <string name="registro_falta_alcaldia">Selecciona tu alcaldía de trabajo</string>
+    <string name="registro_falta_oficio">Selecciona tu oficio</string>
+    <string name="registro_falta_terminos">Debes aceptar los Términos y Condiciones</string>
+    <string name="login_ir_registro">¿No tienes cuenta? Regístrate</string>
+    <string name="registro_ir_login">¿Ya tienes cuenta? Inicia sesión</string>
 </resources>

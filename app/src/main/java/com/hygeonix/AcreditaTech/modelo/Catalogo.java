@@ -18,4 +18,8 @@ public class Catalogo {
 
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
+
+    /** El nombre es lo que se ve en las listas desplegables (Spinner). */
+    @Override
+    public String toString() { return nombre; }
 }

@@ -99,4 +99,23 @@ public final class Validador {
             return R.string.val_contrasena_larga;
         return null;
     }
+
+    /** Contraseña para registrarse: 8 a 20 caracteres con mayúscula, minúscula, número y símbolo. */
+    @StringRes
+    public static Integer contrasenaNueva(String v) {
+        Integer error = contrasena(v);
+        if (error != null) return error;
+        if (!Validaciones.esContrasena(v)) return R.string.val_contrasena_regla;
+        return null;
+    }
+
+    /** CURP de 18 caracteres con el formato oficial. */
+    @StringRes
+    public static Integer curp(String v) {
+        String c = v == null ? "" : v.trim();
+        if (c.isEmpty()) return R.string.val_curp_vacia;
+        if (c.length() != 18) return R.string.val_curp_longitud;
+        if (!Validaciones.esCurp(c)) return R.string.val_curp_formato;
+        return null;
+    }
 }

@@ -1,9 +1,6 @@
 package com.hygeonix.AcreditaTech.modelo;
 
-/**
- * Datos para registrar un usuario. El registro se hace en la web;
- * está aquí para que la regla exista en Java.
- */
+/** Datos que llena la persona en la pantalla de registro (RegistroActivity). */
 public class RegistroRequest {
 
     private String nombre;
